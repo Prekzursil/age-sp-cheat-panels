@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spcheat"
+version = "3.0.0"
+description = "Generators and checks for the SP Cheat Panel single-player mods for Age of Empires III: DE and Age of Mythology: Retold"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.15"
+authors = [{ name = "Andrei Mihai Visalon (Prekzursil)" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.15",
+  "Operating System :: OS Independent",
+  "Topic :: Games/Entertainment :: Real Time Strategy",
+]
+dependencies = []
+
+[project.scripts]
+spcheat = "spcheat.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Prekzursil/age-sp-cheat-panels"
+Issues = "https://github.com/Prekzursil/age-sp-cheat-panels/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py315"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "COM812",  # conflicts with the formatter
+  "D203",    # one-blank-line-before-class (incompatible with D211)
+  "D213",    # multi-line-summary-second-line (incompatible with D212)
+  "D401",    # docstrings describe data and builders; the imperative mood reads worse there
+  "S314",    # xml.etree parses the owner's own game files and this repo's files; the tools stay stdlib-only
+  "T201",    # the CLI prints its results
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "PLR2004", "ANN", "INP001", "S603", "PLC0415"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --strict-config -p no:cacheprovider"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.coverage.run]
+branch = true
+source = ["spcheat"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+skip_covered = true
+
+[tool.basedpyright]
+include = ["src", "tests"]
+extraPaths = ["src"]
+pythonVersion = "3.15"
+typeCheckingMode = "standard"
+strict = ["src"]
