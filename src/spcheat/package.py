@@ -67,7 +67,7 @@ def _check_thumbnail(path: Path, report: PackageReport) -> None:
 
 def check_description(text: str) -> list[str]:
     """Problems with a description for the in-game publish dialog."""
-    problems = []
+    problems: list[str] = []
     if len(text) > DESCRIPTION_MAX:
         problems.append(f"description has {len(text)} characters; the dialog takes {DESCRIPTION_MAX}")
     bad = sorted({c for c in text if c in DESCRIPTION_FORBIDDEN})
@@ -77,7 +77,7 @@ def check_description(text: str) -> list[str]:
 
 
 def check(mod_dir: Path, game: str, description: str | None = None) -> PackageReport:
-    """Check ``mod_dir`` (the folder that goes into mods\\local) for ``game`` ('aoe3' or 'aom')."""
+    """Check ``mod_dir`` (the folder that goes into the game's local mods folder) for ``game``."""
     report = PackageReport()
     allowed = GAME_FILES[game]
     files = sorted(p for p in mod_dir.rglob("*") if p.is_file())

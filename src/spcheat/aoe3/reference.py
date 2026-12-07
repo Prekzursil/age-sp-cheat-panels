@@ -89,7 +89,7 @@ def write(root: ET.Element, path: Path) -> None:
     ET.indent(root, space="  ")
     path.parent.mkdir(parents=True, exist_ok=True)
     body = ET.tostring(root, encoding="unicode", short_empty_elements=True)
-    path.write_text('<?xml version="1.0" encoding="utf-8"?>\n' + body + "\n", encoding="utf-8")
+    path.write_text('<?xml version="1.0" encoding="utf-8"?>\n' + body + "\n", encoding="utf-8", newline="\n")
 
 
 def load(path: Path) -> Reference:
