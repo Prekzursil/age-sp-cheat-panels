@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from spcheat import package
 from spcheat.aoe3 import cli as aoe3_cli
+from spcheat.aom import cli as aom_cli
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -17,6 +18,7 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="spcheat", description=__doc__)
     commands = parser.add_subparsers(dest="game", required=True)
     aoe3_cli.register(commands)
+    aom_cli.register(commands)
     p = commands.add_parser("check-package", help="check a mod folder before publishing it in game")
     p.add_argument("mod", type=Path, help="the mod folder (what goes into mods\\local)")
     p.add_argument("--game", choices=sorted(package.GAME_FILES), required=True)
