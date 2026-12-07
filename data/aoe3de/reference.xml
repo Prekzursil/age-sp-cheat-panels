@@ -1,0 +1,1119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aoe3de-reference game-build="100.19.18806">
+  <templates>
+    <unit id="962" name="ypArsenalWagon">
+      <dbid>1433</dbid>
+      <displaynameid>61363</displaynameid>
+      <editornameid>61364</editornameid>
+      <obstructionradiusx>0.9900</obstructionradiusx>
+      <obstructionradiusz>0.9900</obstructionradiusz>
+      <formationcategory>Protected</formationcategory>
+      <maxvelocity>4.0000</maxvelocity>
+      <maxrunvelocity>6.0000</maxrunvelocity>
+      <movementtype>land</movementtype>
+      <turnrate>5.0000</turnrate>
+      <animfile>units\trade\supply_cart\supply_cart_outpost.xml</animfile>
+      <impacttype>Wood</impacttype>
+      <icon>resources\art\units\trade\factory_wagon_icon_64x64.png</icon>
+      <portraiticon>resources\art\units\trade\factory_wagon_portrait.png</portraiticon>
+      <rollovertextid>61362</rollovertextid>
+      <shortrollovertextid>61361</shortrollovertextid>
+      <initialhitpoints>250.0000</initialhitpoints>
+      <maxhitpoints>250.0000</maxhitpoints>
+      <los>18.0000</los>
+      <projectileprotounit>InvisibleProjectile</projectileprotounit>
+      <unitaitype>Civilian</unitaitype>
+      <trainpoints>60.0000</trainpoints>
+      <sharedbuildlimitunit>Arsenal</sharedbuildlimitunit>
+      <sharedbuildlimitunittypes>
+        <unittype>Arsenal</unittype>
+        <unittype>ypArsenalAsian</unittype>
+        <unittype>ypArsenalWagon</unittype>
+        <unittype>deTrainArsenalWagon</unittype>
+      </sharedbuildlimitunittypes>
+      <carrycapacity resourcetype="Food">1.0000</carrycapacity>
+      <carrycapacity resourcetype="Wood">1.0000</carrycapacity>
+      <carrycapacity resourcetype="Gold">1.0000</carrycapacity>
+      <allowedage>3</allowedage>
+      <armor type="Siege" value="0.2000" />
+      <unittype>LogicalTypeMinimapFilterEconomic</unittype>
+      <unittype>LogicalTypeHealed</unittype>
+      <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeGarrisonInShips</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttackNoVillagers</unittype>
+      <unittype>LogicalTypeVillagersAttack</unittype>
+      <unittype>LogicalTypeHandUnitsAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAttack</unittype>
+      <unittype>Economic</unittype>
+      <unittype>EconomicUnit</unittype>
+      <unittype>UnitClass</unittype>
+      <unittype>Unit</unittype>
+      <unittype>ValidIdleVillager</unittype>
+      <unittype>CountsTowardEconomicScore</unittype>
+      <unittype>HasBountyValue</unittype>
+      <unittype>CannotConvertHill</unittype>
+      <unittype>ConvertsHerds</unittype>
+      <unittype>AbstractWagon</unittype>
+      <unittype>LogicalTypeEasySelectAvoid</unittype>
+      <train row="0" page="6" column="0">ypArsenalAsian</train>
+      <train row="0" page="6" column="0">Arsenal</train>
+      <flag>CollidesWithProjectiles</flag>
+      <flag>ApplyHandicapTraining</flag>
+      <flag>CorpseDecays</flag>
+      <flag>ShowGarrisonButton</flag>
+      <flag>DontRotateObstruction</flag>
+      <flag>ObscuredByUnits</flag>
+      <flag>DeadReplacementWhenDestroyed</flag>
+      <flag>ConstrainOrientation</flag>
+      <flag>OrientUnitWithGround</flag>
+      <flag>Tracked</flag>
+      <flag>UseSharedBuildLimit</flag>
+      <command page="10" column="0">Garrison</command>
+      <command page="10" column="1">Stop</command>
+      <command page="10" column="7">Delete</command>
+      <tactics>coveredwagon.tactics</tactics>
+      <protoaction>
+        <name>Build</name>
+        <rate type="Arsenal">3.000000</rate>
+        <rate type="ypArsenalAsian">3.000000</rate>
+      </protoaction>
+    </unit>
+    <unit id="964" name="ypArsenalAsian">
+      <dbid>1435</dbid>
+      <displaynameid>61372</displaynameid>
+      <editornameid>61373</editornameid>
+      <obstructionradiusx>4.0000</obstructionradiusx>
+      <obstructionradiusz>4.0000</obstructionradiusz>
+      <maxvelocity>0.0000</maxvelocity>
+      <movementtype>land</movementtype>
+      <animfile>buildings\arsenal\arsenal.xml</animfile>
+      <deadreplacement>BuildingRubble4x4</deadreplacement>
+      <deadreplacementlifespan>15</deadreplacementlifespan>
+      <impacttype>Wood</impacttype>
+      <physicsinfo>house</physicsinfo>
+      <placementfile>buildinglarge.xml</placementfile>
+      <icon>resources\art\buildings\arsenal\arsenal_icon.png</icon>
+      <portraiticon>resources\art\buildings\arsenal\arsenal_portrait.png</portraiticon>
+      <rollovertextid>61371</rollovertextid>
+      <shortrollovertextid>61370</shortrollovertextid>
+      <initialhitpoints>3000.0000</initialhitpoints>
+      <maxhitpoints>3000.0000</maxhitpoints>
+      <los>12.0000</los>
+      <buildpoints>20.0000</buildpoints>
+      <bounty>100.0000</bounty>
+      <cost resourcetype="Wood">250.0000</cost>
+      <buildingworkrate>1.0000</buildingworkrate>
+      <allowedage>2</allowedage>
+      <armor type="Siege" value="0.0000" />
+      <builderlimit>8</builderlimit>
+      <unittype>LogicalTypeValidSabotage</unittype>
+      <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeBuildingsNotWalls</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttackNoVillagers</unittype>
+      <unittype>LogicalTypeVillagersAttack</unittype>
+      <unittype>LogicalTypeHandUnitsAttack</unittype>
+      <unittype>LogicalTypeShipsAndBuildings</unittype>
+      <unittype>LogicalTypeRangedUnitsAttack</unittype>
+      <unittype>LogicalTypeBuildingsNotWallsOrGroves</unittype>
+      <unittype>LogicalTypeMinimapFilterMilitary</unittype>
+      <unittype>ColonyBuilding</unittype>
+      <unittype>MilitaryBuilding</unittype>
+      <unittype>ConstructableBuilding</unittype>
+      <unittype>BuildingClass</unittype>
+      <unittype>Building</unittype>
+      <unittype>LogicalTypeBuildingsNoRangedAttack</unittype>
+      <unittype>CountsTowardMilitaryScore</unittype>
+      <unittype>HasBountyValue</unittype>
+      <unittype>ConvertsHerds</unittype>
+      <unittype>AbstractFindOtherMilitaryBuilding</unittype>
+      <tech row="0" page="2" column="1">Bayonet</tech>
+      <tech row="0" page="2" column="0">Rifling</tech>
+      <tech row="0" page="2" column="0">InfantryBreastplate</tech>
+      <tech row="0" page="4" column="0">CavalryCuirass</tech>
+      <tech row="0" page="5" column="1">GunnersQuadrant</tech>
+      <tech row="0" page="5" column="2">HeatedShot</tech>
+      <tech row="0" page="4" column="1">Caracole</tech>
+      <flag>CollidesWithProjectiles</flag>
+      <flag>Immoveable</flag>
+      <flag>NoBloodOnDeath</flag>
+      <flag>ObscuresUnits</flag>
+      <flag>NoIdleActions</flag>
+      <flag>NonAutoFormedUnit</flag>
+      <flag>Doppled</flag>
+      <flag>SelectWithObstruction</flag>
+      <flag>PaintTextureWhenPlacing</flag>
+      <flag>FlattenGround</flag>
+      <flag>InitialGarrisonOnly</flag>
+      <flag>ColonyBuilding</flag>
+      <flag>Tracked</flag>
+      <command page="10" column="7">Delete</command>
+    </unit>
+    <unit id="2326" name="deSPCGreatBank">
+      <dbid>2901</dbid>
+      <displaynameid>123018</displaynameid>
+      <editornameid>123019</editornameid>
+      <obstructionradiusx>3.5000</obstructionradiusx>
+      <obstructionradiusz>3.5000</obstructionradiusz>
+      <maxvelocity>0.0000</maxvelocity>
+      <movementtype>land</movementtype>
+      <animfile>buildings\spc\city_state\great_bank.xml</animfile>
+      <deadreplacement>BuildingRubble4x4</deadreplacement>
+      <deadreplacementlifespan>15</deadreplacementlifespan>
+      <impacttype>Wood</impacttype>
+      <physicsinfo>house</physicsinfo>
+      <placementfile>buildinglarge.xml</placementfile>
+      <icon>resources\art\buildings\lombard\lombard_icon.png</icon>
+      <portraiticon>resources\art\buildings\lombard\lombard_portrait.png</portraiticon>
+      <rollovertextid>123021</rollovertextid>
+      <shortrollovertextid>123020</shortrollovertextid>
+      <initialhitpoints>3500.0000</initialhitpoints>
+      <maxhitpoints>3500.0000</maxhitpoints>
+      <los>12.0000</los>
+      <buildpoints>30.0000</buildpoints>
+      <buildlimit>5</buildlimit>
+      <bounty>280.0000</bounty>
+      <buildbounty>140.0000</buildbounty>
+      <cost resourcetype="Food">350.0000</cost>
+      <cost resourcetype="Wood">350.0000</cost>
+      <allowedage>0</allowedage>
+      <armor type="Siege" value="0.0000" />
+      <builderlimit>8</builderlimit>
+      <unittype>LogicalTypeValidSabotage</unittype>
+      <unittype>LogicalTypeMinimapFilterEconomic</unittype>
+      <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeBuildingsNotWalls</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttackNoVillagers</unittype>
+      <unittype>LogicalTypeVillagersAttack</unittype>
+      <unittype>LogicalTypeHandUnitsAttack</unittype>
+      <unittype>LogicalTypeShipsAndBuildings</unittype>
+      <unittype>LogicalTypeRangedUnitsAttack</unittype>
+      <unittype>LogicalTypeBuildingsNotWallsOrGroves</unittype>
+      <unittype>LogicalTypeValidSPCBuildingsDeadCondition</unittype>
+      <unittype>Economic</unittype>
+      <unittype>BuildingClass</unittype>
+      <unittype>ColonyBuilding</unittype>
+      <unittype>Building</unittype>
+      <unittype>LogicalTypeBuildingsNoRangedAttack</unittype>
+      <unittype>ConvertsHerds</unittype>
+      <unittype>CountsTowardEconomicScore</unittype>
+      <unittype>HasBountyValue</unittype>
+      <unittype>AbstractBank</unittype>
+      <train row="0" page="0" column="0">MercLandsknecht</train>
+      <train row="0" page="0" column="1">deMercCannoneer</train>
+      <train row="0" page="0" column="2">MercGreatCannon</train>
+      <tech row="0" page="1" column="0">DESPCTaulaDeCanvi</tech>
+      <tech row="0" page="1" column="1">DESPCMediciPatronage</tech>
+      <tech row="0" page="1" column="2">DESPCBankLoan</tech>
+      <tech row="0" page="1" column="3">DESPCMercenaryBounties</tech>
+      <flag>CollidesWithProjectiles</flag>
+      <flag>Immoveable</flag>
+      <flag>NoBloodOnDeath</flag>
+      <flag>ObscuresUnits</flag>
+      <flag>NoIdleActions</flag>
+      <flag>NonAutoFormedUnit</flag>
+      <flag>Doppled</flag>
+      <flag>SelectWithObstruction</flag>
+      <flag>PaintTextureWhenPlacing</flag>
+      <flag>FlattenGround</flag>
+      <flag>InitialGarrisonOnly</flag>
+      <flag>ColonyBuilding</flag>
+      <flag>Tracked</flag>
+      <flag>Invulnerable</flag>
+      <flag>HasGatherPoint</flag>
+      <flag>NotDeleteable</flag>
+      <flag>DisableBigButtonUI</flag>
+      <command page="10" column="2">SetGatherPointEconomy</command>
+      <command page="10" column="3">SetGatherPointMilitary</command>
+      <command page="10" column="8">CancelAllQueued</command>
+      <command page="10" column="5">Eject</command>
+      <tactics>greatbank.tactics</tactics>
+      <protoaction>
+        <name>Autogather</name>
+        <rate type="Gold">1.500000</rate>
+      </protoaction>
+    </unit>
+    <unit id="288" name="Explorer">
+      <dbid>9</dbid>
+      <displaynameid>22824</displaynameid>
+      <obstructionradiusx>0.4900</obstructionradiusx>
+      <obstructionradiusz>0.4900</obstructionradiusz>
+      <formationcategory>Body</formationcategory>
+      <maxvelocity>4.5000</maxvelocity>
+      <maxrunvelocity>6.5000</maxrunvelocity>
+      <movementtype>land</movementtype>
+      <turnrate>18.0000</turnrate>
+      <animfile>units\explorers\explorer.xml</animfile>
+      <impacttype>Flesh</impacttype>
+      <icon>resources\art\units\explorers\explorer_portrait.png</icon>
+      <minimapicon>ui\minimap\hero</minimapicon>
+      <portraiticon>resources\art\units\explorers\explorer_portrait.png</portraiticon>
+      <selectionpriority>5</selectionpriority>
+      <rollovertextid>22823</rollovertextid>
+      <shortrollovertextid>25633</shortrollovertextid>
+      <initialhitpoints>400.0000</initialhitpoints>
+      <maxhitpoints>400.0000</maxhitpoints>
+      <los>18.0000</los>
+      <projectileprotounit>InvisibleProjectile</projectileprotounit>
+      <autoattackrange>16.0000</autoattackrange>
+      <unitaitype>RangedCombative</unitaitype>
+      <bounty>45.0000</bounty>
+      <cost resourcetype="Gold">100.0000</cost>
+      <allowedage>0</allowedage>
+      <armor type="Ranged" value="0.1000" />
+      <carrycapacity resourcetype="Food">1.0000</carrycapacity>
+      <carrycapacity resourcetype="Wood">1.0000</carrycapacity>
+      <carrycapacity resourcetype="Gold">1.0000</carrycapacity>
+      <unittype>LogicalTypeHealed</unittype>
+      <unittype>LogicalTypeNeededForVictory</unittype>
+      <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeLandMilitary</unittype>
+      <unittype>LogicalTypeScout</unittype>
+      <unittype>LogicalTypeValidSPCUnitsDeadCondition</unittype>
+      <unittype>LogicalTypeGarrisonInShips</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttackNoVillagers</unittype>
+      <unittype>LogicalTypeVillagersAttack</unittype>
+      <unittype>LogicalTypeHandUnitsAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAttack</unittype>
+      <unittype>LogicalTypeMinimapFilterMilitary</unittype>
+      <unittype>Unit</unittype>
+      <unittype>UnitClass</unittype>
+      <unittype>Military</unittype>
+      <unittype>Hero</unittype>
+      <unittype>AbstractInfantry</unittype>
+      <unittype>HasBountyValue</unittype>
+      <unittype>Ranged</unittype>
+      <unittype>AbstractGunpowderTrooper</unittype>
+      <unittype>AbstractCavalryInfantry</unittype>
+      <unittype>ConvertsHerds</unittype>
+      <unittype>AbstractRangedInfantry</unittype>
+      <unittype>LogicalTypeInfantryVolleyTactic</unittype>
+      <unittype>AbstractCanSeeStealth</unittype>
+      <train row="0" page="6" column="1">TradingPost</train>
+      <train row="0" page="6" column="0">TownCenter</train>
+      <train row="0" page="6" column="2">Envoy</train>
+      <train row="0" page="6" column="2">WarDog</train>
+      <train row="0" page="6" column="5">NatBlowgunAmbusher</train>
+      <train row="0" page="6" column="6">NatClubmanLoyal</train>
+      <train row="0" page="6" column="7">PetCougar</train>
+      <flag>HeroName2</flag>
+      <flag>CollidesWithProjectiles</flag>
+      <flag>ApplyHandicapTraining</flag>
+      <flag>CorpseDecays</flag>
+      <flag>ShowGarrisonButton</flag>
+      <flag>DontRotateObstruction</flag>
+      <flag>ObscuredByUnits</flag>
+      <flag>KnockoutDeath</flag>
+      <flag>RotateInPlace</flag>
+      <flag>NotDeleteable</flag>
+      <flag>ForceBuildingData</flag>
+      <flag>Tracked</flag>
+      <command page="10" column="0">Garrison</command>
+      <command page="10" column="1">Stop</command>
+      <command page="11" column="0">Abilities</command>
+      <tactics>explorer.tactics</tactics>
+      <protoaction>
+        <name>Build</name>
+        <rate type="TradingPost">3.000000</rate>
+        <rate type="TownCenter">1.000000</rate>
+        <rate type="FieldHospital">3.000000</rate>
+        <rate type="deCustomsHouse">1.500000</rate>
+      </protoaction>
+      <protoaction>
+        <name>BuildingAttack</name>
+        <damage>15.000000</damage>
+        <damagetype>Siege</damagetype>
+        <rof>3.000000</rof>
+        <damagebonus type="Building">1.000000</damagebonus>
+      </protoaction>
+      <protoaction>
+        <name>CrackshotAttack</name>
+        <damage>475.000000</damage>
+        <damagetype>Ranged</damagetype>
+        <maxrange>16.000000</maxrange>
+        <rof>3.000000</rof>
+        <damagebonus type="MercType2">0.010000</damagebonus>
+      </protoaction>
+      <protoaction>
+        <name>HandAttack</name>
+        <damage>6.000000</damage>
+        <damagetype>Hand</damagetype>
+        <rof>1.500000</rof>
+        <damagebonus type="Guardian">3.000000</damagebonus>
+        <damagebonus type="AbstractVillager">0.250000</damagebonus>
+      </protoaction>
+      <protoaction>
+        <name>HandAttackCrate</name>
+        <damage>10.000000</damage>
+        <damagetype>Hand</damagetype>
+        <rof>1.500000</rof>
+      </protoaction>
+      <protoaction>
+        <name>Heal</name>
+        <rate type="LogicalTypeHealed">50.000000</rate>
+      </protoaction>
+      <protoaction>
+        <name>SharpshooterAttack</name>
+        <damage>750.000000</damage>
+        <damagetype>Ranged</damagetype>
+        <maxrange>16.000000</maxrange>
+        <rof>3.000000</rof>
+      </protoaction>
+      <protoaction>
+        <name>SwashbucklerAttack</name>
+        <damage>100.000000</damage>
+        <damagetype>Hand</damagetype>
+        <rof>2.000000</rof>
+        <damagecap>200.000000</damagecap>
+        <damagebonus type="AbstractVillager">0.250000</damagebonus>
+        <damagearea>3.000000</damagearea>
+        <damageflags>GAIAEnemy</damageflags>
+        <damagebonus type="MercType2">0.250000</damagebonus>
+      </protoaction>
+      <protoaction>
+        <name>HeavyHandAttack</name>
+        <damage>30.000000</damage>
+        <damagetype>Hand</damagetype>
+        <rof>2.000000</rof>
+        <damagebonus type="Guardian">20.000000</damagebonus>
+      </protoaction>
+      <protoaction>
+        <name>VolleyRangedAttack</name>
+        <damage>12.000000</damage>
+        <damagetype>Ranged</damagetype>
+        <maxrange>16.000000</maxrange>
+        <rof>3.000000</rof>
+        <damagebonus type="Guardian">3.000000</damagebonus>
+        <damagebonus type="AbstractVillager">0.250000</damagebonus>
+      </protoaction>
+      <protoaction>
+        <name>CrateGather</name>
+        <rate type="AbstractResourceCrate">4.000000</rate>
+      </protoaction>
+      <protoaction>
+        <name>Gather</name>
+        <rate type="AbstractInfiniteCrate">4.000000</rate>
+      </protoaction>
+    </unit>
+    <unit id="2110" name="dePadre">
+      <dbid>2685</dbid>
+      <displaynameid>112445</displaynameid>
+      <editornameid>112446</editornameid>
+      <obstructionradiusx>0.4900</obstructionradiusx>
+      <obstructionradiusz>0.4900</obstructionradiusz>
+      <formationcategory>Mobile</formationcategory>
+      <maxvelocity>4.5000</maxvelocity>
+      <maxrunvelocity>6.5000</maxrunvelocity>
+      <movementtype>land</movementtype>
+      <turnrate>18.0000</turnrate>
+      <animfile>units\generals\padre.xml</animfile>
+      <impacttype>Flesh</impacttype>
+      <icon>resources\art\units\spc\hidalgo\spc_hidalgo_icon.png</icon>
+      <portraiticon>resources\art\units\spc\hidalgo\spc_hidalgo_portrait.png</portraiticon>
+      <minimapicon>ui\minimap\hero</minimapicon>
+      <selectionpriority>5</selectionpriority>
+      <rollovertextid>112448</rollovertextid>
+      <shortrollovertextid>112447</shortrollovertextid>
+      <knockouttextid>112253</knockouttextid>
+      <initialhitpoints>250.0000</initialhitpoints>
+      <maxhitpoints>250.0000</maxhitpoints>
+      <los>18.0000</los>
+      <rechargetime>20.0000</rechargetime>
+      <projectileprotounit>InvisibleProjectile</projectileprotounit>
+      <autoattackrange>16.0000</autoattackrange>
+      <unitaitype>RangedCombative</unitaitype>
+      <trainpoints>20.0000</trainpoints>
+      <buildlimit>1</buildlimit>
+      <bounty>45.0000</bounty>
+      <cost resourcetype="Gold">175.0000</cost>
+      <allowedage>1</allowedage>
+      <armor type="Ranged" value="0.1000" />
+      <sharedselectionunittypes>
+        <unittype>deGeneral2</unittype>
+        <unittype>deGeneral</unittype>
+      </sharedselectionunittypes>
+      <unittype>LogicalTypeHealed</unittype>
+      <unittype>LogicalTypeNeededForVictory</unittype>
+      <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeLandMilitary</unittype>
+      <unittype>LogicalTypeScout</unittype>
+      <unittype>LogicalTypeValidSPCUnitsDeadCondition</unittype>
+      <unittype>LogicalTypeGarrisonInShips</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttackNoVillagers</unittype>
+      <unittype>LogicalTypeVillagersAttack</unittype>
+      <unittype>LogicalTypeHandUnitsAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAttack</unittype>
+      <unittype>LogicalTypeMinimapFilterMilitary</unittype>
+      <unittype>ConvertsHerds</unittype>
+      <unittype>AbstractRangedInfantry</unittype>
+      <unittype>LogicalTypeInfantryVolleyTactic</unittype>
+      <unittype>AbstractCanSeeStealth</unittype>
+      <unittype>Ranged</unittype>
+      <unittype>AbstractGunpowderTrooper</unittype>
+      <unittype>HasBountyValue</unittype>
+      <unittype>AbstractCavalryInfantry</unittype>
+      <unittype>AbstractInfantry</unittype>
+      <unittype>Hero</unittype>
+      <unittype>Unit</unittype>
+      <unittype>Military</unittype>
+      <unittype>UnitClass</unittype>
+      <unittype>ExcludeFromRansom</unittype>
+      <unittype>AbstractHealer</unittype>
+      <unittype>AbstractFindHealer</unittype>
+      <train row="0" page="6" column="0">deCathedral</train>
+      <train row="0" page="6" column="1">TradingPost</train>
+      <train row="0" page="6" column="4">NatBlowgunAmbusher</train>
+      <train row="0" page="6" column="5">NatClubmanLoyal</train>
+      <train row="0" page="6" column="5">PetCougar</train>
+      <tech row="0" page="11" column="2">dePadreChargeHeavyStrike</tech>
+      <flag>CollidesWithProjectiles</flag>
+      <flag>ApplyHandicapTraining</flag>
+      <flag>CorpseDecays</flag>
+      <flag>ShowGarrisonButton</flag>
+      <flag>DontRotateObstruction</flag>
+      <flag>ObscuredByUnits</flag>
+      <flag>HeroName2</flag>
+      <flag>RotateInPlace</flag>
+      <flag>NotDeleteable</flag>
+      <flag>ForceBuildingData</flag>
+      <flag>KnockoutDeath</flag>
+      <flag>Tracked</flag>
+      <flag>CanAutoHeal</flag>
+      <flag>ShowAreaHealRate</flag>
+      <flag>ForceFullTechUpdate</flag>
+      <command page="10" column="0">Garrison</command>
+      <command page="10" column="1">Stop</command>
+      <command page="11" column="0">Abilities</command>
+      <tactics>padre.tactics</tactics>
+      <protoaction>
+        <name>Heal</name>
+        <type>Heal</type>
+        <rate type="LogicalTypeHealed">10.000000</rate>
+      </protoaction>
+      <protoaction>
+        <name>Build</name>
+        <rate type="TradingPost">3.000000</rate>
+        <rate type="deCathedral">3.000000</rate>
+        <rate type="FieldHospital">3.000000</rate>
+      </protoaction>
+      <protoaction>
+        <name>BuildingAttack</name>
+        <damage>10.000000</damage>
+        <damagetype>Siege</damagetype>
+        <rof>3.000000</rof>
+        <damagebonus type="Building">1.000000</damagebonus>
+      </protoaction>
+      <protoaction>
+        <name>HandAttack</name>
+        <damage>5.000000</damage>
+        <damagetype>Hand</damagetype>
+        <rof>1.500000</rof>
+        <damagebonus type="Guardian">3.000000</damagebonus>
+        <damagebonus type="AbstractVillager">0.250000</damagebonus>
+        <damagebonus type="Hero">0.500000</damagebonus>
+      </protoaction>
+      <protoaction>
+        <name>VolleyRangedAttack</name>
+        <damage>10.000000</damage>
+        <damagetype>Ranged</damagetype>
+        <maxrange>16.000000</maxrange>
+        <rof>3.000000</rof>
+        <damagebonus type="Guardian">3.000000</damagebonus>
+        <damagebonus type="AbstractVillager">0.250000</damagebonus>
+        <damagebonus type="Hero">0.500000</damagebonus>
+      </protoaction>
+      <protoaction>
+        <name>ChargeHeavyStrikeAttack</name>
+        <damage>8.000000</damage>
+        <damagetype>Hand</damagetype>
+        <rof>2.000000</rof>
+        <damagebonus type="Guardian">4.000000</damagebonus>
+        <damagebonus type="AbstractVillager">0.250000</damagebonus>
+        <damagecap>16.000000</damagecap>
+        <damagearea>3.000000</damagearea>
+        <active>0</active>
+        <chargeaction>1</chargeaction>
+      </protoaction>
+      <protoaction>
+        <name>PacifyAttack</name>
+        <damage>30.000000</damage>
+        <damagetype>Ranged</damagetype>
+        <maxrange>16.000000</maxrange>
+        <rof>3.000000</rof>
+      </protoaction>
+    </unit>
+  </templates>
+  <hosts>
+    <host>TownCenter</host>
+    <host>IGCTownCenter</host>
+    <host>deSPCCommandPost</host>
+    <host>deSPCHeadquarters</host>
+  </hosts>
+  <population>
+    <unit name="AbusGun" count="2" />
+    <unit name="Boneguard" count="1" />
+    <unit name="BoneguardAge2" count="1" />
+    <unit name="Cacadore" count="1" />
+    <unit name="Cannon" count="7" />
+    <unit name="CavalryArcher" count="2" />
+    <unit name="Cossack" count="1" />
+    <unit name="Coureur" count="1" />
+    <unit name="CoureurCree" count="1" />
+    <unit name="Crossbowman" count="1" />
+    <unit name="Cuirassier" count="3" />
+    <unit name="Culverin" count="4" />
+    <unit name="Dopplesoldner" count="2" />
+    <unit name="Dragoon" count="2" />
+    <unit name="Falconet" count="5" />
+    <unit name="FishingBoat" count="1" />
+    <unit name="GreatBombard" count="7" />
+    <unit name="Grenadier" count="2" />
+    <unit name="Halberdier" count="1" />
+    <unit name="Hussar" count="2" />
+    <unit name="IGCCrossbowman" count="1" />
+    <unit name="IGCDrummer" count="2" />
+    <unit name="IGCJaeger" count="1" />
+    <unit name="IGCMusketeer" count="1" />
+    <unit name="IGCXPMilitia" count="1" />
+    <unit name="Imam" count="1" />
+    <unit name="Janissary" count="1" />
+    <unit name="Lancer" count="2" />
+    <unit name="Longbowman" count="1" />
+    <unit name="MediocreBombard" count="7" />
+    <unit name="MercBarbaryCorsair" count="2" />
+    <unit name="MercBlackRider" count="3" />
+    <unit name="MercElmeti" count="4" />
+    <unit name="MercFusilier" count="2" />
+    <unit name="MercGreatCannon" count="8" />
+    <unit name="MercHackapell" count="3" />
+    <unit name="MercHighlander" count="2" />
+    <unit name="MercJaeger" count="2" />
+    <unit name="MercLandsknecht" count="2" />
+    <unit name="MercMameluke" count="4" />
+    <unit name="MercManchu" count="3" />
+    <unit name="MercNinja" count="4" />
+    <unit name="MercRonin" count="4" />
+    <unit name="MercStradiot" count="3" />
+    <unit name="MercSwissPikeman" count="2" />
+    <unit name="Minuteman" count="1" />
+    <unit name="Mortar" count="4" />
+    <unit name="Musketeer" count="1" />
+    <unit name="Oprichnik" count="2" />
+    <unit name="OrganGun" count="4" />
+    <unit name="OutlawMusketeer" count="1" />
+    <unit name="Pikeman" count="1" />
+    <unit name="Pilgrim" count="1" />
+    <unit name="Priest" count="1" />
+    <unit name="Rocket" count="6" />
+    <unit name="Rodelero" count="1" />
+    <unit name="RussianCannon" count="8" />
+    <unit name="Ruyter" count="1" />
+    <unit name="SPCBucCaptain" count="1" />
+    <unit name="SPCBuccaneer" count="1" />
+    <unit name="SPCHoopThrowers" count="2" />
+    <unit name="SPCXPVFSoldier" count="1" />
+    <unit name="SaloonOutlawPistol" count="4" />
+    <unit name="SaloonOutlawRider" count="5" />
+    <unit name="SaloonOutlawRifleman" count="4" />
+    <unit name="SaloonPirate" count="4" />
+    <unit name="Settler" count="1" />
+    <unit name="SettlerNative" count="1" />
+    <unit name="SettlerWagon" count="2" />
+    <unit name="Skirmisher" count="1" />
+    <unit name="Spahi" count="3" />
+    <unit name="Strelet" count="1" />
+    <unit name="Surgeon" count="1" />
+    <unit name="Uhlan" count="2" />
+    <unit name="WarWagon" count="3" />
+    <unit name="deAbun" count="2" />
+    <unit name="deAfricanVillagerNugget" count="1" />
+    <unit name="deAllegianceBarbaryMarksman" count="2" />
+    <unit name="deArchitect" count="2" />
+    <unit name="deAzap" count="1" />
+    <unit name="deBarbaryArcher" count="1" />
+    <unit name="deBarbaryCavalry" count="1" />
+    <unit name="deBarbaryCorsair" count="1" />
+    <unit name="deBarbarySkirmisher" count="1" />
+    <unit name="deBarbarySpearman" count="1" />
+    <unit name="deBedouinHorseArcher" count="2" />
+    <unit name="deBersagliere" count="1" />
+    <unit name="deBolasWarrior" count="1" />
+    <unit name="deBowmanLevy" count="1" />
+    <unit name="deCarolean" count="1" />
+    <unit name="deCaroleanBatch" count="1" />
+    <unit name="deChevauleger" count="2" />
+    <unit name="deChinaco" count="2" />
+    <unit name="deColonialMilitia" count="1" />
+    <unit name="deConsulateAzap" count="1" />
+    <unit name="deConsulateCacadore" count="1" />
+    <unit name="deConsulateCounterJaeger" count="1" />
+    <unit name="deConsulateDvoryanin" count="2" />
+    <unit name="deConsulateIndependenceDragoon" count="2" />
+    <unit name="deConsulateJanissary" count="1" />
+    <unit name="deConsulateLongbowman" count="1" />
+    <unit name="deConsulateOprichnik" count="2" />
+    <unit name="deConsulateRocket" count="6" />
+    <unit name="deConsulateSoldado" count="2" />
+    <unit name="deCounterDragoon" count="2" />
+    <unit name="deCounterJaeger" count="2" />
+    <unit name="deDeli" count="2" />
+    <unit name="deDojoDragoonArmy" count="6" />
+    <unit name="deDojoGrenadierArmy" count="6" />
+    <unit name="deDojoRiflemanArmy" count="5" />
+    <unit name="deDojoUhlanArmy" count="6" />
+    <unit name="deEmboscador" count="1" />
+    <unit name="deEspingol" count="4" />
+    <unit name="deFedImmigrantBatch" count="1" />
+    <unit name="deFedStateMilitiaBatch" count="2" />
+    <unit name="deFedStateMilitiaBatch2" count="3" />
+    <unit name="deFedVillagerBatch" count="1" />
+    <unit name="deFinnishRider" count="2" />
+    <unit name="deFishingBoatAfrican" count="1" />
+    <unit name="deFortGatlingGunBatch" count="8" />
+    <unit name="deFortHussarBatch" count="6" />
+    <unit name="deFortLegionCzapakaBatch" count="6" />
+    <unit name="deFortLegionDragoonBatch" count="6" />
+    <unit name="deFortLegionGrenadierBatch" count="6" />
+    <unit name="deFortLegionMagyarHussarBatch" count="6" />
+    <unit name="deFortRegularBatch" count="5" />
+    <unit name="deFortRiflemanBatch" count="4" />
+    <unit name="deFortStateMilitiaBatch" count="5" />
+    <unit name="deFortUSCavalryBatch" count="6" />
+    <unit name="deFriskytteRider" count="2" />
+    <unit name="deFulaWarrior" count="1" />
+    <unit name="deGascenya" count="1" />
+    <unit name="deGriot" count="2" />
+    <unit name="deGunboat" count="4" />
+    <unit name="deGunnerLevy" count="1" />
+    <unit name="deHetmanDamageContainer" count="6" />
+    <unit name="deHoopThrower" count="2" />
+    <unit name="deHospitaller" count="2" />
+    <unit name="deHumbaraci" count="2" />
+    <unit name="deIncaRunner" count="1" />
+    <unit name="deIncaSpearman" count="1" />
+    <unit name="deIndependencePolishLancer" count="1" />
+    <unit name="deIndependenceSerdyuk" count="2" />
+    <unit name="deInsurgente" count="1" />
+    <unit name="deJavelinRider" count="1" />
+    <unit name="deJungleBowman" count="1" />
+    <unit name="deLandwehr" count="1" />
+    <unit name="deLeatherCannon" count="3" />
+    <unit name="deLegionDragoon" count="2" />
+    <unit name="deLegionGrenadier" count="2" />
+    <unit name="deLegionMagyarHussar" count="3" />
+    <unit name="deLifidi" count="2" />
+    <unit name="deLithuanianRider" count="1" />
+    <unit name="deMXSpanishMusketeer" count="1" />
+    <unit name="deMaceman" count="2" />
+    <unit name="deMaigadi" count="1" />
+    <unit name="deMalteseMusketeer" count="2" />
+    <unit name="deMercAmazon" count="2" />
+    <unit name="deMercAskari" count="2" />
+    <unit name="deMercBosniak" count="3" />
+    <unit name="deMercBrigadier" count="1" />
+    <unit name="deMercCannoneer" count="1" />
+    <unit name="deMercCapturedMortar" count="6" />
+    <unit name="deMercCircassian" count="3" />
+    <unit name="deMercCranequinier" count="3" />
+    <unit name="deMercGallowglass" count="2" />
+    <unit name="deMercGatlingCamel" count="5" />
+    <unit name="deMercGrenadier" count="2" />
+    <unit name="deMercHarquebusier" count="3" />
+    <unit name="deMercIrishBrigadier" count="1" />
+    <unit name="deMercKanuri" count="3" />
+    <unit name="deMercMountedRifleman" count="4" />
+    <unit name="deMercNapoleonGun" count="4" />
+    <unit name="deMercPandour" count="2" />
+    <unit name="deMercPistoleer" count="4" />
+    <unit name="deMercRoyalHorseman" count="4" />
+    <unit name="deMercSudaneseRider" count="4" />
+    <unit name="deMercWagon" count="5" />
+    <unit name="deMercZenata" count="3" />
+    <unit name="deMercZouave" count="2" />
+    <unit name="deMiner" count="1" />
+    <unit name="deMinuteman" count="1" />
+    <unit name="deNMPandour" count="1" />
+    <unit name="deNMPapalBombard" count="8" />
+    <unit name="deNMPapalElmetto" count="3" />
+    <unit name="deNMPapalZouave" count="2" />
+    <unit name="deNatDrummer" count="1" />
+    <unit name="deNatHungarianGrenadier" count="2" />
+    <unit name="deNatMercDrummer" count="1" />
+    <unit name="deNatMercNoaidi" count="2" />
+    <unit name="deNatMercNomad" count="1" />
+    <unit name="deNatMercRoyalHuntsman" count="1" />
+    <unit name="deNatNoaidi" count="2" />
+    <unit name="deNatNomad" count="1" />
+    <unit name="deNatRoyalHorsemanBourbonProxy" count="4" />
+    <unit name="deNatRoyalHuntsman" count="1" />
+    <unit name="deNatSomaliAskariProxy" count="2" />
+    <unit name="deNatSudaneseAskariProxy" count="2" />
+    <unit name="deNatSudaneseSennarProxy" count="4" />
+    <unit name="deNeftenya" count="1" />
+    <unit name="deNizam" count="1" />
+    <unit name="deOldenburgAutoGatherContainer" count="6" />
+    <unit name="deOrdenanca" count="1" />
+    <unit name="deOromoWarrior" count="2" />
+    <unit name="deOutlawDesertArcher" count="3" />
+    <unit name="deOutlawDesertRaider" count="3" />
+    <unit name="deOutlawDesertWarrior" count="3" />
+    <unit name="dePapalGuard" count="1" />
+    <unit name="dePavisier" count="1" />
+    <unit name="dePiechur" count="1" />
+    <unit name="dePriestess" count="1" />
+    <unit name="deProtoActionContainer" count="6" />
+    <unit name="deQuakerGun" count="1" />
+    <unit name="deREVBarbaryMarksman" count="1" />
+    <unit name="deREVBarbaryWarrior" count="1" />
+    <unit name="deREVCalifornio" count="1" />
+    <unit name="deREVCetbang" count="2" />
+    <unit name="deREVChern" count="1" />
+    <unit name="deREVCossackTabor" count="4" />
+    <unit name="deREVCruzobInfantry" count="1" />
+    <unit name="deREVFilibuster" count="3" />
+    <unit name="deREVGaucho" count="7" />
+    <unit name="deREVGranadero" count="2" />
+    <unit name="deREVHaidamaka" count="1" />
+    <unit name="deREVHaidamakaRider" count="1" />
+    <unit name="deREVJagunco" count="1" />
+    <unit name="deREVJavaSpearman" count="1" />
+    <unit name="deREVKnightBrother" count="3" />
+    <unit name="deREVLlanero" count="1" />
+    <unit name="deREVNatVillagerBatch" count="1" />
+    <unit name="deREVNativeVillager" count="1" />
+    <unit name="deREVOrderMusketeer" count="1" />
+    <unit name="deREVOrderPavisier" count="1" />
+    <unit name="deREVPirateBatch" count="1" />
+    <unit name="deREVPolishLancer" count="1" />
+    <unit name="deREVScytheman" count="1" />
+    <unit name="deREVSerdyuk" count="2" />
+    <unit name="deREVStarshyna" count="3" />
+    <unit name="deREVTeutonicKnight" count="2" />
+    <unit name="deREVUSVolunteer" count="1" />
+    <unit name="deREVVaquero" count="1" />
+    <unit name="deREVVoluntarioBatch" count="9" />
+    <unit name="deRaider" count="1" />
+    <unit name="deRanger" count="1" />
+    <unit name="deRegular" count="1" />
+    <unit name="deRepentantHarquebusier" count="3" />
+    <unit name="deResourceHealingContainer" count="6" />
+    <unit name="deRifleman" count="1" />
+    <unit name="deRussianHalberdier" count="1" />
+    <unit name="deRussianMusketeer" count="1" />
+    <unit name="deSPCCityGuard" count="1" />
+    <unit name="deSPCDelugeCossack" count="1" />
+    <unit name="deSPCGenitour" count="2" />
+    <unit name="deSPCHMBonaght" count="1" />
+    <unit name="deSPCHMCavalier" count="2" />
+    <unit name="deSPCHMCovenanter" count="1" />
+    <unit name="deSPCHMCovenanterInfantry" count="1" />
+    <unit name="deSPCHMIrishHorseman" count="2" />
+    <unit name="deSPCHMIronside" count="2" />
+    <unit name="deSPCHMRedcoat" count="1" />
+    <unit name="deSPCHMWhitecoat" count="1" />
+    <unit name="deSPCHornSkirmisher" count="1" />
+    <unit name="deSPCHornSpearman" count="1" />
+    <unit name="deSPCNeutralCityGuard" count="1" />
+    <unit name="deSPCOprichnikGuardian" count="2" />
+    <unit name="deSPCOutlawLandsknecht" count="2" />
+    <unit name="deSPCOutlawMusketeer" count="1" />
+    <unit name="deSPCPikemanGuardian" count="1" />
+    <unit name="deSPCShotel" count="1" />
+    <unit name="deSPCStreletGuardian" count="1" />
+    <unit name="deSPCSultanMalik" count="4" />
+    <unit name="deSPCUSRegular" count="1" />
+    <unit name="deSPCUSVolunteer" count="1" />
+    <unit name="deSacredBand" count="1" />
+    <unit name="deSaloonBandido" count="4" />
+    <unit name="deSaloonCowboy" count="5" />
+    <unit name="deSaloonCrabat" count="4" />
+    <unit name="deSaloonDesperado" count="4" />
+    <unit name="deSaloonGunslinger" count="4" />
+    <unit name="deSaloonHajduk" count="3" />
+    <unit name="deSaloonHarpooner" count="4" />
+    <unit name="deSaloonHighwayman" count="4" />
+    <unit name="deSaloonHighwaymanRider" count="4" />
+    <unit name="deSaloonInquisitor" count="4" />
+    <unit name="deSaloonOutlawAfricanSpearman" count="3" />
+    <unit name="deSaloonOutlawArsonist" count="4" />
+    <unit name="deSaloonOutlawBlowgunner" count="3" />
+    <unit name="deSaloonOutlawBuccaneer" count="3" />
+    <unit name="deSaloonOutlawColoRifle" count="5" />
+    <unit name="deSaloonOutlawCossack" count="3" />
+    <unit name="deSaloonOutlawCossackRider" count="3" />
+    <unit name="deSaloonOutlawKnifeThrower" count="4" />
+    <unit name="deSaloonOwlhoot" count="4" />
+    <unit name="deSaloonQivittoq" count="3" />
+    <unit name="deSaloonSailor" count="3" />
+    <unit name="deSaloonVaquero" count="5" />
+    <unit name="deSebastopolMortar" count="8" />
+    <unit name="deSettlerAfrican" count="1" />
+    <unit name="deSettlerHouse" count="1" />
+    <unit name="deShotelWarrior" count="1" />
+    <unit name="deSlinger" count="2" />
+    <unit name="deSoldado" count="2" />
+    <unit name="deSpawnBajaCaliforniaTerritoryBatch" count="1" />
+    <unit name="deSpearmanLevy" count="1" />
+    <unit name="deSpyOttoman" count="1" />
+    <unit name="deStateMilitia" count="1" />
+    <unit name="deStealthPetard" count="1" />
+    <unit name="deTotenkopf" count="1" />
+    <unit name="deUSCavalry" count="2" />
+    <unit name="deUnknownPilgrim" count="1" />
+    <unit name="deWingedHussar" count="3" />
+    <unit name="legacyGatlingCamel" count="1" />
+    <unit name="xpAenna" count="1" />
+    <unit name="xpArrowKnight" count="2" />
+    <unit name="xpAxeRider" count="2" />
+    <unit name="xpBowRider" count="2" />
+    <unit name="xpColonialMilitia" count="1" />
+    <unit name="xpCoupRider" count="2" />
+    <unit name="xpCoyoteMan" count="1" />
+    <unit name="xpDogSoldier" count="3" />
+    <unit name="xpEagleKnight" count="1" />
+    <unit name="xpGatlingGun" count="4" />
+    <unit name="xpHorseArtillery" count="6" />
+    <unit name="xpHorseman" count="2" />
+    <unit name="xpJaguarKnight" count="1" />
+    <unit name="xpLightCannon" count="4" />
+    <unit name="xpMacehualtin" count="1" />
+    <unit name="xpMantlet" count="3" />
+    <unit name="xpMusketRider" count="2" />
+    <unit name="xpMusketWarrior" count="1" />
+    <unit name="xpPetard" count="1" />
+    <unit name="xpPetardNitro" count="1" />
+    <unit name="xpPumaMan" count="1" />
+    <unit name="xpRam" count="2" />
+    <unit name="xpRifleRider" count="2" />
+    <unit name="xpSPCColonialMilitia" count="1" />
+    <unit name="xpSkullKnight" count="2" />
+    <unit name="xpSpy" count="1" />
+    <unit name="xpTomahawk" count="1" />
+    <unit name="xpWarBow" count="1" />
+    <unit name="xpWarClub" count="1" />
+    <unit name="xpWarRifle" count="1" />
+    <unit name="ypArquebusier" count="1" />
+    <unit name="ypAshigaru" count="1" />
+    <unit name="ypBlackFlagArmy" count="8" />
+    <unit name="ypBlackFlagArmySpawn" count="8" />
+    <unit name="ypChangdao" count="1" />
+    <unit name="ypChuKoNu" count="1" />
+    <unit name="ypConsulateArmyBritish1" count="6" />
+    <unit name="ypConsulateArmyBritish2" count="13" />
+    <unit name="ypConsulateArmyBritish3" count="27" />
+    <unit name="ypConsulateArmyDutch1" count="6" />
+    <unit name="ypConsulateArmyDutch2" count="13" />
+    <unit name="ypConsulateArmyDutch3" count="17" />
+    <unit name="ypConsulateArmyFrench1" count="8" />
+    <unit name="ypConsulateArmyFrench2" count="18" />
+    <unit name="ypConsulateArmyFrench3" count="27" />
+    <unit name="ypConsulateArmyGerman1" count="6" />
+    <unit name="ypConsulateArmyGerman2" count="12" />
+    <unit name="ypConsulateArmyGerman3" count="25" />
+    <unit name="ypConsulateArmyOttoman1" count="6" />
+    <unit name="ypConsulateArmyOttoman2" count="12" />
+    <unit name="ypConsulateArmyOttoman3" count="25" />
+    <unit name="ypConsulateArmyPortuguese1" count="7" />
+    <unit name="ypConsulateArmyPortuguese2" count="14" />
+    <unit name="ypConsulateArmyPortuguese3" count="25" />
+    <unit name="ypConsulateArmyRussian1" count="4" />
+    <unit name="ypConsulateArmyRussian2" count="14" />
+    <unit name="ypConsulateArmyRussian3" count="26" />
+    <unit name="ypConsulateArmySPCChinese1" count="6" />
+    <unit name="ypConsulateArmySPCChinese2" count="16" />
+    <unit name="ypConsulateArmySPCChinese3" count="32" />
+    <unit name="ypConsulateArmySPCDutch1" count="6" />
+    <unit name="ypConsulateArmySPCDutch2" count="10" />
+    <unit name="ypConsulateArmySPCDutch3" count="36" />
+    <unit name="ypConsulateArmySPCIndian1" count="12" />
+    <unit name="ypConsulateArmySPCIndian2" count="24" />
+    <unit name="ypConsulateArmySPCIndian3" count="30" />
+    <unit name="ypConsulateArmySPCJapanese1" count="12" />
+    <unit name="ypConsulateArmySPCJapanese2" count="10" />
+    <unit name="ypConsulateArmySPCJapanese3" count="36" />
+    <unit name="ypConsulateArmySPCPortuguese1" count="8" />
+    <unit name="ypConsulateArmySPCPortuguese2" count="13" />
+    <unit name="ypConsulateArmySPCPortuguese3" count="33" />
+    <unit name="ypConsulateArmySpanish1" count="8" />
+    <unit name="ypConsulateArmySpanish2" count="15" />
+    <unit name="ypConsulateArmySpanish3" count="28" />
+    <unit name="ypConsulateBashkirPony" count="2" />
+    <unit name="ypConsulateBestieros" count="1" />
+    <unit name="ypConsulateCannon" count="7" />
+    <unit name="ypConsulateCarabineer" count="1" />
+    <unit name="ypConsulateCulverin" count="4" />
+    <unit name="ypConsulateCzapakaUhlan" count="2" />
+    <unit name="ypConsulateEspadachins" count="1" />
+    <unit name="ypConsulateFalconet" count="5" />
+    <unit name="ypConsulateGardener" count="2" />
+    <unit name="ypConsulateGarrochista" count="2" />
+    <unit name="ypConsulateGendarmes" count="3" />
+    <unit name="ypConsulateGreatBombard" count="7" />
+    <unit name="ypConsulateGuerreiros" count="1" />
+    <unit name="ypConsulateHorseArtillery" count="6" />
+    <unit name="ypConsulateJinete" count="2" />
+    <unit name="ypConsulateKalmuck" count="2" />
+    <unit name="ypConsulateLifeGuard" count="2" />
+    <unit name="ypConsulateMortar" count="4" />
+    <unit name="ypConsulateNinja" count="4" />
+    <unit name="ypConsulatePrussianNeedleGun" count="1" />
+    <unit name="ypConsulateRedcoat" count="1" />
+    <unit name="ypConsulateRogersRanger" count="1" />
+    <unit name="ypConsulateRonin" count="4" />
+    <unit name="ypConsulateShinobi" count="1" />
+    <unit name="ypConsulateSiberianCossack" count="1" />
+    <unit name="ypConsulateStadhouders" count="1" />
+    <unit name="ypConsulateTercio" count="1" />
+    <unit name="ypConsulateTufanciCorps" count="1" />
+    <unit name="ypConsulateVoltigeur" count="1" />
+    <unit name="ypConsulateYamabushi" count="1" />
+    <unit name="ypConsulateYoungGarde" count="2" />
+    <unit name="ypConsulateZweihander" count="2" />
+    <unit name="ypDacoit" count="5" />
+    <unit name="ypDaimyoKiyomasa" count="4" />
+    <unit name="ypDaimyoMasamune" count="4" />
+    <unit name="ypDaimyoMototada" count="4" />
+    <unit name="ypDojoAshigaruArmy" count="5" />
+    <unit name="ypDojoKenseiArmy" count="6" />
+    <unit name="ypDojoNaginataRiderArmy" count="6" />
+    <unit name="ypDojoYabusameArmy" count="6" />
+    <unit name="ypDojoYumiArmy" count="5" />
+    <unit name="ypFishingBoatAsian" count="1" />
+    <unit name="ypFishingBoatIndians" count="1" />
+    <unit name="ypFlameThrower" count="3" />
+    <unit name="ypFlamingArrow" count="4" />
+    <unit name="ypFlyingCrow" count="7" />
+    <unit name="ypForbiddenArmy" count="8" />
+    <unit name="ypForbiddenArmySpawn" count="8" />
+    <unit name="ypHCChineseFarmer" count="1" />
+    <unit name="ypHCChineseMan" count="1" />
+    <unit name="ypHCChineseMonk" count="1" />
+    <unit name="ypHCChineseNobleman" count="1" />
+    <unit name="ypHCChineseNoblewoman" count="1" />
+    <unit name="ypHCChineseStreetPerformer" count="1" />
+    <unit name="ypHCChineseWoman" count="1" />
+    <unit name="ypHCIndianGentleman" count="1" />
+    <unit name="ypHCIndianGirl" count="1" />
+    <unit name="ypHCIndianMan" count="1" />
+    <unit name="ypHCIndianMonk" count="1" />
+    <unit name="ypHCIndianSnakecharmer" count="1" />
+    <unit name="ypHCIndianWoman" count="1" />
+    <unit name="ypHCJapaneseGeisha" count="1" />
+    <unit name="ypHCJapaneseGirl" count="1" />
+    <unit name="ypHCJapaneseLady" count="1" />
+    <unit name="ypHCJapaneseMonk" count="1" />
+    <unit name="ypHCJapanesePeasant" count="1" />
+    <unit name="ypHCJapanesePeasantFemale" count="1" />
+    <unit name="ypHCJapaneseRonin" count="1" />
+    <unit name="ypHCJapaneseSamurai" count="1" />
+    <unit name="ypHCJapaneseStreetPerformer" count="1" />
+    <unit name="ypHandMortar" count="1" />
+    <unit name="ypHowdah" count="6" />
+    <unit name="ypHowdahMansabdar" count="6" />
+    <unit name="ypImperialArmy" count="7" />
+    <unit name="ypImperialArmySpawn" count="7" />
+    <unit name="ypIronFlail" count="2" />
+    <unit name="ypIrregular" count="1" />
+    <unit name="ypIrregularIndians" count="1" />
+    <unit name="ypKensei" count="2" />
+    <unit name="ypKeshik" count="1" />
+    <unit name="ypMahout" count="7" />
+    <unit name="ypMahoutMansabdar" count="7" />
+    <unit name="ypMandarinArmy" count="6" />
+    <unit name="ypMercArsonist" count="3" />
+    <unit name="ypMercFlailiphant" count="3" />
+    <unit name="ypMercFlailiphantMansabdar" count="3" />
+    <unit name="ypMercIronTroop" count="2" />
+    <unit name="ypMercJatLancer" count="4" />
+    <unit name="ypMercYojimbo" count="4" />
+    <unit name="ypMeteorHammer" count="2" />
+    <unit name="ypMigrantArmyLarge" count="2" />
+    <unit name="ypMigrantArmyMedium" count="1" />
+    <unit name="ypMigrantArmySmall" count="1" />
+    <unit name="ypMigrantGoats" count="1" />
+    <unit name="ypMigrantOx" count="1" />
+    <unit name="ypMingArmy" count="5" />
+    <unit name="ypMingArmySpawn" count="5" />
+    <unit name="ypMongolianArmy" count="4" />
+    <unit name="ypMongolianArmySpawn" count="4" />
+    <unit name="ypMorutaru" count="3" />
+    <unit name="ypNaginataRider" count="2" />
+    <unit name="ypNatMercGurkha" count="1" />
+    <unit name="ypNatMercGurkhaJemadar" count="1" />
+    <unit name="ypOldHanArmy" count="6" />
+    <unit name="ypOldHanArmySpawn" count="6" />
+    <unit name="ypPeasant" count="1" />
+    <unit name="ypPeasantIndians" count="1" />
+    <unit name="ypQiangPikeman" count="1" />
+    <unit name="ypRajput" count="1" />
+    <unit name="ypRajputMansabdar" count="1" />
+    <unit name="ypRepentantArsonist" count="2" />
+    <unit name="ypRepentantBarbaryCorsair" count="2" />
+    <unit name="ypRepentantBlackRider" count="3" />
+    <unit name="ypRepentantBlindMonk" count="3" />
+    <unit name="ypRepentantDacoit" count="5" />
+    <unit name="ypRepentantElmeti" count="4" />
+    <unit name="ypRepentantFusilier" count="2" />
+    <unit name="ypRepentantGreatCannon" count="8" />
+    <unit name="ypRepentantHackapell" count="3" />
+    <unit name="ypRepentantHighlander" count="2" />
+    <unit name="ypRepentantIronTroop" count="2" />
+    <unit name="ypRepentantJaeger" count="2" />
+    <unit name="ypRepentantJatLancer" count="4" />
+    <unit name="ypRepentantLandsknecht" count="2" />
+    <unit name="ypRepentantMameluke" count="4" />
+    <unit name="ypRepentantManchu" count="2" />
+    <unit name="ypRepentantNinja" count="4" />
+    <unit name="ypRepentantOutlawPistol" count="5" />
+    <unit name="ypRepentantOutlawRider" count="7" />
+    <unit name="ypRepentantOutlawRifleman" count="6" />
+    <unit name="ypRepentantPirate" count="6" />
+    <unit name="ypRepentantRonin" count="4" />
+    <unit name="ypRepentantSmuggler" count="4" />
+    <unit name="ypRepentantStradiot" count="3" />
+    <unit name="ypRepentantSwissPikeman" count="2" />
+    <unit name="ypRepentantThuggee" count="6" />
+    <unit name="ypRepentantWanderingHorseman" count="5" />
+    <unit name="ypRepentantWaywardRonin" count="3" />
+    <unit name="ypRepentantYojimbo" count="4" />
+    <unit name="ypSPCArrowKnight" count="2" />
+    <unit name="ypSPCArsonist" count="1" />
+    <unit name="ypSPCDaimyoKiyomasa" count="3" />
+    <unit name="ypSPCDaimyoMasamune" count="3" />
+    <unit name="ypSPCDaimyoTadaoki" count="3" />
+    <unit name="ypSepoy" count="1" />
+    <unit name="ypSepoyMansabdar" count="1" />
+    <unit name="ypSettlerAsian" count="1" />
+    <unit name="ypSettlerIceCream" count="1" />
+    <unit name="ypSettlerIndian" count="1" />
+    <unit name="ypSettlerJapanese" count="1" />
+    <unit name="ypShinobiHorse" count="1" />
+    <unit name="ypShogunTokugawa" count="4" />
+    <unit name="ypSiegeElephant" count="7" />
+    <unit name="ypSiegeElephantMansabdar" count="7" />
+    <unit name="ypSowar" count="2" />
+    <unit name="ypSowarMansabdar" count="2" />
+    <unit name="ypStandardArmy" count="5" />
+    <unit name="ypStandardArmySpawn" count="5" />
+    <unit name="ypSteppeRider" count="1" />
+    <unit name="ypTerritorialArmy" count="6" />
+    <unit name="ypTerritorialArmySpawn" count="6" />
+    <unit name="ypThuggee" count="6" />
+    <unit name="ypUrumi" count="2" />
+    <unit name="ypUrumiMansabdar" count="2" />
+    <unit name="ypWokouArmy" count="21" />
+    <unit name="ypWokouBlindMonk" count="3" />
+    <unit name="ypWokouPirate" count="4" />
+    <unit name="ypWokouWanderingHorseman" count="4" />
+    <unit name="ypWokouWaywardRonin" count="4" />
+    <unit name="ypYabusame" count="2" />
+    <unit name="ypYamabushi" count="1" />
+    <unit name="ypYumi" count="1" />
+    <unit name="ypZamburak" count="1" />
+    <unit name="ypZamburakMansabdar" count="1" />
+  </population>
+</aoe3de-reference>

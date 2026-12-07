@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.dds binary
+# AoM string tables use CRLF like the game's own files
+mods/aomr/**/stringmods.txt text eol=crlf

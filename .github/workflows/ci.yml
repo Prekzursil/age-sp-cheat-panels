@@ -1,0 +1,90 @@
+# Repository CI: the generators and their tests on Linux and Windows (the mods are used on
+# Windows), plus the checks that matter for the mods themselves: the committed mod folders
+# are exactly what the generators write, and every mod folder is publishable (game files
+# only, a usable thumbnail). `ci-green` is the one required check for all of it.
+name: ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: verify (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        # The latest Python release only. The leg names are required checks of the main
+        # ruleset (quality-zero-platform, profiles/repos/age-sp-cheat-panels.yml): change both together.
+        python-version: ["3.15"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the pinned test toolchain
+        shell: bash
+        run: python -m pip install -r requirements.txt
+
+      - name: Tests (100% line and branch coverage)
+        shell: bash
+        run: python -m pytest --cov --cov-report=term-missing
+
+      - name: Committed mods equal a fresh build
+        shell: bash
+        env:
+          PYTHONPATH: src
+        run: |
+          set -euo pipefail
+          python -m spcheat aoe3 build
+          if [ -d data/aomr ]; then python -m spcheat aom build; fi
+          git diff --exit-code -- mods
+
+      - name: Mod folders are publishable
+        shell: bash
+        env:
+          PYTHONPATH: src
+        run: |
+          set -euo pipefail
+          python -m spcheat check-package mods/aoe3de/SPCheatPanel --game aoe3
+          if [ -d mods/aomr/SPCheatPanelMyth ]; then python -m spcheat check-package mods/aomr/SPCheatPanelMyth --game aom; fi
+
+  ci-green:
+    name: ci-green
+    if: always()
+    needs: [verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every verify leg passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          set -euo pipefail
+          [ -n "$RESULTS" ] || { echo "::error title=ci-green::no verify results to gate on"; exit 1; }
+          for r in $RESULTS; do
+            [ "$r" = success ] || { echo "::error title=ci-green::a verify leg ended with '$r' (all: $RESULTS)"; exit 1; }
+          done
+          echo "all verify legs passed: $RESULTS"
