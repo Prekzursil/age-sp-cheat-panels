@@ -81,6 +81,7 @@ def test_aom_allows_string_tables_and_icons(tmp_path: Path) -> None:
         (png(1952, 1098), "thumbnail.png is 1952 pixels wide"),
         (png(32, 18, padding=package.THUMBNAIL_MAX_BYTES), "keep it under"),
     ],
+    ids=["not-a-png", "portrait", "too-wide", "too-big"],
 )
 def test_thumbnail_problems(tmp_path: Path, thumbnail: bytes, message: str) -> None:
     mod = make_mod(tmp_path, {"Data/a.xml": b"<x/>", "thumbnail.png": thumbnail})
