@@ -1,8 +1,5 @@
-"""``python -m spcheat`` entry point."""
-
-import sys
+"""``python -m spcheat`` entry point (this module only ever runs as a script)."""
 
 from spcheat.cli import main
 
-if __name__ == "__main__":  # pragma: no branch
-    sys.exit(main())
+raise SystemExit(main())

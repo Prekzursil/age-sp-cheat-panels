@@ -1,0 +1,10 @@
+# Test toolchain for CI and local runs, fully pinned (transitive dependencies included) so the dependency gate
+# scans exact versions. The mod generators themselves use only the Python standard library.
+colorama==0.4.6 ; sys_platform == "win32"
+coverage==7.18.0
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.0
+pytest==9.2.0
+pytest-cov==7.1.0

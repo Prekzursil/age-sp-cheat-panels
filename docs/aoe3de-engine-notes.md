@@ -24,6 +24,18 @@ says otherwise. They are the reason the generator looks the way it does, so chec
 | `YPForceUnapply` does not revert an `Assign`. | Free Population OFF assigns every unit's standard cost from the game data (measured 8 → 0 → 8 → 0 → 8). |
 | `ResourceTrickleRate` is per second and capped near 10 per second (amounts 100 and 1000 both measured +602 to +606 per minute). | Money Rain uses 10 and says "+600 per minute". |
 
+## Version 3 measurements (build 100.19.18806, 2026-12-07/08, Poles)
+
+| Rule | Evidence | Used by |
+|---|---|---|
+| The ~10/s trickle cap is the player's `MaximumResourceTrickleRate` (10 by default). Raising it with `Absolute +90` lets a `ResourceTrickleRate` of 100 through. | Wood and Coin with nobody gathering went from +0 to +6,067…6,111 per minute. | Money Rain |
+| `GatherBonus` (`Assign` on `Player`) multiplies every `Gather` action of the player's villagers and fishing boats; 1.0 is normal. | Food income of two gatherers rose from +36…81 to +352 per minute at x10; a fishing boat on a whale showed 5 Coin/s; a Settler on berries showed 6.70 Food/s. | Gather rate |
+| `Yield` (`action="Gather"`, `BasePercent`) on `LogicalTypeLandEconomy` / `AbstractFishingBoat` per resource type changes how long a source lasts for that player's gatherers only. `BasePercent 1000` then `-998` is exact. | With ON, six villagers took 40 Food/s from a 1,000-Food berry bush for 40+ s and it still read 1,000; with OFF the bush was gone within 30 s and a 470-Coin mine was gone within 15 s at x10. The tooltip lists "Changes Gather Yield for …" for every target. `YieldBonus` (documented in the data guide, never used by base data) could not be verified in a first test and is not used. | Endless Resources |
+| `Percent 0.01` on `ResearchPoints` and `Cost` of `techWithFlag AgeUpgrade` (plus `AbstractWonder` cost and build points) makes every age-up 1%. | Age II politicians cost 8–9 Food (normally 800+) and the advance took about 3 s. | Free Age-Ups |
+| `Damage BasePercent 5 allactions="1"` on `Unit`/`Building`, `MaximumVelocity BasePercent 1.5`, `LOS Absolute +10`; the inverse `-3` / `0.5` / `-10` restores the exact values. | SP Overlord 250 → 1,250 ranged, 500 → 2,500 siege, speed 6.5 → 9.75 → 6.5; Town Center anti-ship 75 → 375. | War Mode |
+| `RevealMap` plus the base *Spies* effect `<effect all="true" type="SharedLOS"/>` explores the map and shows what every other player sees, for the researching player. | The minimap showed the whole map with enemy positions; an AI taunted about "spies". | Reveal Map |
+| A new unit can get another unit's action with `ProtoActionAdd` (here the Padre's `AreaHealDoloresImproved`) and `ActionEnable`. On the copied action, `ModifyRate BasePercent 5` used a base of 1 (20 → 24 HP/s); `Absolute +80` gives 100. | SP Overlord panel: "Healing 24/s, range 70" with BasePercent; the Absolute version merged exactly (dump check). | SP Overlord |
+
 ## Command panels
 
 * The grid is 6 columns × 3 rows. Each `page` starts a new row and buttons pack by column.

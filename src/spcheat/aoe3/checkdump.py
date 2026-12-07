@@ -27,9 +27,9 @@ class Report:
 
     results: list[tuple[bool, str]] = field(default_factory=list)
 
-    def check(self, ok: bool, message: str) -> None:  # noqa: FBT001 - reads naturally at the call sites
+    def check(self, message: str, *, passed: bool) -> None:
         """Record one check."""
-        self.results.append((ok, message))
+        self.results.append((passed, message))
 
     @property
     def failures(self) -> list[str]:
@@ -107,9 +107,9 @@ def _check_techs(report: Report, mod_dir: Path, techtree: ET.Element, previous: 
     }
     merged = {t.get("name", ""): t for t in techtree if _low(t.tag) == "tech"}
     before = {t.get("name", "") for t in previous if _low(t.tag) == "tech"}
-    report.check(all(n in merged for n in mod), f"all {len(mod)} mod techs merged")
+    report.check(f"all {len(mod)} mod techs merged", passed=all(n in merged for n in mod))
     lost = sorted(n for n in before if n not in merged and not n.startswith("spc"))
-    report.check(not lost, f"no base-game tech lost ({len(merged)} techs now, {len(before)} before) {lost[:5]}")
+    report.check(f"no base-game tech lost ({len(merged)} techs now, {len(before)} before) {lost[:5]}", passed=not lost)
     bad: list[str] = []
     for name, m in mod.items():
         d = merged.get(name)
@@ -125,9 +125,10 @@ def _check_techs(report: Report, mod_dir: Path, techtree: ET.Element, previous: 
             bad.append(f"{name}.flags: mod {_flags(m)} dump {_flags(d)}")
         if normalized_effects(m) != normalized_effects(d):
             bad.append(f"{name}.effects differ")
-    report.check(not bad, "every merged tech equals its mod definition" + "".join("\n     " + b for b in bad[:6]))
+    details = "".join("\n     " + b for b in bad[:6])
+    report.check("every merged tech equals its mod definition" + details, passed=not bad)
     obtainable = sorted(n for n in mod if _low(field_text(merged.get(n, mod[n]), "status") or "") == "obtainable")
-    report.check(obtainable == [OPEN], f"only {OPEN} starts OBTAINABLE: {obtainable}")
+    report.check(f"only {OPEN} starts OBTAINABLE: {obtainable}", passed=obtainable == [OPEN])
 
 
 def _check_protos(report: Report, mod_dir: Path, proto: ET.Element, previous: ET.Element) -> None:
@@ -135,12 +136,12 @@ def _check_protos(report: Report, mod_dir: Path, proto: ET.Element, previous: ET
     merged = {u.get("name", ""): u for u in proto if _low(u.tag) == "unit"}
     before = {u.get("name", "") for u in previous if _low(u.tag) == "unit"}
     lost = sorted(n for n in before if n not in merged)
-    report.check(not lost, f"no base-game unit lost ({len(merged)} units now, {len(before)} before) {lost[:5]}")
+    report.check(f"no base-game unit lost ({len(merged)} units now, {len(before)} before) {lost[:5]}", passed=not lost)
     for unit in mod:
         name = unit.get("name", "")
         d = merged.get(name)
         if d is None:
-            report.check(False, f"{name} present in the merged data")  # noqa: FBT003
+            report.check(f"{name} present in the merged data", passed=False)
             continue
         want = [
             (c.get("page"), c.get("column"), (c.text or "").strip()) for c in unit if _low(c.tag) in ("tech", "train")
@@ -153,11 +154,12 @@ def _check_protos(report: Report, mod_dir: Path, proto: ET.Element, previous: ET
                 t.text or "" for t in d if _low(t.tag) == "unittype"
             )
             report.check(
-                d.get("id") is not None and same_flags and same_types,
                 f"{name}: new unit merged (id={d.get('id')}, flags {'same' if same_flags else 'DIFFER'}, "
                 f"unit types {'same' if same_types else 'DIFFER'})",
+                passed=d.get("id") is not None and same_flags and same_types,
             )
-        report.check(not missing, f"{name}: {len(want) - len(missing)}/{len(want)} panel entries merged {missing[:4]}")
+        merged_entries = f"{name}: {len(want) - len(missing)}/{len(want)} panel entries merged {missing[:4]}"
+        report.check(merged_entries, passed=not missing)
 
 
 def _check_strings(report: Report, mod_dir: Path, raw_dir: Path, utf8_dir: Path | None) -> None:
@@ -172,9 +174,9 @@ def _check_strings(report: Report, mod_dir: Path, raw_dir: Path, utf8_dir: Path 
             loc_id = {_low(k): v for k, v in s.attrib.items()}.get("_locid")
             if _low(s.tag) == "string" and loc_id in wanted:
                 found[loc_id] = s.text or ""
-    report.check(len(found) == len(wanted), f"strings merged: {len(found)}/{len(wanted)}")
+    report.check(f"strings merged: {len(found)}/{len(wanted)}", passed=len(found) == len(wanted))
     wrong = sorted(k for k in found if found[k] != wanted[k])
-    report.check(not wrong, f"merged strings equal the mod text {wrong[:3]}")
+    report.check(f"merged strings equal the mod text {wrong[:3]}", passed=not wrong)
 
 
 def check(raw_dir: Path, mod_dir: Path, previous_dir: Path, utf8_dir: Path | None = None) -> Report:

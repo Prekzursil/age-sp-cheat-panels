@@ -44,6 +44,8 @@ TECHSTATUS_TARGET = re.compile(r'type="TechStatus"[^>]*>([^<]+)<')
 TARGET_TEXT = re.compile(r'<target type="[^"]*">([^<]*)</target>')
 """An effect target holds a plain unit, tech or type name; '=' or a quote there means an attribute landed in it."""
 PANEL_PAGES = (ROW1, ROW2, ROW3)
+COLUMNS = 6
+"""Buttons per row of a command panel."""
 POP_MINIMUM = 400
 OVERLORD_STATS = {"hitpoints": 25000, "velocity": 6.5, "los": 30, "regen": 1.0, "armor": 0.6}
 OVERLORD_ATTACKS = {"VolleyRangedAttack": (250, 1.5), "HandAttack": (300, 1.0), "BuildingAttack": (500, 2.0)}
@@ -316,7 +318,7 @@ def validate(panel: Panel, population: tuple[tuple[str, int], ...]) -> None:
     problems += [
         f"Treasury entry {n} at page {p} column {c} is off the grid"
         for p, c, n in panel.treasury + panel.treasury_trains
-        if p not in PANEL_PAGES or not 0 <= c <= 5  # noqa: PLR2004 - six columns
+        if p not in PANEL_PAGES or c not in range(COLUMNS)
     ]
     problems += [
         f"Treasury trains {n}, which is not one of the mod's units"
