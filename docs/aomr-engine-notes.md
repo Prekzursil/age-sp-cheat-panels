@@ -11,8 +11,9 @@ Sources and labels:
   entries decoded to XML (`gameplay\proto.xml`, `gameplay\techtree.xml`, `gameplay\aotg_techtree.techtree` for Arena of
   the Gods, `gameplay\tactics\*.tactics`).
 * **VERIFIED** = stated by the guide or shown by base data. **COMMUNITY** = used by working community mods.
-  **UNVERIFIED** = needs an in-game test. Nothing in this file has been tested in game yet; see
-  [In-game checks](#in-game-checks).
+  **MEASURED** = seen in game on 2026-12-08 (build 100.19.18883, skirmishes as the Atlanteans against one AI, the
+  game's merged data dumped with `DebugOutputGameData`). **UNVERIFIED** = still needs an in-game test. See
+  [In-game results](#in-game-results).
 
 ## What the mod adds
 
@@ -21,14 +22,14 @@ Three files, all additive (the community mods' layout and formats):
 | File | Content |
 |---|---|
 | `game/data/gameplay/proto_mods.xml` (`<protomods>`) | `mergeMode="add"` tech entries on `TownCenter`, `VillageCenter` and `CitadelCenter`; the new units `SPCPHerald`, `SPCPSanctum`, `SPCPAvatar` |
-| `game/data/gameplay/techtree_mods.xml` (`<techtreemods>`) | 41 new techs, all named `SPCP...` |
-| `game/data/strings/English/stringmods.txt` | 132 strings `STR_SPCP_...`, `ID = "..."   ;   Str = "..."`, UTF-8 without BOM, CRLF |
+| `game/data/gameplay/techtree_mods.xml` (`<techtreemods>`) | 51 new techs, all named `SPCP...` |
+| `game/data/strings/English/stringmods.txt` | 162 strings `STR_SPCP_...`, `ID = "..."   ;   Str = "..."`, UTF-8 without BOM, CRLF |
 
 The XML files start with their root element (no XML declaration), like every file of the four community mods.
 
 Flow: the Town Center button **SP Cheat Panel** (`SPCPOpen`, row 2, column 3) creates an invulnerable **SP Herald** at
 the clicker's Town Center; the Herald builds the **SP Sanctum** (one per player); the Sanctum holds the panel and
-trains the **SP Avatar**, which summons the Titans. After the first click the same Town Center cell shows
+trains the **SP Avatar**, whose own buttons summon the Titans. After the first click the same Town Center cell shows
 **Send another Herald** (`SPCPSendHerald`).
 
 | Sanctum | column 0 | 1 | 2 | 3 | 4 | 5 |
@@ -45,14 +46,16 @@ Row 3 keeps the Temple's Delete command (column 5) and is otherwise left to the 
 |---|---|---|
 | Tech status and Data effects belong to the researching player: "Grants the current player ...", "Sets the age for the current player". Exceptions: `TeamTech` (whole team), `all="true"`, a few global subtypes such as `MarketReset` ("for all players"). | gx:1603, gx:1677, gx:1686, gx:1908; base `ClassicalAgeAthena` enables the Minotaur only for Athena players | Only `SPCPOpen` starts OBTAINABLE; it makes the other 40 techs obtainable for the player who clicked it. VERIFIED |
 | Research points 0 make the engine research an obtainable tech by itself; `NeverAutoResearch` prevents it, also for an advanced start age and in Deathmatch, where `DeathMatchGeneral` sets every tech's research points to 0. | gx:1628; techtree.xml:496-502 | Every tech has `researchpoints 0.1` and `NeverAutoResearch` (0.1 s is Serpens66's tested value). VERIFIED |
-| `InfiniteTech`: "Self-explanatory": the tech can be researched again and again. | gx:1608; techtree.xml:6647, 6725; aotg_techtree.techtree:5611-5627 (`AOTGGaiaUniqueTech`, an `InfiniteTech` Town Center button that creates 10 Dryads per click) | Every repeatable button is an `InfiniteTech` (all but Reveal Map). The form is VERIFIED by base data (Arena of the Gods); that these free 0.1-second buttons can be clicked again and again is UNVERIFIED |
+| `InfiniteTech`: "Self-explanatory": the tech can be researched again and again. | gx:1608; techtree.xml:6647, 6725; aotg_techtree.techtree:5611-5627 (`AOTGGaiaUniqueTech`, an `InfiniteTech` Town Center button that creates 10 Dryads per click) | Every repeatable button is an `InfiniteTech` (all but Reveal Map). The form is VERIFIED by base data (Arena of the Gods). MEASURED: +Food twice gave +10,000 twice, and the summon buttons create a unit on every click |
 | `CommandAdd` / `CommandRemove` add or remove one train, tech or command entry (`proto=`, `tech=` or `command=`, plus `row`, `column`) on one protounit, for this player. | gx:1953-1960; techtree.xml:9793 (`SonsOfTheSun` removes the Oracle from the Temple), 4031 (`ArchaicAgeSet` adds the Animals of Set to the Pharaoh); aotg_techtree.techtree:5633 (`AOTGGaiaUnique` adds the `AOTGGaiaUniqueTech` button with `tech=`) | Each cell shows one button per player: a click removes the clicked tech from the Sanctum and adds the next one to the same cell (also Serpens66's pattern). VERIFIED form |
 | `DoNotQueue` lets a tech skip the queue; `NoTextMessage` drops the "researched" notification but keeps TextOutput. | gx:1607, gx:1611; techtree.xml:19348 uses `NoTextMessage` | Every tech has both. `DoNotQueue` has no base use (documented only) |
 | `TextOutput` without `all` notifies the researching player only. | gx:1675 | Every button prints one `STR_SPCP_MSG_...` line |
 | A grid has rows 0-3 and columns 0-5; `row="255" column="255"` keeps an entry off the grid. Several entries may share a cell; the grid shows the one available to the player. | gx:183-190; proto.xml:1655 (walls), 27191-27267 (the Temple's cell (0, 1) lists 23 myth units of seven pantheons) | Static entries list only the default button of each cell. VERIFIED layout, display rule COMMUNITY |
 | Town Center cells (1, 5), (2, 3) and (3, 3) are free in proto.xml on `TownCenter`, `VillageCenter` and `CitadelCenter` for all seven cultures, but Arena of the Gods' Gaia blessing ("GaiaUnique", applied to the player who picks it) adds its own button at (1, 5) on `AbstractTownCenter`, which all three protos are. No other base tech adds an entry to these grids. | proto.xml:25757, 26043, 30653; aotg_effects.xml:2586-2606; aotg_techtree.techtree:5629-5636; `extract-reference` subtracts every cell a base `CommandAdd` fills on a host's name or unit types (techtree.xml and `*.techtree`) | `SPCPOpen` and `SPCPSendHerald` sit at (2, 3), the design's fallback cell (row 3 is the Town Center's command row). `validate()` refuses a cell the reference does not list as free. Serpens66's cheat mod also puts its button at Town Center (2, 3), so with both mods enabled the two buttons share that cell. VERIFIED |
 | A new protounit starts disabled for every player unless it has `StartEnabled` (no base unit has it). | gx:321 | `SPCPOpen` enables the three units and the Avatar's summons for the clicker. VERIFIED |
-| `CreateUnit` with `generator="AbstractTownCenter"` creates the unit at the player's first Town Center. | gx:1739-1750; techtree.xml:5838 (`PharaohFirstSpawn`) | The Herald comes out of the clicker's Town Center. VERIFIED form |
+| `CreateUnit` with `generator="AbstractTownCenter"` creates the unit at the player's first Town Center; with a unit as generator, next to that unit. | gx:1739-1750; techtree.xml:5838 (`PharaohFirstSpawn`) | The Herald comes out of the clicker's Town Center; each summon appears next to the Avatar (`generator="SPCPAvatar"`). MEASURED both |
+| A train entry for a unit that has no `trainpoints` does nothing. | In game: the first build put the Titans, Guardian, Nidhogg and Osiris (none has `trainpoints`; techs and god powers create them) as train entries on the Avatar; clicking one queued nothing, and the Avatar's info panel listed them under "Builds". Units a unit does train have train points: base `ArchaicAgeSet` adds the Animals of Set (3 to 6 s) to the Pharaoh | Each summon is an `InfiniteTech` on the Avatar's grid whose `CreateUnit` creates the unit (a tech on a unit's grid works like base `OxCart`'s economy techs). MEASURED |
+| A military unit's grid shows the game's attack-move command (hotkey A) at row 1, column 0, and an entry the mod puts there is hidden. | In game: the Aztec Titan's entry at (1, 0) never showed; base `ArchaicAgeSet` places the Animals of Set in columns 1-4 | The Avatar's summons fill row 0 and then row 1 from column 1; `validate()` refuses a summon at (1, 0). MEASURED |
 | String IDs are symbolic; a mod adds them in `strings\<language>\stringmods.txt`. | base string table (24,291 symbolic IDs); the Overlord mod's stringmods.txt | `STR_SPCP_*`, English only |
 
 ## Stat changes
@@ -69,22 +72,22 @@ This is exact for the toggles on their own. A base technology researched while a
 stat with the other kind of relativity may leave part of the cheat behind after OFF if the engine applies each change to
 the current value: a Percent upgrade during God Mode multiplies the bonus too (base data uses Percent for Hitpoints once,
 BasePercent 301 times), a BasePercent train or build time upgrade during Fast Mode is multiplied by 50 when it turns
-OFF. UNVERIFIED (in-game check 7).
+OFF. UNVERIFIED (see [In-game results](#in-game-results)).
 
 | Button | Effects (this player only) | Base precedent | Status |
 |---|---|---|---|
-| +Food / Wood / Gold / Favor / All | `Resource` Absolute on Player | techtree.xml:16399; gx:1776 | VERIFIED form. The game caps Favor, so large amounts only fill it (cap value UNVERIFIED) |
+| +Food / Wood / Gold / Favor / All | `Resource` Absolute on Player | techtree.xml:16399; gx:1776 | MEASURED: Food 275 > 10,275 > 20,275 at the default 10,000; +100,000 Favor gave 100,103 Favor, so the stockpile is not capped below that |
 | Amount | swaps the five resource buttons (CommandRemove / CommandAdd) | see above | VERIFIED form |
-| Gather rate | `WorkRate` BasePercent, `action="Gather"`, on `EconomicUpgraded` (every villager) for each target of `StoryModeGeneral` (WoodResource, AbstractFarm, Huntable, Herdable, NonConvertableHerdable, WildCrops, GoldResource, AbstractTemple) and on `AbstractFishingShip` for `FishResource`; steps 2.0, 4.0, 6.0, -8.0 (normal > x2 > x5 > x10 > normal) | techtree.xml:735-756, 12516 | VERIFIED form |
-| Money Rain | `ResourceTrickleRate` +100 Food, Wood, Gold and +1 Favor per second | techtree.xml:1676 | VERIFIED form. No base tech or civilization sets `MaximumResourceTrickleRate` (gx:1799), so the toggle does not raise a cap. UNVERIFIED: AoE3 caps trickles near 10/s; if AoM does too, the rate will stay low |
-| Fast Mode | `TrainPoints` Percent on Unit, `BuildPoints` Percent on Building, `ResearchPoints` Percent on `techAll` with `ignoreageups` and `excludetypes="HeroPromotion\|ResearchableCommand"`; 0.02 / 50 | techtree.xml:960, 4680, 502; gx:1758-1759 | VERIFIED form. Age-ups are left to Free Age-Ups |
-| Population Boost | `PopulationCapAddition` +100 on TownCenter, CitadelCenter, House, Manor; `PopulationLimit` +1000 on Player | techtree.xml:540-543, 17769; gx:1903 | `PopulationCapAddition` VERIFIED; the reference stores the base population of each boosted building (15, 25, 10, 20) and `validate()` refuses a building that has none. `PopulationLimit` has no base use and two documented defaults (gx:1903 says 200, `major_gods.xml` `defaultpoplimit` 1000): UNVERIFIED. VillageCenter is left out: base data gives it no population and no base tech changes it |
-| Endless Resources | `Yield` BasePercent 1000 / -998, `action="Gather"`, for the same gatherers and targets as the gather rate | gx:1844 | **UNVERIFIED**: no base tech uses `Yield` |
-| Free Age-Ups | `ResearchPoints` and `Cost` (Food, Wood, Gold, Favor) Percent 0.01 / 100 on `techWithFlag` `AgeUpgrade` | techtree.xml:504 | VERIFIED form |
-| God Mode | `Hitpoints` BasePercent 100 / -98 on Unit and Building | techtree.xml:117 | VERIFIED form |
-| War Mode | `Damage` BasePercent 5 / -3 (`allactions="1"`) on Unit and Building, `MaximumVelocity` BasePercent 1.5 / 0.5 on Unit, `LOS` +10 / -10 on Unit | techtree.xml:69, 358, 940 | VERIFIED form |
-| Divine Powers | `GodPowerCostFactor` and `GodPowerROFFactor` Percent 0.01 / 100 on Player | techtree.xml:13807, 20765-20768; gx:2005-2006 | VERIFIED form. Single-use powers stay single-use |
-| Reveal Map | `SharedLOS all="true"`, once: you see what every other player sees | techtree.xml:18502 (`Omniscience`); gx:1686 | VERIFIED. There is no "unshare", so it is a one-click button |
+| Gather rate | `WorkRate` BasePercent, `action="Gather"`, on `EconomicUpgraded` (every villager) for each target of `StoryModeGeneral` (WoodResource, AbstractFarm, Huntable, Herdable, NonConvertableHerdable, WildCrops, GoldResource, AbstractTemple) and on `AbstractFishingShip` for `FishResource`; steps 2.0, 4.0, 6.0, -8.0 (normal > x2 > x5 > x10 > normal) | techtree.xml:735-756, 12516 | MEASURED: the labels cycle normal > x2 > x5 > x10, and at x10 two villagers brought about 28 Gold per second |
+| Money Rain | `MaximumResourceTrickleRate` +90 and `ResourceTrickleRate` +100 for Food, Wood and Gold; `ResourceTrickleRate` +10 for Favor (per second) | techtree.xml:1676; gx:1799 | MEASURED: a trickle is capped at 10 per second per resource like in AoE3 (the first build's +100 gave exactly +10 Food, Wood and Gold per second). No base data sets the cap, but `MaximumResourceTrickleRate` (Absolute or Assign only) raises it: with +90, Food, Wood and Gold rose by 3,400 and Favor by 345 in 33 s. OFF takes both back |
+| Fast Mode | `TrainPoints` Percent on Unit, `BuildPoints` Percent on Building, `ResearchPoints` Percent on `techAll` with `ignoreageups` and `excludetypes="HeroPromotion\|ResearchableCommand"`; 0.02 / 50 | techtree.xml:960, 4680, 502; gx:1758-1759 | MEASURED: the Avatar (10 s) came out at once. Age-ups are left to Free Age-Ups |
+| Population Boost | `PopulationCapAddition` +100 on TownCenter, CitadelCenter, House, Manor; `PopulationLimit` +1000 on Player | techtree.xml:540-543, 17769; gx:1903 | `PopulationCapAddition` MEASURED (one Town Center: 7/15 > 7/115); the reference stores the base population of each boosted building (15, 25, 10, 20) and `validate()` refuses a building that has none. `PopulationLimit` has no base use and two documented defaults (gx:1903 says 200, `major_gods.xml` `defaultpoplimit` 1000): UNVERIFIED. VillageCenter is left out: base data gives it no population and no base tech changes it |
+| Endless Resources | `Yield` BasePercent 1000 / -998, `action="Gather"`, for the same gatherers and targets as the gather rate | gx:1844 | MEASURED although no base tech uses `Yield`: at x10 a gold mine went from 2,999 to 2,998 while two villagers took about 677 Gold from it |
+| Free Age-Ups | `ResearchPoints` and `Cost` (Food, Wood, Gold, Favor) Percent 0.01 / 100 on `techWithFlag` `AgeUpgrade` | techtree.xml:504 | MEASURED: the Classical Age showed "Cost: 4 Food, 1s" (normally 400 Food); the base Temple requirement stays |
+| God Mode | `Hitpoints` BasePercent 100 / -98 on Unit and Building | techtree.xml:117 | MEASURED: Sanctum 1,200 > 120,000 > 1,200 and Town Center 2,400 > 240,000 > 2,400 hitpoints (ON, then OFF) |
+| War Mode | `Damage` BasePercent 5 / -3 (`allactions="1"`) on Unit and Building, `MaximumVelocity` BasePercent 1.5 / 0.5 on Unit, `LOS` +10 / -10 on Unit | techtree.xml:69, 358, 940 | MEASURED: the Avatar's lightning 350 > 1,750 and speed 7 > 10.5, the Town Center's attack 10 > 50 |
+| Divine Powers | `GodPowerCostFactor` and `GodPowerROFFactor` Percent 0.01 / 100 on Player | techtree.xml:13807, 20765-20768; gx:2005-2006 | MEASURED: a second Gaia Forest cost no Favor (its `repeatcost` is 10) and the power could be cast again at once (its cooldown is 120 s). Single-use powers stay single-use |
+| Reveal Map | `SharedLOS all="true"`, once: you see what every other player sees | techtree.xml:18502 (`Omniscience`); gx:1686 | MEASURED: the minimap showed the whole map with the AI's buildings. There is no "unshare", so it is a one-click button |
 
 ## The new units
 
@@ -106,9 +109,10 @@ and an action a tactics file defines works without a protoaction: the Priest has
 `villager.tactics` off for the clicker's Heralds with `ActionEnable` 0 (Repair, RangedAttack, Hunting, Gather, NoWork,
 HandAttack, ChopAttack, SmartDropsite), the way base `AOTGOceanusMinorWT` switches villagers' ChopAttack, Hunting and
 Gather off (aotg_techtree.techtree:6600-6608). The reference stores the action names of `villager.tactics`, so the list
-follows the game data, and `validate()` refuses an opener that leaves one on or switches Build off. UNVERIFIED: that the
-Herald then cannot gather, hunt, fight or repair; the tactics file's Build rate for `Building` may still let it help
-construct its owner's other foundations, which is harmless (in-game check 3).
+follows the game data, and `validate()` refuses an opener that leaves one on or switches Build off. MEASURED: sent to a
+gold mine, the Herald walks there and stays idle, and it still builds the Sanctum in a few seconds. UNVERIFIED: hunting,
+fighting and repairing (switched off the same way); the tactics file's Build rate for `Building` may still let it help
+construct its owner's other foundations, which is harmless.
 
 **SP Sanctum** from `Temple` (proto.xml:27129, art for all seven cultures): invulnerable, free, build limit 1, build
 points 5, no population. All Temple train, tech and command entries are removed except Delete (row 3, column 5), so a
@@ -127,9 +131,10 @@ field, 92 uses), lightning 350 Divine damage every 1.5 s, range 24, 8 bounces (3
 build limit 1, population 0, free, trained in 10 s at the Sanctum only. It stays typed `Hero` (and keeps
 `MythUnitRanged`, as base) and never `MythUnit`, `HumanSoldier` or `AbstractArcher`. Removed: `AbstractPharaoh` (it
 is not the Egyptian Pharaoh; the AI's Pharaoh logic and Pharaoh techs look for that type) and
-`LogicalTypeNeededForVictory`. Added: `ForceBuildingData`, which gives a unit that is not a building the building data a
-trainer needs (gx:402); base `Pharaoh`, `PharaohNewKingdom` and `OxCart` carry it (proto.xml:10646, 10772, 13904), and
-the Pharaoh trains the Animals of Set with it.
+`LogicalTypeNeededForVictory`. Added: `ForceBuildingData`, which gives a unit that is not a building the building data
+(work rate, queue) that training and research need (gx:402); base `Pharaoh`, `PharaohNewKingdom` and `OxCart` carry it
+(proto.xml:10646, 10772, 13904): the Pharaoh trains the Animals of Set and the OxCart's grid holds the economy techs.
+MEASURED: 25,000 hitpoints (2,500,000 with God Mode), armor 90 / 90 / 99%, lightning 350, range 24, speed 7.
 
 *Area heal (own units only).* `SPCPOpen` gives the Avatar the Town Center's `AreaHeal` with `ProtoActionAdd`
 (gx:1863; base `EyesInTheForest`, techtree.xml:6878, copies an action the same way), switches it on with
@@ -141,13 +146,16 @@ techtree.xml:7944, switches the same action on for Town Centers). The reference 
 `IncludeAlly`. UNVERIFIED: that the copy keeps the Town Center's
 `modifyamount` 1 and `maxrange` 20 (it did in AoE3), giving 50 hitpoints per second within 20.
 
-*Summons.* The Avatar's grid lists the seven playable Titans, the `AbstractTitan` protos that belong to a culture
-(`TitanCerberus` proto.xml:6368, `TitanBird` 12769, `TitanYmir` 19149, `TitanAtlantean` 24969, `TitanXingTian` 59387,
-`TitanYamataNoOrochi` 74520, `TitanCipactli` 86628; gates, previews, the campaign Titans Kronos, Gaia and Prometheus and
-the bosses have no culture), then the Guardian (33990), Nidhogg (18567) and Osiris (33928). Only `SPCPOpen` enables
-them, for the clicker. UNVERIFIED: these units have no `trainpoints` and no cost in base data (every base trainable
-unit has `trainpoints`), so the train time, and whether a train button without train points works, must be tested;
-Titans cost 10 population.
+*Summons.* The Avatar's grid holds one button per summon: the seven playable Titans, the `AbstractTitan` protos that
+belong to a culture (`TitanCerberus` proto.xml:6368, `TitanBird` 12769, `TitanYmir` 19149, `TitanAtlantean` 24969,
+`TitanXingTian` 59387, `TitanYamataNoOrochi` 74520, `TitanCipactli` 86628; gates, previews, the campaign Titans Kronos,
+Gaia and Prometheus and the bosses have no culture), then the Guardian (33990), Nidhogg (18567) and Osiris (33928), in
+row 0 and then row 1 from column 1. Each button (`SPCPSummon<unit>`) is an `InfiniteTech` whose `CreateUnit` creates
+the unit next to the Avatar; the reference stores each summon's culture and icon, so the button shows the unit's own
+icon and says "Summon the Greek Titan". `SPCPOpen` makes the buttons obtainable and enables the units, for the clicker
+only. These units have no `trainpoints` and no cost in base data, which is why train entries do not work (see the table
+above). MEASURED: the Greek Titan, the Aztec Titan and Osiris appeared next to the Avatar with their messages. A Titan
+counts 10 population and is created even past the limit (7/15 became 17/15, then 27/15).
 
 ## Keeping the AI out
 
@@ -162,10 +170,11 @@ From the stock AI scripts (`game\ai\core`) and the official syscall docs:
    every other mod tech stays UNOBTAINABLE for it. `NeverAutoResearch` stops the engine from researching them itself.
 2. **Units.** The AI trains myth units with `MythUnit` that its Temple can train, land soldiers with `HumanSoldier` or
    `AbstractArcher`, and heroes, siege and villagers from hard-coded lists (military_units.xs 1136-1361, 1612-2306,
-   utilities.xs 555-589). The new units carry none of these types, are disabled for every player until `SPCPOpen`
-   enables them for the clicker, and are trained only at the clicker's own Sanctum and Avatar.
+   utilities.xs 555-589). The new units carry none of these types and are disabled for every player until `SPCPOpen`
+   enables them for the clicker; the Avatar is trained only at the clicker's own Sanctum, and the summons are techs
+   on the Avatar's grid that only the clicker can research.
 3. **Effects.** Every effect targets the Player or ProtoUnit types, which are per player. `validate()` allows only the
-   effect types `Data`, `TechStatus`, `CreateUnit`, `TextOutput` and `SharedLOS` and the 22 Data subtypes the mod uses,
+   effect types `Data`, `TechStatus`, `CreateUnit`, `TextOutput` and `SharedLOS` and the 23 Data subtypes the mod uses,
    so `TextOutputAll`, `TextEffectOutput`, `UIAlert`, `MarketReset`, `ConsoleCommand`, `CreatePower` and anything else
    are refused; no tech is a `TeamTech`, nothing uses `includeally` or a god power relation other than Player, and the
    only `all="true"` is Reveal Map's `SharedLOS`, which changes what the researching player sees.
@@ -176,9 +185,10 @@ From the stock AI scripts (`game\ai\core`) and the official syscall docs:
    (godpowers_japanese.xs 11, 284-330), sometimes on its own Town Center. `SPCPOpen` costs nothing, so it is taken only
    when fewer than three priced techs are available there. The AI then gets an idle Herald, and `SPCPSendHerald`
    becomes obtainable in the same cell, so a later New Moon there can give it more idle Heralds. `SPCPOpen` also makes
-   the panel's techs obtainable and enables the Avatar, the Titans, the Guardian, Nidhogg and Osiris for that AI, but
-   the panel sits only on a Sanctum, which the AI never builds, only a Sanctum trains the Avatar, and no base unit trains
-   any of the summons. At worst it has idle, invulnerable Heralds (in-game check 14).
+   the panel's techs and the summon buttons obtainable and enables the Avatar, the Titans, the Guardian, Nidhogg and
+   Osiris for that AI, but the panel sits only on a Sanctum, which the AI never builds, only a Sanctum trains the
+   Avatar, the summon buttons sit only on the Avatar, and no base unit trains any of the summons. At worst it has idle,
+   invulnerable Heralds (still UNVERIFIED in game, see [In-game results](#in-game-results)).
 
 ## What `validate()` refuses
 
@@ -199,8 +209,11 @@ Every build runs `spcheat.aom.build.validate()` on the techs and units it is abo
   exactly the cells it empties; a hidden button that nothing ever adds; a cell whose clicks never come back to its
   default button or leave a stat changed (every toggle, the gather and the amount cycles); a Town Center cell that base
   units or base techs use;
-* the opener: one that does not make every button obtainable, does not enable every new unit and every Avatar summon,
-  or does not switch off every Herald action but Build (or a reference without the Herald's Build action);
+* the Avatar: two summon buttons in one cell, a summon on the attack-move cell (1, 0), a summon button that is not
+  an `InfiniteTech`, or a summon of a unit that does not exist;
+* the opener: one that does not make every button and every summon obtainable, does not enable every new unit and
+  every summoned unit, or does not switch off every Herald action but Build (or a reference without the Herald's Build
+  action);
 * the units: tech and train entries on the Herald, Sanctum or Avatar that differ from the panel definition; a missing
   unit; `StartEnabled`, `MythUnit`, `HumanSoldier` or `AbstractArcher`; an unknown flag, icon or string.
 
@@ -216,45 +229,37 @@ Ideas only; no file or XML of these mods is copied, every unit and tech is gener
   AoM modding documentation.
 * CryShana: the CryBar modding guide (additive files and merge modes).
 
-## In-game checks
+## In-game results
 
-Enable only this mod, start a skirmish against one AI of each pantheon, and check:
+Tested on 2026-12-08 with build 100.19.18883: only this mod enabled (`MythLog.txt` lists it under "Enabled Mods"),
+1v1 skirmishes on Elysium as the Atlanteans (Gaia) against one AI. Before each game a `DebugOutputGameData` dump
+(`config\user.cfg`, deleted afterwards) showed every mod tech, unit and Town Center entry merged unchanged and only
+`SPCPOpen` OBTAINABLE.
 
-1. `MythLog.txt` lists the mod under "Enabled Mods" and shows no data errors (also none for the Herald's
-   `ActionEnable` effects); the three Town Center protos show **SP Cheat Panel** at row 3, column 4 (row 2, column 3
-   counted from 0) for every pantheon, with all base buttons still there.
-2. Clicking it creates one SP Herald at the Town Center, prints the opening message, and the cell then shows **Send
-   another Herald** (clicking that creates another Herald).
-3. The Herald is invulnerable, costs no population, is not counted as an idle villager, and can only place the
-   Sanctum. It cannot gather, hunt, attack, chop, repair or drop off resources (right-click a tree, a mine, a hunt, an
-   enemy and a damaged building). Note whether it helps construct a building a villager placed (harmless). The
-   Sanctum builds in about a second, is invulnerable, and a second one cannot be placed.
-4. Every Sanctum button stays clickable after a click (InfiniteTech) and swaps to its partner in the same cell; the
-   Amount button swaps all five resource buttons; nothing is ever queued. Double-click a toggle as fast as you can: it
-   must switch once (ON, or ON then OFF), never apply ON twice before its button swaps.
-5. +Favor: how much Favor you end up with (the game's Favor cap).
-6. Money Rain: about +6,000 Food, Wood and Gold per minute; if it is near +600, the engine caps trickles and the toggle
-   must raise `MaximumResourceTrickleRate`.
-7. Each toggle ON then OFF restores the exact values (train/build/research times, population, hitpoints, damage,
-   speed, LOS, gather rate, god power cost and recharge). Gather rate x2 / x5 / x10 / normal. Then turn God Mode and
-   Fast Mode ON, research a hitpoint upgrade and a train or build time upgrade, turn them OFF, and compare with the
-   values the upgrades give without the cheats (see "Stat changes").
-8. Endless Resources: a tree or gold mine lasts much longer for your villagers (the `Yield` effect is unverified).
-9. Population Boost: +100 per Town Center, Citadel Center, House and Manor, and you can go past the usual limit.
-10. Free Age-Ups: the next age costs 1% and takes 1% of the time; the minor god choice still appears.
-11. Reveal Map shows every other player's vision; the button disappears after the click.
-12. The SP Avatar trains in 10 s at the Sanctum, one at a time; it heals your own units around it but not an ally's;
-    it does not keep you alive when everything else is destroyed.
-13. The Avatar's buttons show the seven Titans, the Guardian, Nidhogg and Osiris: does each one train, how long does
-    it take (no train points in base data), and do Titans need 10 free population.
-14. The AI: it never gets a Herald, a Sanctum, an Avatar or a Titan from the Avatar, and its `aiDebug` research lines
-    never mention `SPCP`. Repeat with a Deathmatch game and a game that starts in the Mythic Age: `SPCPOpen` must not
-    research itself for anyone. With a Japanese AI in the Mythic Age, watch where it casts New Moon; if it casts it on
-    its own Town Center while fewer than three priced techs are available there, check that it gets at most idle
-    Heralds and never a Sanctum (see "Keeping the AI out", item 5).
-15. Save with several toggles ON, load, and turn them OFF.
-16. Arena of the Gods (optional): with the Gaia blessing, the Town Center shows its Dryad button at row 2, column 6 and
-    **SP Cheat Panel** at row 3, column 4, both clickable.
+| # | Check | Result |
+|---|---|---|
+| 1 | Town Center button at row 3, column 4 | Shown with its rollover; the base buttons are all still there |
+| 2 | Opener | One SP Herald at the Town Center and the opening message; the cell then shows **Send another Herald**, which sends another Herald on every click |
+| 3 | Herald | Invulnerable, 55 hitpoints, one build button; sent to a gold mine it stays idle; builds the Sanctum in a few seconds |
+| 4 | Sanctum buttons | Three rows; every button stays clickable (InfiniteTech) and swaps to its partner in the same cell; the Amount button swaps the five resource buttons |
+| 5 | +Food / +Wood / +Favor | +10,000 per click by default, +100,000 after one Amount click; 100,103 Favor, so no Favor cap below that |
+| 6 | Money Rain | First build (no cap raise): exactly +10 per second, the engine's cap. Now: about +100 Food, Wood and Gold and +10 Favor per second; OFF stops it |
+| 7 | Toggles ON then OFF | God Mode restored 1,200 and 2,400 hitpoints exactly; the gather cycle labels and rates; War Mode, Fast Mode, Population Boost, Free Age-Ups, Divine Powers as in the table above |
+| 8 | Endless Resources | A gold mine lost 1 Gold while giving about 677 |
+| 9 | Population Boost | 7/15 became 7/115 with one Town Center |
+| 10 | Free Age-Ups | Classical Age "Cost: 4 Food, 1s"; the minor god choice and the Temple requirement stay |
+| 11 | Reveal Map | The whole map with the AI's buildings on the minimap |
+| 12 | SP Avatar | Trained at the Sanctum, one at a time, free; stats as designed |
+| 13 | Summons | First build: the train buttons did nothing and hid the Aztec Titan under attack-move. Now: each button creates its unit next to the Avatar (Greek Titan, Aztec Titan and Osiris tested), on every click; a Titan counts 10 population even past the limit |
+
+Still UNVERIFIED:
+
+1. The Avatar's area heal (own units only, 50 hitpoints per second within 20).
+2. The AI over a long game: it never gets a Herald, a Sanctum or an Avatar. Repeat with Deathmatch and a Mythic Age
+   start (nobody's opener may research itself) and with a Japanese AI casting New Moon (see "Keeping the AI out").
+3. Save with toggles ON, load, and turn them OFF; toggles with base upgrades researched in between (see "Stat changes").
+4. A very fast double click on a toggle switches it once.
+5. Arena of the Gods with the Gaia blessing: the Dryad button and **SP Cheat Panel** are both on the Town Center.
 
 ## Rebuilding
 
@@ -269,7 +274,11 @@ python -m spcheat check-package mods/aomr/SPCheatPanelMyth --game aom
 `extract-reference` reads `proto.xml`, `techtree.xml`, the other `*.techtree` files (Arena of the Gods) and `tactics\`
 from a folder decoded from the game's `Data.bar` and writes `data/aomr/reference.xml`: the three template units, the
 Town Center grids' free cells (minus every cell a base `CommandAdd` fills during a game), the playable Titans, the
-`StoryModeGeneral` gather targets, the population of the boosted buildings, the area-heal source action, the action
-names of the Herald's tactics file, and every base name and icon the mod uses (it fails if one is missing). After a
-game update, re-extract, rebuild, and let the tests show what changed. `check-package` reports the missing
-`thumbnail.png` until one is added.
+culture and icon of every summon, the `StoryModeGeneral` gather targets, the population of the boosted buildings, the
+area-heal source action, the action names of the Herald's tactics file, and every base name and icon the mod uses (it
+fails if one is missing). After a game update, re-extract, rebuild, and let the tests show what changed.
+
+To check a build in the game's own merged data, put a line `DebugOutputGameData` into
+`%USERPROFILE%\Games\Age of Mythology Retold\<profile id>\config\user.cfg`, start the game to the main menu, and delete
+the file again. The game writes the merged `proto.xml` and `techtree.xml` (UTF-16) to
+`%LOCALAPPDATA%\Temp\Age of Mythology Retold\Data\game\data\gameplay`.
