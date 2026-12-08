@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aomr-reference game-build="100.19.18883">
+  <templates>
+    <unit name="VillagerGreek">
+      <displaynameid>STR_UNIT_VILLAGER_NAME</displaynameid>
+      <rollovertextid>STR_UNIT_VILLAGER_LR</rollovertextid>
+      <shortrollovertextid>STR_UNIT_VILLAGER_SR</shortrollovertextid>
+      <editornameid>STR_UNIT_VILLAGER_EDT_NAME</editornameid>
+      <icon>resources\greek\player_color\units\villager_greek_icon.png</icon>
+      <animfile>greek\units\economic\villager_greek\villager_greek.xml</animfile>
+      <soundsetfile>greek\vo\villager_greek\villager_greek.xml</soundsetfile>
+      <obstructionradiusx>0.4900</obstructionradiusx>
+      <obstructionradiusz>0.4900</obstructionradiusz>
+      <impacttype>Unarmoured</impacttype>
+      <unitaitype>Civilian</unitaitype>
+      <movementtype>land</movementtype>
+      <turnrate>18.0000</turnrate>
+      <initialhitpoints>55.0000</initialhitpoints>
+      <maxhitpoints>55.0000</maxhitpoints>
+      <trainpoints>17.0000</trainpoints>
+      <buildlimit>100</buildlimit>
+      <sharedbuildlimitunit>VillagerGreek</sharedbuildlimitunit>
+      <sharedbuildlimitunittypes>
+        <unittype>BuildLimitSharedGreek</unittype>
+      </sharedbuildlimitunittypes>
+      <weightclass>4</weightclass>
+      <populationcount>1</populationcount>
+      <maxvelocity>3.8000</maxvelocity>
+      <los>14.0000</los>
+      <cost resourcetype="Food">50.0000</cost>
+      <carrycapacity resourcetype="Food">15.0000</carrycapacity>
+      <carrycapacity resourcetype="Wood">10.0000</carrycapacity>
+      <carrycapacity resourcetype="Gold">10.0000</carrycapacity>
+      <armor type="Hack" value="0.2500" />
+      <armor type="Pierce" value="0.3500" />
+      <armor type="Crush" value="0.9900" />
+      <unittype>LogicalTypeMinimapFilterEconomic</unittype>
+      <unittype>LogicalTypeEasySelectAvoid</unittype>
+      <unittype>LogicalTypeNeededForVictory</unittype>
+      <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+      <unittype>LogicalTypePredatorsAttack</unittype>
+      <unittype>LogicalTypeValidSPCUnitsDeadCondition</unittype>
+      <unittype>LogicalTypeGarrisonInShips</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeVillagersAttack</unittype>
+      <unittype>LogicalTypeHandUnitsAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAttack</unittype>
+      <unittype>LogicalTypeAffectedByRestoration</unittype>
+      <unittype>LogicalTypeHealed</unittype>
+      <unittype>LogicalTypeValidShiftingSandsTarget</unittype>
+      <unittype>Unit</unittype>
+      <unittype>UnitClass</unittype>
+      <unittype>EconomicUnit</unittype>
+      <unittype>AbstractVillager</unittype>
+      <unittype>Ranged</unittype>
+      <unittype>CountsTowardEconomicScore</unittype>
+      <unittype>ValidIdleVillager</unittype>
+      <unittype>AffectedByTownBell</unittype>
+      <unittype>LogicalTypeConvertsHerds</unittype>
+      <unittype>LogicalTypeEarthquakeAttack</unittype>
+      <unittype>LogicalTypeValidMeteorTarget</unittype>
+      <unittype>LogicalTypeValidTornadoAttack</unittype>
+      <unittype>LogicalTypeVillagerNotHero</unittype>
+      <unittype>LogicalTypeValidSpyTarget</unittype>
+      <unittype>LogicalTypeValidFrostTarget</unittype>
+      <unittype>EconomicUpgraded</unittype>
+      <unittype>LogicalTypeValidShockwaveTarget</unittype>
+      <unittype>LogicalTypeValidTraitorTarget</unittype>
+      <unittype>BuildLimitSharedGreek</unittype>
+      <unittype>LogicalTypeValidBloodPactTarget</unittype>
+      <hotkeycontext>BuildGreekAccel</hotkeycontext>
+      <train row="0" column="0">House</train>
+      <train row="0" column="1">Granary</train>
+      <train row="0" column="2">Storehouse</train>
+      <train row="0" column="4">Temple</train>
+      <train row="0" column="5">Dock</train>
+      <train row="1" column="0">ArcheryRange</train>
+      <train row="1" column="1">MilitaryAcademy</train>
+      <train row="1" column="2">Stable</train>
+      <train row="1" column="3">Farm</train>
+      <train row="1" column="4">Market</train>
+      <train row="1" column="5">Armory</train>
+      <train row="2" column="0">TownCenter</train>
+      <train row="255" column="0">VillageCenter</train>
+      <train row="2" column="1">WallConnector</train>
+      <train row="255" column="255">WallShort</train>
+      <train row="255" column="255">WallMedium</train>
+      <train row="255" column="255">WallLong</train>
+      <train row="2" column="2">SentryTower</train>
+      <train row="2" column="3">Fortress</train>
+      <train row="2" column="5">Wonder</train>
+      <train>TitanGate</train>
+      <train>GiantGateRam</train>
+      <train>DigPile</train>
+      <train>TrojanHorseBuilding</train>
+      <flag>CollidesWithProjectiles</flag>
+      <flag>CorpseDecays</flag>
+      <flag>ShowGarrisonButton</flag>
+      <flag>DontRotateObstruction</flag>
+      <flag>ObscuredByUnits</flag>
+      <flag>CommonCommands</flag>
+      <flag>AutoTrainable</flag>
+      <flag>HasDefaultAttack</flag>
+      <flag>NoIdleActions</flag>
+      <flag>CreateUnitGroupAutomatically</flag>
+      <flag>NonAutoFormedUnit</flag>
+      <flag>UseSharedBuildLimit</flag>
+      <command row="3" column="2">SeekShelter</command>
+      <command row="3" column="3">Repair</command>
+      <command row="3" column="4">AttackMove</command>
+      <tactics>villager.tactics</tactics>
+      <protoaction>
+        <name>Hunting</name>
+        <rate type="Herdable">1.000000</rate>
+        <rate type="Huntable">1.000000</rate>
+        <rate type="Tree">1.000000</rate>
+        <rate type="NonConvertableHerdable">1.000000</rate>
+      </protoaction>
+      <protoaction>
+        <name>ChopAttack</name>
+        <damage type="Hack">8.000000</damage>
+      </protoaction>
+      <protoaction>
+        <name>RangedAttack</name>
+        <rof>2.000000</rof>
+        <damage type="Pierce">12.000000</damage>
+        <maxrange>12.000000</maxrange>
+        <projectile>ProjectileArrowNotFlaming</projectile>
+      </protoaction>
+      <protoaction>
+        <name>Build</name>
+        <rate type="Building">1.000000</rate>
+      </protoaction>
+      <protoaction>
+        <name>Repair</name>
+        <rate type="AbstractWall">0.2000</rate>
+        <rate type="Building">0.4000</rate>
+      </protoaction>
+      <protoaction>
+        <name>Gather</name>
+        <dropsitegathering>1</dropsitegathering>
+        <rate type="AbstractTemple">0.1</rate>
+        <rate type="WoodResource">1.000000</rate>
+        <rate type="GoldResource">0.850000</rate>
+        <rate type="Herdable">0.900000</rate>
+        <rate type="Huntable">1.000000</rate>
+        <rate type="NonConvertableHerdable">0.900000</rate>
+        <rate type="WildCrops">0.700000</rate>
+        <rate type="AbstractFarm">0.700000</rate>
+        <rate type="ThePeachBlossomSpring" resource="Food">1.000000</rate>
+        <rate type="ThePeachBlossomSpring" resource="Wood">1.000000</rate>
+        <rate type="ThePeachBlossomSpring" resource="Gold">0.850000</rate>
+      </protoaction>
+      <protoaction>
+        <name>HandAttack</name>
+        <rof>1.000000</rof>
+        <damage type="Hack">6.000000</damage>
+        <damagebonus type="AbstractTower">4.00000</damagebonus>
+        <maxrange>0.500000</maxrange>
+        <defaultattack>1</defaultattack>
+      </protoaction>
+    </unit>
+    <unit name="Temple">
+      <displaynameid>STR_BLD_TEMPLE_NAME</displaynameid>
+      <rollovertextid>STR_BLD_TEMPLE_LR</rollovertextid>
+      <shortrollovertextid>STR_BLD_TEMPLE_SR</shortrollovertextid>
+      <icon>resources\shared\static_color\buildings\temple_icon.png</icon>
+      <animfile culture="greek">greek\buildings\temple\temple.xml</animfile>
+      <animfile culture="egyptian">egyptian\buildings\temple\temple.xml</animfile>
+      <animfile culture="norse">norse\buildings\temple\temple.xml</animfile>
+      <animfile culture="atlantean">atlantean\buildings\temple\temple.xml</animfile>
+      <animfile culture="chinese">chinese\buildings\temple\temple.xml</animfile>
+      <animfile culture="japanese">japanese\buildings\temple\temple.xml</animfile>
+      <animfile culture="aztec">aztec\buildings\temple\temple.xml</animfile>
+      <soundsetfile>shared\sfx\buildings\temple.xml</soundsetfile>
+      <obstructionradiusx>5.0000</obstructionradiusx>
+      <obstructionradiusz>5.0000</obstructionradiusz>
+      <impacttype>Stone</impacttype>
+      <screenshakeondestruction>0.700</screenshakeondestruction>
+      <partisantype>Militia</partisantype>
+      <partisancount>5</partisancount>
+      <movementtype>land</movementtype>
+      <initialhitpoints>1200.0000</initialhitpoints>
+      <maxhitpoints>1200.0000</maxhitpoints>
+      <buildpoints>40.0000</buildpoints>
+      <maxcontained>5</maxcontained>
+      <los>9.0000</los>
+      <displayedrange>15.0000</displayedrange>
+      <cost resourcetype="Wood">150.0000</cost>
+      <cost resourcetype="Gold">150.0000</cost>
+      <initialresource resourcetype="Favor">1.0000</initialresource>
+      <armor type="Hack" value="0.4000" />
+      <armor type="Pierce" value="0.9000" />
+      <armor type="Crush" value="0.0500" />
+      <unittype>LogicalTypeMinimapFilterEconomic</unittype>
+      <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeBuildingsNotWalls</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeVillagersAttack</unittype>
+      <unittype>LogicalTypeHandUnitsAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAttack</unittype>
+      <unittype>BuildingClass</unittype>
+      <unittype>Building</unittype>
+      <unittype>AbstractTemple</unittype>
+      <unittype>MilitaryBuilding</unittype>
+      <unittype>LogicalTypeEarthquakeAttack</unittype>
+      <unittype>LogicalTypeAffectedByRestoration</unittype>
+      <unittype>LogicalTypeValidMeteorTarget</unittype>
+      <unittype>LogicalTypeValidTornadoAttack</unittype>
+      <unittype>LogicalTypeMilitaryProductionBuilding</unittype>
+      <unittype>LogicalTypeTartarianGateValidOverlapPlacement</unittype>
+      <unittype>LogicalTypeNeededForVictory</unittype>
+      <unittype>LogicalTypeMinimapFilterMilitary</unittype>
+      <unittype>LogicalTypeBuildingThatCanBeEmpowered</unittype>
+      <unittype>CountsTowardMilitaryScore</unittype>
+      <unittype>LogicalTypeBuildingNotWonderOrTitan</unittype>
+      <unittype>LogicalTypeBuildingLarge</unittype>
+      <unittype>LogicalTypeDamageShading</unittype>
+      <unittype>LogicalTypeValidForestProtectionPlacement</unittype>
+      <unittype>LogicalTypeAffectedByBuildingChainAutoBuild</unittype>
+      <unittype>LogicalTypeBuildingThatConvertsConvertibles</unittype>
+      <unittype>LogicalTypeMinorDevotionBuilding</unittype>
+      <unittype>LogicalTypeDroppedFavorCollector</unittype>
+      <hotkeycontext>TempleAccel</hotkeycontext>
+      <train row="0" column="0">Pegasus</train>
+      <train row="0" column="1">Minotaur</train>
+      <train row="0" column="1">Centaur</train>
+      <train row="0" column="1">Cyclops</train>
+      <train row="0" column="1">LykaonVillager</train>
+      <train row="0" column="2">NemeanLion</train>
+      <train row="0" column="2">Manticore</train>
+      <train row="0" column="2">Hydra</train>
+      <train row="0" column="2">Hamadryad</train>
+      <train row="0" column="3">Chimera</train>
+      <train row="0" column="3">Colossus</train>
+      <train row="0" column="3">Medusa</train>
+      <train row="0" column="3">Siren</train>
+      <train row="0" column="4">HarpyMyth</train>
+      <train row="0" column="0">Priest</train>
+      <train row="0" column="1">Wadjet</train>
+      <train row="0" column="1">Anubite</train>
+      <train row="0" column="1">Sphinx</train>
+      <train row="0" column="2">Scarab</train>
+      <train row="0" column="2">Petsuchos</train>
+      <train row="0" column="2">ScorpionMan</train>
+      <train row="0" column="3">Phoenix</train>
+      <train row="0" column="3">Avenger</train>
+      <train row="0" column="3">Mummy</train>
+      <train row="0" column="4">Roc</train>
+      <train row="0" column="0">Hersir</train>
+      <train row="0" column="1">Troll</train>
+      <train row="0" column="1">Valkyrie</train>
+      <train row="0" column="1">Einheri</train>
+      <train row="0" column="1">Draugr</train>
+      <train row="0" column="2">BattleBoar</train>
+      <train row="0" column="2">RockGiant</train>
+      <train row="0" column="3">FrostGiant</train>
+      <train row="0" column="4">MountainGiant</train>
+      <train row="0" column="5">FireGiant</train>
+      <train row="0" column="5">FenrisWolfBrood</train>
+      <train row="0" column="5">Fafnir</train>
+      <train row="0" column="0">Oracle</train>
+      <train row="0" column="1">Automaton</train>
+      <train row="0" column="1">Promethean</train>
+      <train row="0" column="1">Caladria</train>
+      <train row="0" column="2">Satyr</train>
+      <train row="0" column="2">Behemoth</train>
+      <train row="0" column="2">StymphalianBird</train>
+      <train row="0" column="3">Centimanus</train>
+      <train row="0" column="3">Lampades</train>
+      <train row="0" column="3">Argus</train>
+      <train row="0" column="0">Pioneer</train>
+      <train row="0" column="1">QiLin</train>
+      <train row="0" column="1">YaZi</train>
+      <train row="0" column="1">QiongQi</train>
+      <train row="0" column="2">TaoTie</train>
+      <train row="0" column="2">BaiHu</train>
+      <train row="0" column="2">TaoWu</train>
+      <train row="0" column="3">QingLong</train>
+      <train row="0" column="3">HunDun</train>
+      <train row="0" column="3">ZhuQue</train>
+      <train row="0" column="0">Kitsune</train>
+      <train row="0" column="1">Jorogumo</train>
+      <train row="0" column="1">Kamaitachi</train>
+      <train row="0" column="1">Wanyudo</train>
+      <train row="0" column="2">Tengu</train>
+      <train row="0" column="2">Oni</train>
+      <train row="0" column="2">Raiju</train>
+      <train row="0" column="3">Asura</train>
+      <train row="0" column="3">Shinigami</train>
+      <train row="0" column="3">Onmoraki</train>
+      <train row="0" column="0">WarriorPriest</train>
+      <train row="0" column="1">Chaneque</train>
+      <train row="0" column="1">CentzonTotochtin</train>
+      <train row="0" column="1">Maquizcoatl</train>
+      <train row="0" column="2">ObsidianButterfly</train>
+      <train row="0" column="2">Ayotochtli</train>
+      <train row="0" column="2">Tzitzimitl</train>
+      <train row="0" column="3">Tunkuluchu</train>
+      <train row="0" column="3">Ahuizotl</train>
+      <train row="0" column="3">SoulGuide</train>
+      <tech row="1" column="0">WingedMessenger</tech>
+      <tech row="1" column="1">LabyrinthOfMinos</tech>
+      <tech row="1" column="1">SylvanLore</tech>
+      <tech row="1" column="1">PredatoryInstinct</tech>
+      <tech row="1" column="1">WillOfKronos</tech>
+      <tech row="1" column="2">RoarOfOrthus</tech>
+      <tech row="1" column="2">ChthonicRites</tech>
+      <tech row="1" column="2">HallowedWoodlands</tech>
+      <tech row="1" column="3">FaceOfTheGorgon</tech>
+      <tech row="1" column="3">FlamesOfTyphon</tech>
+      <tech row="1" column="3">HandOfTalos</tech>
+      <tech row="1" column="3">ShoulderOfTalos</tech>
+      <tech row="1" column="3">EnchantedHymn</tech>
+      <tech row="1" column="4">NepheleanHarpy</tech>
+      <tech row="2" column="0">OlympianParentage</tech>
+      <tech row="2" column="1">TempleOfHealing</tech>
+      <tech row="2" column="1">GoldenApples</tech>
+      <tech row="2" column="1">Dionysia</tech>
+      <tech row="2" column="2">Oracle</tech>
+      <tech row="2" column="2">HymnOfTheWildwood</tech>
+      <tech row="2" column="3">MonstrousRage</tech>
+      <tech row="2" column="3">PiousSacrifice</tech>
+      <tech row="1" column="0">HandsOfThePharaoh</tech>
+      <tech row="1" column="1">FeetOfTheJackal</tech>
+      <tech row="1" column="1">Criosphinx</tech>
+      <tech row="1" column="1">Hieracosphinx</tech>
+      <tech row="1" column="2">FuneralRites</tech>
+      <tech row="1" column="2">Crocodilopolis</tech>
+      <tech row="1" column="3">AtefCrown</tech>
+      <tech row="1" column="4">NewKingdom</tech>
+      <tech row="2" column="0">Clairvoyance</tech>
+      <tech row="2" column="1">Shaduf</tech>
+      <tech row="2" column="1">Necropolis</tech>
+      <tech row="2" column="2">SpiritOfMaat</tech>
+      <tech row="2" column="2">CrimsonLinen</tech>
+      <tech row="2" column="3">Nebty</tech>
+      <tech row="1" column="0">HallOfThanes</tech>
+      <tech row="1" column="0">Safeguard</tech>
+      <tech row="1" column="0">AvengingSpirit</tech>
+      <tech row="2" column="0">EyesInTheForest</tech>
+      <tech row="1" column="1">Gjallarhorn</tech>
+      <tech row="1" column="1">CaveTroll</tech>
+      <tech row="1" column="1">Disablot</tech>
+      <tech row="1" column="1">Valgaldr</tech>
+      <tech row="1" column="2">GraniteMaw</tech>
+      <tech row="1" column="3">Rime</tech>
+      <tech row="1" column="4">Jotuns</tech>
+      <tech row="2" column="1">ThurisazRune</tech>
+      <tech row="2" column="1">NineWaves</tech>
+      <tech row="2" column="0">FeastsOfRenown</tech>
+      <tech row="2" column="2">Rampage</tech>
+      <tech row="2" column="3">GraniteBlood</tech>
+      <tech row="1" column="0">Channels</tech>
+      <tech row="1" column="0">TemporalChaos</tech>
+      <tech row="1" column="0">EmpyreanSpeed</tech>
+      <tech row="1" column="1">AlluvialClay</tech>
+      <tech row="1" column="1">HephaestusRevenge</tech>
+      <tech row="1" column="2">Gemini</tech>
+      <tech row="1" column="2">RheiasGift</tech>
+      <tech row="1" column="3">AsperBlood</tech>
+      <tech row="1" column="3">GuardianOfIo</tech>
+      <tech row="1" column="3">Titanomachy</tech>
+      <tech row="1" column="4">Celerity</tech>
+      <tech row="1" column="5">MythicRejuvenation</tech>
+      <tech row="2" column="0">Perception</tech>
+      <tech row="2" column="1">VolcanicForge</tech>
+      <tech row="2" column="1">HeartOfTheTitans</tech>
+      <tech row="2" column="2">PropheticSight</tech>
+      <tech row="2" column="2">SonsOfTheSun</tech>
+      <tech row="2" column="3">HeroicRenewal</tech>
+      <tech row="1" column="0">DivineLight</tech>
+      <tech row="1" column="0">EastWind</tech>
+      <tech row="1" column="0">SkyFire</tech>
+      <tech row="1" column="1">QiLinsBlessing</tech>
+      <tech row="1" column="1">SonOfLoong</tech>
+      <tech row="1" column="1">RageOfSlaughter</tech>
+      <tech row="1" column="1">SinisterDefiance</tech>
+      <tech row="1" column="2">FrenziedDash</tech>
+      <tech row="1" column="2">BottomlessStomach</tech>
+      <tech row="1" column="3">RisingTide</tech>
+      <tech row="1" column="3">PowerOfChaos</tech>
+      <tech row="1" column="3">SongOfMidsummer</tech>
+      <tech row="1" column="4">FlamingBlood</tech>
+      <tech row="2" column="1">Reincarnation</tech>
+      <tech row="2" column="2">SpoilsOfWar</tech>
+      <tech row="2" column="3">RockSolid</tech>
+      <tech row="1" column="0">WisdomOfNine</tech>
+      <tech row="1" column="1">WindSickles</tech>
+      <tech row="1" column="1">CondemnedSoul</tech>
+      <tech row="1" column="1">DeadlySnare</tech>
+      <tech row="1" column="2">AsceticPractices</tech>
+      <tech row="1" column="2">ThunderousPresence</tech>
+      <tech row="1" column="2">DeadlyRage</tech>
+      <tech row="1" column="3">BurningMalevolence</tech>
+      <tech row="1" column="3">RestlessArmy</tech>
+      <tech row="1" column="3">EternalHaunting</tech>
+      <tech row="2" column="0">CrushingWaves</tech>
+      <tech row="2" column="1">IvoryNetsuke</tech>
+      <tech row="2" column="2">DenDenDrums</tech>
+      <tech row="2" column="2">OniMask</tech>
+      <tech row="1" column="0">FeastOfTlaxochimaco</tech>
+      <tech row="1" column="1">OmetochtlisRevelry</tech>
+      <tech row="1" column="1">OldCoyotesSpirit</tech>
+      <tech row="1" column="1">OmenOfMalinalco</tech>
+      <tech row="1" column="2">WingsOfItzpapalotl</tech>
+      <tech row="1" column="2">CentzonHuitznahua</tech>
+      <tech row="1" column="3">TorchOfMisfortune</tech>
+      <tech row="1" column="4">OmenOfDeath</tech>
+      <tech row="2" column="0">TeponaztliDrums</tech>
+      <tech row="2" column="1">CoyolxauhquiStone</tech>
+      <tech row="2" column="1">FloweryWars</tech>
+      <tech row="2" column="2">TecciztecatlsPenance</tech>
+      <tech row="2" column="3">NecklaceOfEyeballs</tech>
+      <tech row="2" column="5">Omniscience</tech>
+      <flag>PrayableTo</flag>
+      <flag>HideResourceInventory</flag>
+      <flag>UnlimitedSupply</flag>
+      <flag>CollidesWithProjectiles</flag>
+      <flag>Immoveable</flag>
+      <flag>ObscuresUnits</flag>
+      <flag>NonAutoFormedUnit</flag>
+      <flag>Doppled</flag>
+      <flag>SelectWithObstruction</flag>
+      <flag>PaintTextureWhenPlacing</flag>
+      <flag>FlattenGround</flag>
+      <flag>HasGatherPoint</flag>
+      <flag>CanAutoHeal</flag>
+      <flag>CreateUnitGroupAutomatically</flag>
+      <flag>KeepGarrisonTimeshift</flag>
+      <contain>LogicalTypePickable</contain>
+      <command row="1" column="1">CancelBuilding</command>
+      <command row="2" column="4">FlareAtUnit</command>
+      <command row="3" column="0">SetGatherPoint</command>
+      <command row="3" column="1">Eject</command>
+      <command row="3" column="4">MoveNearbyPriestToUnit</command>
+      <command row="3" column="5">Delete</command>
+      <command row="3" column="2">AutoAssignDevotedUnits</command>
+      <command row="3" column="3">AutoSupplyAutoAssignDevotedUnits</command>
+      <tactics>temple.tactics</tactics>
+      <protoaction>
+        <name>AreaHeal</name>
+        <modifyamount>15</modifyamount>
+        <maxrange>15</maxrange>
+        <slowhealmultiplier>0.50</slowhealmultiplier>
+        <modifytargetlimit>3</modifytargetlimit>
+      </protoaction>
+      <protoaction>
+        <name>BlessingAreaHeal</name>
+        <modifyamount>1</modifyamount>
+        <maxrange>15</maxrange>
+        <slowhealmultiplier>0.50</slowhealmultiplier>
+        <modifytargetlimit>5</modifytargetlimit>
+      </protoaction>
+    </unit>
+    <unit name="SonOfOsiris">
+      <displaynameid>STR_UNIT_SON_OF_OSIRIS_NAME</displaynameid>
+      <rollovertextid>STR_UNIT_SON_OF_OSIRIS_LR</rollovertextid>
+      <shortrollovertextid>STR_UNIT_SON_OF_OSIRIS_SR</shortrollovertextid>
+      <icon>resources\egyptian\player_color\units\son_of_osiris_icon.png</icon>
+      <animfile>egyptian\units\hero\son_of_osiris\son_of_osiris.xml</animfile>
+      <soundsetfile>egyptian\vo\son_of_osiris\son_of_osiris.xml</soundsetfile>
+      <obstructionradiusx>0.4900</obstructionradiusx>
+      <obstructionradiusz>0.4900</obstructionradiusz>
+      <impacttype>Unarmoured</impacttype>
+      <unitaitype>RangedCombative</unitaitype>
+      <autoattackrange>18.0000</autoattackrange>
+      <formationorder>4</formationorder>
+      <movementtype>land</movementtype>
+      <turnrate>18.0000</turnrate>
+      <initialhitpoints>420.0000</initialhitpoints>
+      <maxhitpoints>420.0000</maxhitpoints>
+      <weightclass>6</weightclass>
+      <maxcontained>1</maxcontained>
+      <maxvelocity>3.6000</maxvelocity>
+      <los>20.0000</los>
+      <bloodgroupoverride>defaultmythblood</bloodgroupoverride>
+      <armor type="Hack" value="0.3000" />
+      <armor type="Pierce" value="0.5000" />
+      <armor type="Crush" value="0.9900" />
+      <culture>Egyptian</culture>
+      <unittype>LogicalTypeMinimapFilterMilitary</unittype>
+      <unittype>LogicalTypeHandUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeGarrisonInShips</unittype>
+      <unittype>LogicalTypeRangedUnitsAutoAttack</unittype>
+      <unittype>LogicalTypeVillagersAttack</unittype>
+      <unittype>LogicalTypeHandUnitsAttack</unittype>
+      <unittype>LogicalTypeRangedUnitsAttack</unittype>
+      <unittype>CountsTowardMilitaryScore</unittype>
+      <unittype>UnitClass</unittype>
+      <unittype>Unit</unittype>
+      <unittype>MythUnitRanged</unittype>
+      <unittype>AbstractEmpowerer</unittype>
+      <unittype>AbstractHealer</unittype>
+      <unittype>MilitaryUnit</unittype>
+      <unittype>Hero</unittype>
+      <unittype>AbstractPharaoh</unittype>
+      <unittype>Ranged</unittype>
+      <unittype>LogicalTypeConvertsHerds</unittype>
+      <unittype>LogicalTypeEarthquakeAttack</unittype>
+      <unittype>LogicalTypeValidMeteorTarget</unittype>
+      <unittype>LogicalTypeValidTornadoAttack</unittype>
+      <unittype>LogicalTypeValidShiftingSandsTarget</unittype>
+      <unittype>LogicalTypeParticipatesInBattlecries</unittype>
+      <unittype>LogicalTypeValidSpyTarget</unittype>
+      <unittype>LogicalTypeValidFrostTarget</unittype>
+      <unittype>HeroShadowUpgraded</unittype>
+      <unittype>LogicalTypeLandMilitary</unittype>
+      <unittype>LogicalTypeNeededForVictory</unittype>
+      <unittype>LogicalTypeMinimapFilterEconomic</unittype>
+      <unittype>MajorHero</unittype>
+      <unittype>LogicalTypeFindMilitaryHero</unittype>
+      <unittype>LogicalTypeDivineImmunity</unittype>
+      <hotkeycontext>PharaohAccel</hotkeycontext>
+      <flag>CollidesWithProjectiles</flag>
+      <flag>CorpseDecays</flag>
+      <flag>ShowGarrisonButton</flag>
+      <flag>DontRotateObstruction</flag>
+      <flag>ObscuredByUnits</flag>
+      <flag>CanAutoHeal</flag>
+      <flag>ExcludeFromMoveAllMilitary</flag>
+      <flag>CommonCommands</flag>
+      <flag>MilitaryCommands</flag>
+      <flag>AutoCommandStartDisabled</flag>
+      <flag>HideGarrisonFlag</flag>
+      <flag>CreateUnitGroupAutomatically</flag>
+      <flag>DeleteConfirmation</flag>
+      <contain external="1">LogicalTypePickable</contain>
+      <tactics>son_of_osiris.tactics</tactics>
+      <protoaction>
+        <name>Heal</name>
+        <type>Heal</type>
+        <rate type="LogicalTypeHealed">15.00000</rate>
+        <slowhealmultiplier>0.50</slowhealmultiplier>
+      </protoaction>
+      <protoaction>
+        <name>LightningAttack</name>
+        <rof>3.000000</rof>
+        <damage type="Divine">35.00000</damage>
+        <damagebonus type="MythUnit">3.000000</damagebonus>
+        <maxrange>18.000000</maxrange>
+        <numberbounces>4</numberbounces>
+      </protoaction>
+      <protoaction>
+        <name>Pickup</name>
+        <type>Pickup</type>
+        <maxrange>1</maxrange>
+        <rate type="LogicalTypePickable">1.00000</rate>
+      </protoaction>
+      <protoaction>
+        <name>DropOff</name>
+        <type>DropOff</type>
+        <maxrange>1</maxrange>
+        <rate type="AbstractTemple">1.00000</rate>
+      </protoaction>
+    </unit>
+  </templates>
+  <hosts>
+    <host name="TownCenter" free="2,3 3,3" />
+    <host name="VillageCenter" free="2,2 2,3 3,3" />
+    <host name="CitadelCenter" free="2,3 3,3" />
+  </hosts>
+  <titans>
+    <titan>TitanCerberus</titan>
+    <titan>TitanBird</titan>
+    <titan>TitanYmir</titan>
+    <titan>TitanAtlantean</titan>
+    <titan>TitanXingTian</titan>
+    <titan>TitanYamataNoOrochi</titan>
+    <titan>TitanCipactli</titan>
+  </titans>
+  <summons>
+    <unit name="TitanCerberus" culture="Greek" icon="resources\greek\player_color\units\titan_greek_icon.png" />
+    <unit name="TitanBird" culture="Egyptian" icon="resources\egyptian\player_color\units\titan_egyptian_icon.png" />
+    <unit name="TitanYmir" culture="Norse" icon="resources\norse\player_color\units\titan_norse_icon.png" />
+    <unit name="TitanAtlantean" culture="Atlantean" icon="resources\atlantean\player_color\units\titan_atlantean_icon.png" />
+    <unit name="TitanXingTian" culture="Chinese" icon="resources\chinese\player_color\units\titan_chinese_icon.png" />
+    <unit name="TitanYamataNoOrochi" culture="Japanese" icon="resources\japanese\player_color\units\titan_japanese_icon.png" />
+    <unit name="TitanCipactli" culture="Aztec" icon="resources\aztec\player_color\units\titan_cipactli_icon.png" />
+    <unit name="Guardian" culture="" icon="resources\spc\player_color\units\guardian_icon.png" />
+    <unit name="Nidhogg" culture="Norse" icon="resources\norse\player_color\units\nidhogg_icon.png" />
+    <unit name="Osiris" culture="" icon="resources\spc\player_color\units\osiris_icon.png" />
+  </summons>
+  <gather>
+    <target>WoodResource</target>
+    <target>AbstractFarm</target>
+    <target>Huntable</target>
+    <target>Herdable</target>
+    <target>NonConvertableHerdable</target>
+    <target>WildCrops</target>
+    <target>GoldResource</target>
+    <target>AbstractTemple</target>
+  </gather>
+  <popcap>
+    <unit name="TownCenter" value="15" />
+    <unit name="CitadelCenter" value="25" />
+    <unit name="House" value="10" />
+    <unit name="Manor" value="20" />
+  </popcap>
+  <actions>
+    <action unit="TownCenter" name="AreaHeal" type="AutoRangedModify" modifytype="HealRate" includeally="false" />
+  </actions>
+  <tactics>
+    <unit name="VillagerGreek" actions="Build Repair RangedAttack Hunting Gather NoWork HandAttack ChopAttack SmartDropsite" />
+  </tactics>
+  <names>
+    <name kind="proto">Guardian</name>
+    <name kind="proto">Nidhogg</name>
+    <name kind="proto">Osiris</name>
+    <name kind="proto">TownCenter</name>
+    <name kind="proto">CitadelCenter</name>
+    <name kind="proto">House</name>
+    <name kind="proto">Manor</name>
+    <name kind="unittype">Unit</name>
+    <name kind="unittype">Building</name>
+    <name kind="unittype">EconomicUpgraded</name>
+    <name kind="unittype">AbstractFishingShip</name>
+    <name kind="unittype">FishResource</name>
+    <name kind="unittype">AbstractTownCenter</name>
+    <name kind="techflag">AgeUpgrade</name>
+    <name kind="techflag">InfiniteTech</name>
+    <name kind="techflag">NeverAutoResearch</name>
+    <name kind="techflag">NoTextMessage</name>
+    <name kind="techtype">HeroPromotion</name>
+    <name kind="techtype">ResearchableCommand</name>
+    <name kind="unitflag">Invulnerable</name>
+    <name kind="unitflag">ForceBuildingData</name>
+    <name kind="icon">resources\shared\static_color\buildings\temple_icon.png</name>
+    <name kind="icon">resources\greek\player_color\units\villager_greek_icon.png</name>
+    <name kind="icon">resources\nature\berry_bush_icon.png</name>
+    <name kind="icon">resources\shared\static_color\buildings\wood_pile_icon.png</name>
+    <name kind="icon">resources\nature\mines\gold_mine_icon.png</name>
+    <name kind="icon">resources\greek_demeter\static_color\technologies\pious_sacrifice_icon.png</name>
+    <name kind="icon">resources\greek\static_color\god_powers\plenty_vault_icon.png</name>
+    <name kind="icon">resources\shared\static_color\technologies\coinage_icon.png</name>
+    <name kind="icon">resources\shared\static_color\technologies\pickaxe_icon.png</name>
+    <name kind="icon">resources\greek\static_color\technologies\vaults_of_erebus_icon.png</name>
+    <name kind="icon">resources\atlantean\static_color\technologies\celerity_icon.png</name>
+    <name kind="icon">resources\shared\static_color\buildings\house_icon.png</name>
+    <name kind="icon">resources\shared\static_color\technologies\shaft_mine_icon.png</name>
+    <name kind="icon">resources\shared\static_color\technologies\mythic_age_icon.png</name>
+    <name kind="icon">resources\greek\static_color\technologies\aegis_shield_icon.png</name>
+    <name kind="icon">resources\shared\static_color\technologies\iron_weapons_icon.png</name>
+    <name kind="icon">resources\chinese\static_color\technologies\divine_light_icon.png</name>
+    <name kind="icon">resources\shared\static_color\technologies\omniscience_icon.png</name>
+    <name kind="icon">resources\egyptian\player_color\units\son_of_osiris_icon.png</name>
+    <name kind="icon">resources\greek\player_color\units\titan_greek_icon.png</name>
+    <name kind="icon">resources\egyptian\player_color\units\titan_egyptian_icon.png</name>
+    <name kind="icon">resources\norse\player_color\units\titan_norse_icon.png</name>
+    <name kind="icon">resources\atlantean\player_color\units\titan_atlantean_icon.png</name>
+    <name kind="icon">resources\chinese\player_color\units\titan_chinese_icon.png</name>
+    <name kind="icon">resources\japanese\player_color\units\titan_japanese_icon.png</name>
+    <name kind="icon">resources\aztec\player_color\units\titan_cipactli_icon.png</name>
+    <name kind="icon">resources\spc\player_color\units\guardian_icon.png</name>
+    <name kind="icon">resources\norse\player_color\units\nidhogg_icon.png</name>
+    <name kind="icon">resources\spc\player_color\units\osiris_icon.png</name>
+  </names>
+</aomr-reference>

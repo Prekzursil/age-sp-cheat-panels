@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spcheat"
-version = "3.0.0"
+version = "3.1.0"
 description = "Generators and checks for the SP Cheat Panel single-player mods for Age of Empires III: DE and Age of Mythology: Retold"
 readme = "README.md"
 license = "MIT"

@@ -39,8 +39,20 @@ measured in game: [docs/aoe3de.md](docs/aoe3de.md).
 
 ## SP Cheat Panel Myth (Age of Mythology: Retold)
 
-One mod that merges the ideas of four popular community mods into one panel with toggles, for your faction only. See
-[docs/aomr.md](docs/aomr.md).
+![The SP Sanctum in Age of Mythology: Retold](mods/aomr/SPCheatPanelMyth/thumbnail.png)
+
+Select your Town Center → click **SP Cheat Panel (single player)** (third row, fourth button) → build the **SP
+Sanctum** with the free Herald → select the Sanctum. Works for all seven pantheons.
+
+| Row | Buttons |
+|---|---|
+| 1 | +Food · +Wood · +Gold · +Favor · +all four (1,000, 10,000 or 100,000 per click) · Amount switch |
+| 2 | Gather rate (x2 / x5 / x10) · Money Rain (+100 per second) · Fast Mode (x50) · Population Boost · Endless Resources · Free Age-Ups |
+| 3 | God Mode (x100 hitpoints) · War Mode · Divine Powers · Reveal Map · **SP Avatar** hero, whose buttons summon the Titans of all seven pantheons, the Guardian, Nidhogg and Osiris |
+
+It merges the ideas of four community mods (*2X Resources cheat tech*, *Infinite wood and gold*, *Super unit
+(Overlord)* and *Beyonders Game - Overpowered Unit*) into one panel: no duplicates, every mode a toggle, nothing for
+the computer players. Details, limits and what was measured in game: [docs/aomr.md](docs/aomr.md).
 
 ## Install
 
@@ -80,6 +92,7 @@ python -m venv .venv
 python -m spcheat aoe3 build         # regenerate mods/aoe3de/SPCheatPanel
 python -m spcheat aom build          # regenerate mods/aomr/SPCheatPanelMyth
 python -m spcheat check-package mods/aoe3de/SPCheatPanel --game aoe3
+python -m spcheat check-package mods/aomr/SPCheatPanelMyth --game aom
 python -m pytest --cov               # 100% line and branch coverage
 bash scripts/verify                  # every lane of the quality gate, as in CI
 ```
