@@ -63,10 +63,10 @@ def test_committed_mod_is_up_to_date(built: Path, name: str) -> None:
     assert (AOM_MOD / name).read_bytes() == (built / name).read_bytes()
 
 
-def test_committed_mod_is_ready_to_publish_but_for_the_thumbnail() -> None:
+def test_committed_mod_is_ready_to_publish() -> None:
     report = package.check(AOM_MOD, "aom")
     assert report.uploaded == [PROTO, TECHTREE, STRINGS]
-    assert report.problems == ["thumbnail.png is missing (the publish dialog asks for one)"]
+    assert report.problems == []
 
 
 def test_build_result_summarises(aom_ref: reference.Reference, tmp_path: Path) -> None:
@@ -206,9 +206,11 @@ def test_avatar_is_a_limited_super_hero_and_summoner(built: Path, aom_ref: refer
     lightning = next(a for a in avatar.findall("protoaction") if a.findtext("name") == "LightningAttack")
     assert float(lightning.findtext("damage") or "0") == build.AVATAR_LIGHTNING["damage"]
     assert lightning.findtext("numberbounces") == str(build.AVATAR_BOUNCES)
-    trains = [(t.get("row"), t.get("column"), t.text) for t in avatar.findall("train")]
-    assert [t for _, _, t in trains] == [*aom_ref.titans, *panel.SUMMON_EXTRAS]
-    assert all(int(r or "9") < panel.ROWS for r, _, _ in trains)
+    assert avatar.findall("train") == []  # the summoned units have no train points; techs create them
+    techs = [(t.get("row"), t.get("column"), t.text) for t in avatar.findall("tech")]
+    assert [t for _, _, t in techs] == [f"SPCPSummon{u}" for u in (*aom_ref.titans, *panel.SUMMON_EXTRAS)]
+    assert all(int(r or "9") < panel.ROWS for r, _, _ in techs)
+    assert ("1", "0") not in [(r, c) for r, c, _ in techs]
 
 
 def test_strings_cover_every_reference(built: Path) -> None:
@@ -391,21 +393,41 @@ MUTATIONS: list[tuple[Mutation, str]] = [
     (lambda p: _strip(p, "SPCPGodOn", "CommandAdd"), "SPCPGodOff: never added to the grid"),
     (lambda p: p.cells.update(SPCPGodOff=(3, 0)), "SPCPGodOff at row 3 column 0 is off the grid"),
     (lambda p: p.cells.update(SPCPGodOff=(2, 6)), "SPCPGodOff at row 2 column 6 is off the grid"),
-    (lambda p: p.avatar_trains.append((-1, 0, "Guardian")), "Guardian at row -1 column 0 is off the grid"),
+    (
+        lambda p: p.avatar_techs.append((-1, 0, "SPCPSummonGuardian")),
+        "SPCPSummonGuardian at row -1 column 0 is off the grid",
+    ),
+    (
+        lambda p: p.avatar_techs.append((1, 0, "SPCPSummonOsiris")),
+        r"SPCPSummonOsiris sits on the Avatar's attack-move cell \(1, 0\)",
+    ),
+    (lambda p: p.avatar_techs.append((0, 0, "SPCPSummonOsiris")), r"Avatar cell \(0, 0\) lists 2 buttons"),
+    (lambda p: p.avatar_techs.append((2, 0, "SPCPGodOn")), "SPCPGodOn is not a summon tech"),
+    (
+        lambda p: setattr(_tech(p, "SPCPSummonNidhogg"), "flags", model.ONCE.flags),
+        "SPCPSummonNidhogg: a panel button needs InfiniteTech",
+    ),
     (lambda p: p.herald_trains.append((0, 6, panel.SANCTUM)), "SPCPSanctum at row 0 column 6 is off the grid"),
     (lambda p: p.defaults.append("SPCPGodOff"), r"cell \(2, 0\) lists 2 default entries"),
     (lambda p: p.sanctum_trains.append((2, 0, panel.AVATAR)), r"cell \(2, 0\) lists 2 default entries"),
     (lambda p: p.defaults.append(panel.OPEN), "SPCPOpen is not a Sanctum tech"),
     (lambda p: p.sanctum_trains.append((2, 5, "Hoplite")), "Hoplite is not one of the mod's units"),
     (lambda p: p.herald_trains.append((0, 1, "House")), "House is not one of the mod's units"),
-    (lambda p: p.avatar_trains.append((2, 0, "Nope")), "the Avatar summons Nope, which does not exist"),
+    (lambda p: p.summons.update(SPCPSummonGuardian="Nope"), "the Avatar summons Nope, which does not exist"),
     (lambda p: p.town_center.append((2, 3, "Nope")), "Town Center entry Nope is not a mod tech"),
     (lambda p: p.town_center.append((0, 0, panel.OPEN)), r"TownCenter: cell \(0, 0\) is taken in base data"),
     (
         lambda p: p.town_center.append((1, 5, panel.OPEN)),  # Arena of the Gods' Gaia blessing adds a button there
         r"TownCenter: cell \(1, 5\) is taken in base data",
     ),
-    (lambda p: _strip(p, panel.OPEN, ""), "SPCPOpen must make every panel tech and SPCPSendHerald obtainable"),
+    (
+        lambda p: _strip(p, panel.OPEN, ""),
+        "SPCPOpen must make every panel tech, every summon and SPCPSendHerald obtainable",
+    ),
+    (
+        lambda p: _drop_effect(p, panel.OPEN, lambda e: e.text != "SPCPSummonOsiris"),
+        "SPCPOpen must make every panel tech, every summon and SPCPSendHerald obtainable",
+    ),
     (
         lambda p: _drop_effect(
             p, panel.OPEN, lambda e: not (e.subtype == "Enable" and e.target == proto("SPCPAvatar"))
@@ -430,6 +452,10 @@ MUTATIONS: list[tuple[Mutation, str]] = [
     (
         lambda p: _drop_effect(p, "SPCPRainOff", lambda e: e.get("resource") != "Wood"),
         "SPCPRainOn > SPCPRainOff: ResourceTrickleRate resource=Wood on Player does not return to its start value",
+    ),
+    (
+        lambda p: _rewrite(p, "SPCPRainOff", lambda e: _with(e, "amount", "-80.00", "MaximumResourceTrickleRate")),
+        "SPCPRainOn > SPCPRainOff: MaximumResourceTrickleRate resource=Food on Player does not return",
     ),
     (
         lambda p: _rewrite(p, "SPCPFastOff", lambda e: _with(e, "relativity", "BasePercent", "TrainPoints")),
@@ -508,7 +534,8 @@ UNIT_MUTATIONS: list[tuple[int, Callable[[ET.Element], object], str]] = [
     (0, lambda u: _first(u, "train").set("column", "1"), "SPCPHerald: its tech and train entries differ"),
     (1, lambda u: _first(u, "tech").set("row", "1"), "SPCPSanctum: its tech and train entries differ"),
     (1, lambda u: u.remove(_first(u, "train")), "SPCPSanctum: its tech and train entries differ"),
-    (2, lambda u: _first(u, "train").set("row", "2"), "SPCPAvatar: its tech and train entries differ"),
+    (2, lambda u: _first(u, "tech").set("row", "2"), "SPCPAvatar: its tech and train entries differ"),
+    (2, lambda u: _add(u, "train", "TitanCerberus"), "SPCPAvatar: its tech and train entries differ"),
     (2, lambda u: _add(u, "tech", panel.OPEN), "SPCPAvatar: its tech and train entries differ"),
 ]
 

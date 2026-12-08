@@ -150,6 +150,11 @@ def trickle(res: str, amount: float) -> Effect:
     return data("ResourceTrickleRate", amount, "Absolute", player(), resource=res)
 
 
+def trickle_cap(res: str, amount: float) -> Effect:
+    """Change the most a trickle of ``res`` gives per second (gx:1799: Absolute and Assign only)."""
+    return data("MaximumResourceTrickleRate", amount, "Absolute", player(), resource=res)
+
+
 def enable(unit: str) -> Effect:
     """Make a protounit trainable or buildable for this player (base ClassicalAgeGreek)."""
     return data("Enable", 1.0, "Absolute", proto(unit))

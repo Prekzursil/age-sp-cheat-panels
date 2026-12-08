@@ -11,6 +11,10 @@ def test_data_effects_write_the_base_syntax() -> None:
         '<target type="Player" /></effect>'
     )
     assert 'subtype="ResourceTrickleRate" resource="Favor"' in model.trickle("Favor", 1).xml()
+    assert model.trickle_cap("Gold", 90).xml() == (
+        '<effect type="Data" amount="90.00" subtype="MaximumResourceTrickleRate" resource="Gold" '
+        'relativity="Absolute"><target type="Player" /></effect>'
+    )
     assert model.enable("SPCPHerald").xml().endswith('<target type="ProtoUnit">SPCPHerald</target></effect>')
     assert model.data("Cost", 0.5, "Percent", model.with_flag("AgeUpgrade"), resource="Food").xml() == (
         '<effect type="Data" amount="0.50" subtype="Cost" resource="Food" relativity="Percent">'

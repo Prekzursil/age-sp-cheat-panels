@@ -62,7 +62,9 @@ HOSTS = """
 </unit>
 <unit name="VillageCenter"><train row="2" column="2">Hero</train></unit>
 <unit name="CitadelCenter"><populationcapaddition>25.0000</populationcapaddition></unit>
-<unit name="TitanCerberus"><culture>Greek</culture><unittype>AbstractTitan</unittype></unit>
+<unit name="TitanCerberus">
+  <culture>Greek</culture><icon>resources\\greek\\titan.png</icon><unittype>AbstractTitan</unittype>
+</unit>
 <unit name="TitanKronos"><unittype>AbstractTitan</unittype></unit>
 <unit name="Hoplite"><culture>Greek</culture><unittype>HumanSoldier</unittype></unit>
 <unit name="SPCPHerald"><populationcapaddition>1</populationcapaddition></unit>
@@ -130,7 +132,9 @@ def catalog(wanted: reference.Wanted) -> tuple[str, str]:
     """Units and techs that carry every name ``wanted`` asks for (except the explicit units above)."""
     explicit = {"TownCenter", "VillageCenter", "CitadelCenter"}
     units = "".join(
-        f'<unit name="{name}"><populationcapaddition>10</populationcapaddition></unit>'
+        f'<unit name="{name}"><populationcapaddition>10</populationcapaddition>'
+        + (f"<icon>{RES}summon\\{name}.png</icon>" if name in wanted.summons else "")
+        + "</unit>"
         for name in wanted.names.get("proto", ())
         if name not in explicit
     )
@@ -202,10 +206,15 @@ def test_extract_reads_every_section(tmp_path: Path) -> None:
     villager = root.find("tactics/unit")
     assert villager is not None
     assert villager.attrib == {"name": "VillagerGreek", "actions": "Build Gather HandAttack"}
+    titan_icon = f"{RES}greek\\titan.png"
+    assert [u.attrib for u in root.iterfind("summons/unit")] == [
+        {"name": "TitanCerberus", "culture": "Greek", "icon": titan_icon}
+    ]
     assert [(n.get("kind"), n.text) for n in root.iterfind("names/name")] == [
         ("proto", "TownCenter"),
         ("unittype", "AbstractTitan"),
         ("icon", f"{RES}shared\\a.png"),
+        ("icon", titan_icon),  # a summon's icon is a base icon by construction
     ]
 
 
@@ -221,6 +230,7 @@ def test_write_then_load_round_trips(tmp_path: Path) -> None:
     assert (1, 0) not in ref.hosts["TownCenter"]
     assert (1, 5) not in ref.hosts["TownCenter"]
     assert ref.titans == ("TitanCerberus",)
+    assert ref.summons == {"TitanCerberus": reference.Summon("Greek", f"{RES}greek\\titan.png")}
     assert ref.gather == ("WoodResource", "GoldResource")
     assert ref.popcap == {"TownCenter": 15.0, "CitadelCenter": 25.0}
     assert ref.actions[("TownCenter", "AreaHeal")] == reference.Action(
@@ -251,6 +261,8 @@ def test_extract_records_an_ally_heal(tmp_path: Path) -> None:
         (reference.Wanted((), (), {}, (), (), ("Nope",)), r"lacks the tactics units \['Nope'\]"),
         (reference.Wanted((), (), {}, (), (), ("Temple",)), "Temple: tactics file .*temple.tactics not found"),
         (reference.Wanted((), (), {"icon": ("x.png",)}, (), ()), r"lacks the icon names \['x.png'\]"),
+        (reference.Wanted((), (), {}, (), (), (), ("Nope",)), r"lacks the summoned units \['Nope'\]"),
+        (reference.Wanted((), (), {}, (), (), (), ("Hoplite",)), r"lacks an icon for the summoned units \['Hoplite'\]"),
     ],
 )
 def test_extract_reports_missing_data(tmp_path: Path, wanted: reference.Wanted, message: str) -> None:
@@ -298,7 +310,9 @@ def test_load_rejects_other_files(tmp_path: Path) -> None:
 def test_the_build_wanted_list_extracts_from_synthetic_data(tmp_path: Path) -> None:
     ref = full_reference(tmp_path)
     assert ref.titans == ("TitanCerberus",)
+    assert list(ref.summons) == ["TitanCerberus", *panel.SUMMON_EXTRAS]
     assert all(ref.known("icon", icon) for icon in build.wanted().names["icon"])
+    assert all(ref.known("icon", summon.icon) for summon in ref.summons.values())
 
 
 def test_committed_reference_is_complete(aom_ref: reference.Reference) -> None:
@@ -323,6 +337,17 @@ def test_committed_reference_is_complete(aom_ref: reference.Reference) -> None:
         "GoldResource",
         "AbstractTemple",
     )
+    assert list(aom_ref.summons) == [*aom_ref.titans, *panel.SUMMON_EXTRAS]
+    assert [aom_ref.summons[t].culture for t in aom_ref.titans] == [
+        "Greek",
+        "Egyptian",
+        "Norse",
+        "Atlantean",
+        "Chinese",
+        "Japanese",
+        "Aztec",
+    ]
+    assert all(aom_ref.known("icon", summon.icon) for summon in aom_ref.summons.values())
     for host in ("TownCenter", "VillageCenter", "CitadelCenter"):
         assert (2, 3) in aom_ref.hosts[host]
         assert (1, 5) not in aom_ref.hosts[host]  # Arena of the Gods' Gaia blessing adds its button there

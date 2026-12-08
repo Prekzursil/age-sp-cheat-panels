@@ -2,11 +2,11 @@
 
 The generator needs a few facts from the game's own data (build 100.19.18883, the game's Data.bar decoded to XML): the
 units it clones, the cells of the Town Center grids that neither the base units nor any base tech fills, the playable
-Titans, the gather targets the base ``StoryModeGeneral`` tech boosts, the population the boosted buildings give, the
-action the Avatar's area heal copies, the actions of the Herald's tactics file, and the base names and icon paths the
-mod uses. ``extract`` reads them from ``proto.xml``, ``techtree.xml``, the other ``*.techtree`` files and the
-``tactics`` folder and fails if any is missing; ``write`` stores them in ``data/aomr/reference.xml``, so the mod can be
-rebuilt and checked without the game.
+Titans, the culture and icon of each unit the Avatar summons, the gather targets the base ``StoryModeGeneral`` tech
+boosts, the population the boosted buildings give, the action the Avatar's area heal copies, the actions of the
+Herald's tactics file, and the base names and icon paths the mod uses. ``extract`` reads them from ``proto.xml``,
+``techtree.xml``, the other ``*.techtree`` files and the ``tactics`` folder and fails if any is missing; ``write``
+stores them in ``data/aomr/reference.xml``, so the mod can be rebuilt and checked without the game.
 """
 
 from __future__ import annotations
@@ -52,6 +52,16 @@ class Wanted:
     actions: tuple[tuple[str, str], ...]
     tactics: tuple[str, ...] = ()
     """Units whose tactics file's action names the reference keeps."""
+    summons: tuple[str, ...] = ()
+    """Base units the Avatar summons besides the Titans; the reference keeps their culture and icon too."""
+
+
+@dataclass(frozen=True)
+class Summon:
+    """A base unit the Avatar summons: its culture (empty when it has none) and its icon."""
+
+    culture: str
+    icon: str
 
 
 @dataclass(frozen=True)
@@ -73,6 +83,8 @@ class Reference:
     templates: dict[str, ET.Element]
     hosts: dict[str, frozenset[tuple[int, int]]]
     titans: tuple[str, ...]
+    summons: dict[str, Summon]
+    """Culture and icon of every unit the Avatar summons: the Titans, then ``Wanted.summons``."""
     gather: tuple[str, ...]
     popcap: dict[str, float]
     actions: dict[tuple[str, str], Action]
@@ -224,6 +236,20 @@ def _add_list(root: ET.Element, tag: str, item: str, values: Iterable[str]) -> N
         ET.SubElement(section, item).text = value
 
 
+def _add_summons(root: ET.Element, units: dict[str, ET.Element], names: tuple[str, ...]) -> list[str]:
+    """Store the culture and icon of each summoned unit; return the icons (base icons by construction)."""
+    _missing("the summoned units", (n for n in names if n not in units))
+    _missing("an icon for the summoned units", (n for n in names if not units[n].findtext("icon")))
+    section = ET.SubElement(root, "summons")
+    icons: list[str] = []
+    for name in names:
+        unit = units[name]
+        icon = unit.findtext("icon") or ""
+        ET.SubElement(section, "unit", {"name": name, "culture": unit.findtext("culture") or "", "icon": icon})
+        icons.append(icon)
+    return icons
+
+
 def _popcap(units: dict[str, ET.Element], name: str) -> str:
     unit = units.get(name)
     return "" if unit is None else unit.findtext("populationcapaddition") or ""
@@ -288,11 +314,13 @@ def extract(data_dir: Path, game_build: str, wanted: Wanted) -> ET.Element:
     found = titans(units)
     _missing("playable Titans", [] if found else ["AbstractTitan with a culture"])
     _add_list(root, "titans", "titan", found)
+    icons = _add_summons(root, units, (*found, *wanted.summons))
     _add_list(root, "gather", "target", gather_targets(techs))
     _add_popcap(root, units, wanted.popcap)
     _add_actions(root, units, wanted.actions, data_dir / "tactics")
     _add_tactics(root, units, wanted.tactics, data_dir / "tactics")
-    _add_names(root, base_names(units, techs), wanted.names)
+    names = {**wanted.names, "icon": tuple(dict.fromkeys((*wanted.names.get("icon", ()), *icons)))}
+    _add_names(root, base_names(units, techs), names)
     return root
 
 
@@ -334,6 +362,9 @@ def load(path: Path) -> Reference:
         templates={u.get("name", ""): u for u in root.iterfind("templates/unit")},
         hosts={h.get("name", ""): _cells(h.get("free", "")) for h in root.iterfind("hosts/host")},
         titans=tuple(t.text or "" for t in root.iterfind("titans/titan")),
+        summons={
+            u.get("name", ""): Summon(u.get("culture", ""), u.get("icon", "")) for u in root.iterfind("summons/unit")
+        },
         gather=tuple(t.text or "" for t in root.iterfind("gather/target")),
         popcap={u.get("name", ""): float(u.get("value", "0")) for u in root.iterfind("popcap/unit")},
         actions={(a.unit, a.name): a for a in actions},

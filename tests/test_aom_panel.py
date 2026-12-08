@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import math
 
 import pytest
@@ -62,17 +63,44 @@ def test_default_buttons_fill_rows_0_to_2(aom_ref: reference.Reference) -> None:
     assert sorted(cells) == [(r, c) for r in range(3) for c in range(6) if (r, c) != (2, 5)]
     assert p.town_center == [(2, 3, panel.OPEN), (2, 3, panel.SEND)]
     assert p.herald_trains == [(0, 0, panel.SANCTUM)]
-    assert [unit for _, _, unit in p.avatar_trains] == [*aom_ref.titans, *panel.SUMMON_EXTRAS]
+    assert list(p.summons.values()) == [*aom_ref.titans, *panel.SUMMON_EXTRAS]
+    avatar_cells = [(r, c) for r, c, _ in p.avatar_techs]
+    assert avatar_cells == [(0, c) for c in range(6)] + [(1, c) for c in range(1, 5)]  # (1, 0) is attack-move
+
+
+def test_summon_buttons_create_their_unit_next_to_the_avatar(aom_ref: reference.Reference) -> None:
+    p = panel.define(aom_ref)
+    greek = p.builder.techs["SPCPSummonTitanCerberus"]
+    assert p.builder.strings[greek.label_id] == "Summon the Greek Titan"
+    assert greek.icon == aom_ref.summons["TitanCerberus"].icon
+    assert "InfiniteTech" in greek.flags
+    create = greek.effects[0]
+    assert (create.kind, create.get("unit"), create.get("generator")) == ("CreateUnit", "TitanCerberus", panel.AVATAR)
+    guardian = p.builder.techs["SPCPSummonGuardian"]
+    assert p.builder.strings[guardian.label_id] == "Summon the Guardian"
+
+
+def test_summons_need_their_reference_data_and_room(aom_ref: reference.Reference) -> None:
+    with pytest.raises(model.BuildError, match="no culture and icon for the summon TitanCerberus"):
+        panel.define(dataclasses.replace(aom_ref, summons={}))
+    many = tuple(f"Titan{i}" for i in range(20))
+    known = {name: reference.Summon("Greek", "x.png") for name in (*many, *panel.SUMMON_EXTRAS)}
+    with pytest.raises(model.BuildError, match="23 summons do not fit the 17 free cells"):
+        panel.define(dataclasses.replace(aom_ref, titans=many, summons=known))
 
 
 def test_money_rain_and_the_avatar_heal() -> None:
     rain = next(t for t in panel.toggles(GATHER) if t.key == "Rain")
-    assert [(e.get("resource"), e.amount) for e in rain.on] == [
-        ("Food", 100.0),
-        ("Wood", 100.0),
-        ("Gold", 100.0),
-        ("Favor", 1.0),
+    assert [(e.subtype, e.get("resource"), e.amount) for e in rain.on] == [
+        ("MaximumResourceTrickleRate", "Food", 90.0),
+        ("ResourceTrickleRate", "Food", 100.0),
+        ("MaximumResourceTrickleRate", "Wood", 90.0),
+        ("ResourceTrickleRate", "Wood", 100.0),
+        ("MaximumResourceTrickleRate", "Gold", 90.0),
+        ("ResourceTrickleRate", "Gold", 100.0),
+        ("ResourceTrickleRate", "Favor", 10.0),  # at the engine's cap, which stays
     ]
+    assert [e.amount for e in rain.off] == [-e.amount for e in rain.on]
     add, enable, rate = panel.avatar_heal()
     assert (add.get("protoaction"), add.get("unittype")) == ("AreaHeal", "TownCenter")
     assert enable.subtype == "ActionEnable"

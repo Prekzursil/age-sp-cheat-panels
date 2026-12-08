@@ -18,7 +18,7 @@ def test_build_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> No
     assert cli.main(["aom", "build", "--reference", str(AOM_REFERENCE), "--out", str(out)]) == 0
     assert (out / "game" / "data" / "gameplay" / "techtree_mods.xml").is_file()
     printed = capsys.readouterr().out
-    assert "SP Cheat Panel Myth (AoM Retold): 41 techs" in printed
+    assert "SP Cheat Panel Myth (AoM Retold): 51 techs" in printed
     assert "Town Center button on TownCenter, VillageCenter, CitadelCenter" in printed
 
 

@@ -9,6 +9,9 @@ The Sanctum's grid (rows 0-2, columns 0-5; row 3 is left to the game's common co
 Each cell shows one button per player: a click takes the clicked button off this player's Sanctum and puts the next
 one into the same cell (CommandRemove / CommandAdd on the Sanctum, the Serpens66 pattern). Only the opener
 ``SPCPOpen`` starts obtainable; it makes every other tech obtainable for the player who clicked it.
+
+The SP Avatar's grid holds one summon button per Titan and extra unit (row 0, then row 1 from column 1: column 0 of
+row 1 is the game's attack-move command). Each click creates the unit next to the Avatar.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ from typing import TYPE_CHECKING
 
 from spcheat.aom import model
 from spcheat.aom.model import (
+    BuildError,
     Effect,
     ModBuilder,
     command_add,
@@ -33,6 +37,7 @@ from spcheat.aom.model import (
     tech_all,
     text,
     trickle,
+    trickle_cap,
     with_flag,
 )
 from spcheat.aom.reference import GATHERERS
@@ -95,9 +100,13 @@ GATHER_STEPS = (1, 2, 5, 10)
 GATHER_CELL = (1, 0)
 FISHERS, FISH = "AbstractFishingShip", "FishResource"
 """Fishing ships gather FishResource (base FishBasket, techtree.xml:12516)."""
-RAIN_RATE, RAIN_FAVOR = 100.0, 1.0
-"""Money Rain per second. Base data sets no MaximumResourceTrickleRate (0 uses in techtree.xml, no civ default), so the
-toggle does not touch the cap; see docs/aomr-engine-notes.md."""
+RAIN_RATE, RAIN_FAVOR = 100.0, 10.0
+"""Money Rain per second: Food, Wood and Gold, and Favor."""
+RAIN = {**dict.fromkeys(MATERIALS, RAIN_RATE), "Favor": RAIN_FAVOR}
+TRICKLE_CAP = 10.0
+"""The most a resource trickle gives per second unless MaximumResourceTrickleRate (gx:1799) raises it. Base data never
+sets the cap, but in game a Money Rain of 100 per second gave exactly 10 Food, Wood and Gold per second, so the toggle
+raises this player's cap by the difference and lowers it again when OFF."""
 POP_BUILDINGS = ("TownCenter", "CitadelCenter", "House", "Manor")
 """The buildings base data gives population (proto.xml populationcapaddition) and base techs boost (DeathMatchGeneral,
 FortifiedTownCenter: TownCenter and CitadelCenter). VillageCenter gives none in base data."""
@@ -106,6 +115,12 @@ REVEAL_CELL = (2, 3)
 AVATAR_CELL = (2, 4)
 SUMMON_EXTRAS = ("Guardian", "Nidhogg", "Osiris")
 """Iconic extras the Avatar summons after the Titans (base units, proven by the reference)."""
+SUMMON_TITLES = {"Guardian": "the Guardian", "Nidhogg": "Nidhogg", "Osiris": "Osiris"}
+"""How the buttons name the extras; a Titan is named by its culture (the Greek Titan)."""
+ATTACK_MOVE_CELL = (1, 0)
+"""The game shows the attack-move command (hotkey A) of a military unit at row 1, column 0 and hides an entry the mod
+puts there (in game the Aztec Titan's button vanished), so the Avatar's summons skip that cell, like the Animals of Set
+base ArchaicAgeSet adds to the Pharaoh (columns 1-4)."""
 HEAL_SOURCE, HEAL_ACTION, HEAL_BOOST = "TownCenter", "AreaHeal", 49.0
 """The Avatar copies the Town Center's AreaHeal (town_center.tactics: no IncludeAlly, so own units only, gx:1050) and
 raises it from the Town Center's 1 to 50 hitpoints per second (Absolute ModifyRate like base Daktyloi)."""
@@ -142,7 +157,10 @@ class Panel:
     """The techs the Sanctum lists in proto_mods.xml: the buttons a player sees first, one per cell."""
     herald_trains: list[tuple[int, int, str]] = field(default_factory=list)
     sanctum_trains: list[tuple[int, int, str]] = field(default_factory=list)
-    avatar_trains: list[tuple[int, int, str]] = field(default_factory=list)
+    avatar_techs: list[tuple[int, int, str]] = field(default_factory=list)
+    """The summon buttons on the Avatar's grid: (row, column, tech)."""
+    summons: dict[str, str] = field(default_factory=dict)
+    """Each summon tech and the base unit it creates next to the Avatar."""
     town_center: list[tuple[int, int, str]] = field(default_factory=list)
 
     def place(self, tech: str, cell: tuple[int, int], *, default: bool) -> None:
@@ -167,8 +185,13 @@ def gather(amount: float, targets: tuple[str, ...], subtype: str = "WorkRate") -
 
 
 def _money_rain(sign: float) -> tuple[Effect, ...]:
-    materials = (trickle(res, sign * RAIN_RATE) for res in MATERIALS)
-    return (*materials, trickle("Favor", sign * RAIN_FAVOR))
+    """Each trickle, after raising this player's cap for it when the rate is above the engine's cap."""
+    effects: list[Effect] = []
+    for res, rate in RAIN.items():
+        if rate > TRICKLE_CAP:
+            effects.append(trickle_cap(res, sign * (rate - TRICKLE_CAP)))
+        effects.append(trickle(res, sign * rate))
+    return tuple(effects)
 
 
 def _fast(factor: float) -> tuple[Effect, ...]:
@@ -397,12 +420,41 @@ def _reveal(panel: Panel) -> None:
     panel.place(REVEAL, REVEAL_CELL, default=True)
 
 
-def _summons(panel: Panel, titans: tuple[str, ...]) -> None:
-    """The Herald builds the Sanctum, the Sanctum trains the Avatar, the Avatar summons the Titans and the extras."""
+def summon_title(ref: Reference, unit: str) -> str:
+    """How the Avatar's button names ``unit``: ``the Greek Titan`` for a Titan, otherwise its SUMMON_TITLES entry."""
+    info = ref.summons.get(unit)
+    if info is None:
+        msg = f"the reference has no culture and icon for the summon {unit}"
+        raise BuildError(msg)
+    if unit in ref.titans:
+        return f"the {info.culture} Titan"
+    return SUMMON_TITLES.get(unit, unit)
+
+
+def _summons(panel: Panel, ref: Reference) -> None:
+    """The Herald builds the Sanctum, the Sanctum trains the Avatar, and the Avatar's buttons summon the units.
+
+    The summoned units have no train points in base data (techs and god powers create them; the Animals of Set the
+    Pharaoh trains have 3 to 6), and in game train entries for them on the Avatar did nothing. So each summon is an
+    InfiniteTech that creates its unit next to the Avatar (CreateUnit with the Avatar as generator, gx:1739).
+    """
     panel.herald_trains.append((*HERALD_CELL, SANCTUM))
     panel.sanctum_trains.append((*AVATAR_CELL, AVATAR))
-    for i, unit in enumerate((*titans, *SUMMON_EXTRAS)):
-        panel.avatar_trains.append((i // COLUMNS, i % COLUMNS, unit))
+    units = (*ref.titans, *SUMMON_EXTRAS)
+    cells = [(r, c) for r in range(ROWS) for c in range(COLUMNS) if (r, c) != ATTACK_MOVE_CELL]
+    if len(units) > len(cells):
+        msg = f"{len(units)} summons do not fit the {len(cells)} free cells of the Avatar's grid"
+        raise BuildError(msg)
+    b = panel.builder
+    for (row, column), unit in zip(cells[: len(units)], units, strict=True):
+        title = summon_title(ref, unit)
+        name = f"SPCPSummon{unit}"
+        message = b.string(f"MSG_{model.string_stem(name)}", f"SP Cheat Panel: {title} stands next to your SP Avatar.")
+        rollover = f"SP Cheat Panel: {title} appears next to your SP Avatar. Free, as often as you click."
+        icon = ref.summons[unit].icon
+        b.tech(name, (f"Summon {title}", rollover), icon, [create_unit(unit, AVATAR), text(message)])
+        panel.avatar_techs.append((row, column, name))
+        panel.summons[name] = unit
 
 
 def herald_only_builds(actions: tuple[str, ...]) -> list[Effect]:
@@ -438,17 +490,16 @@ def _entry(panel: Panel, herald_actions: tuple[str, ...]) -> None:
         "SP Cheat Panel unlocked for you: your SP Herald is at your Town Center. Select it and build the SP Sanctum, "
         "then select the Sanctum to use the cheats.",
     )
-    summons = (unit for _, _, unit in panel.avatar_trains)
     b.tech(
         OPEN,
         ("SP Cheat Panel (single player)", OPEN_ROLLOVER),
         ICON["Open"],
         [
-            *(enable(unit) for unit in (HERALD, SANCTUM, AVATAR, *summons)),
+            *(enable(unit) for unit in (HERALD, SANCTUM, AVATAR, *panel.summons.values())),
             *herald_only_builds(herald_actions),
             *avatar_heal(),
             create_unit(HERALD, SPAWNER),
-            *(obtainable(tech) for tech in panel.cells),
+            *(obtainable(tech) for tech in (*panel.cells, *panel.summons)),
             obtainable(SEND),
             text(hint),
         ],
@@ -465,6 +516,6 @@ def define(ref: Reference) -> Panel:
     _gather_cycle(panel, ref.gather)
     _toggle_buttons(panel, toggles(ref.gather))
     _reveal(panel)
-    _summons(panel, ref.titans)
+    _summons(panel, ref)
     _entry(panel, ref.tactics.get(TEMPLATES[HERALD], ()))
     return panel

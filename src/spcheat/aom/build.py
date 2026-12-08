@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 from spcheat.aom import model
 from spcheat.aom.model import PREFIX, BuildError, proto
 from spcheat.aom.panel import (
+    ATTACK_MOVE_CELL,
     AVATAR,
     COLUMNS,
     FISH,
@@ -49,8 +50,8 @@ AVATAR_ICON = "resources\\egyptian\\player_color\\units\\son_of_osiris_icon.png"
 INVULNERABLE = "Invulnerable"
 """The flag base data uses for invulnerable units such as PlentyVault (gx:418)."""
 TRAINER = "ForceBuildingData"
-"""Lets a unit that is not a building train units (gx:402); base Pharaoh, PharaohNewKingdom and OxCart have it, and the
-Pharaoh trains the Animals of Set with it."""
+"""Gives a unit that is not a building the building data a research queue needs (gx:402); base OxCart, whose grid holds
+the economy techs, has it, and so do the Pharaohs. The Avatar's summon buttons are techs on its grid."""
 
 TARGETED = re.compile(r"Attack|Valid\w*Target")
 """Unit types that make a unit a target for enemy units, villagers and god powers (LogicalType...Attack,
@@ -136,6 +137,7 @@ DATA_SUBTYPES = frozenset(
     {
         "Resource",
         "ResourceTrickleRate",
+        "MaximumResourceTrickleRate",
         "Enable",
         "CommandAdd",
         "CommandRemove",
@@ -201,6 +203,7 @@ def wanted() -> Wanted:
         popcap=POP_BUILDINGS,
         actions=((HEAL_SOURCE, HEAL_ACTION),),
         tactics=(TEMPLATES[HERALD],),
+        summons=SUMMON_EXTRAS,
     )
 
 
@@ -338,7 +341,7 @@ def make_sanctum(ref: Reference, panel: Panel) -> ET.Element:
 
 
 def make_avatar(ref: Reference, panel: Panel) -> ET.Element:
-    """The SP Avatar: the Son of Osiris as a 25,000-hitpoint hero that summons the Titans; one at a time, free."""
+    """The SP Avatar: the Son of Osiris as a 25,000-hitpoint hero whose buttons summon the Titans; one, free."""
     unit = _clone(
         ref,
         panel,
@@ -346,8 +349,8 @@ def make_avatar(ref: Reference, panel: Panel) -> ET.Element:
         (
             "SP Avatar",
             "SP Cheat Panel: your super hero. 25,000 hitpoints, strong armor, fast, regenerates, heals your own units "
-            "around it and throws chain lightning. It summons the Titans of every pantheon, the Guardian, Nidhogg and "
-            "Osiris. One at a time, free, no population. Only you can train it.",
+            "around it and throws chain lightning. Its buttons summon the Titan of every pantheon, the Guardian, "
+            "Nidhogg and Osiris next to it. One Avatar at a time, free, no population. Only you can train it.",
             "Your super hero; summons the Titans.",
         ),
     )
@@ -369,7 +372,7 @@ def make_avatar(ref: Reference, panel: Panel) -> ET.Element:
     set_child(lightning, "numberbounces", str(AVATAR_BOUNCES))
     _drop(unit, "unittype", AVATAR_DROPS)
     add_flags(unit, TRAINER)
-    insert_before(unit, "flag", [_entry("train", row, column, name) for row, column, name in panel.avatar_trains])
+    insert_before(unit, "flag", [_entry("tech", row, column, name) for row, column, name in panel.avatar_techs])
     return unit
 
 
@@ -465,7 +468,8 @@ def _tech_problems(tech: Tech, panel: Panel, scope: _Scope) -> list[str]:
         problems.append(f"{tech.name}: research points below {model.RESEARCH_POINTS} make the engine research it")
     if "NeverAutoResearch" not in tech.flags:
         problems.append(f"{tech.name}: lacks NeverAutoResearch")
-    if tech.name in panel.cells and tech.name != REVEAL and "InfiniteTech" not in tech.flags:
+    repeatable = (tech.name in panel.cells and tech.name != REVEAL) or tech.name in panel.summons
+    if repeatable and "InfiniteTech" not in tech.flags:
         problems.append(f"{tech.name}: a panel button needs InfiniteTech")
     if not scope.ref.known("icon", tech.icon):
         problems.append(f"{tech.name}: icon {tech.icon} is not a base icon")
@@ -658,20 +662,34 @@ def _in_grid(row: int, column: int) -> bool:
     return 0 <= row < ROWS and 0 <= column < COLUMNS
 
 
+def _avatar_problems(panel: Panel, scope: _Scope) -> list[str]:
+    """One summon button per cell, never on the attack-move cell, each a mod tech that summons an existing unit."""
+    cells = Counter((r, c) for r, c, _ in panel.avatar_techs)
+    problems = [f"Avatar cell {cell} lists {count} buttons" for cell, count in sorted(cells.items()) if count > 1]
+    problems += [
+        f"{n} sits on the Avatar's attack-move cell {ATTACK_MOVE_CELL}"
+        for r, c, n in panel.avatar_techs
+        if (r, c) == ATTACK_MOVE_CELL
+    ]
+    problems += [f"{n} is not a summon tech" for _, _, n in panel.avatar_techs if n not in panel.summons]
+    problems += [
+        f"the Avatar summons {unit}, which does not exist" for unit in panel.summons.values() if not scope.unit(unit)
+    ]
+    return problems
+
+
 def _layout_problems(panel: Panel, scope: _Scope) -> list[str]:
     """Cells inside rows 0-2 and columns 0-5, one default per cell, the opener's cell free on every Town Center."""
     problems: list[str] = []
     trains = panel.herald_trains + panel.sanctum_trains
-    entries = [(*cell, name) for name, cell in panel.cells.items()] + trains + panel.avatar_trains
+    entries = [(*cell, name) for name, cell in panel.cells.items()] + trains + panel.avatar_techs
     problems += [f"{n} at row {r} column {c} is off the grid" for r, c, n in entries if not _in_grid(r, c)]
     shown = Counter([panel.cells.get(name, (-1, -1)) for name in panel.defaults])
     shown.update((r, c) for r, c, _ in panel.sanctum_trains)
     problems += [f"cell {cell} lists {count} default entries" for cell, count in sorted(shown.items()) if count > 1]
     problems += [f"{name} is not a Sanctum tech" for name in panel.defaults if name not in panel.cells]
     problems += [f"{n} is not one of the mod's units" for _, _, n in trains if n not in scope.units]
-    problems += [
-        f"the Avatar summons {n}, which does not exist" for _, _, n in panel.avatar_trains if not scope.unit(n)
-    ]
+    problems += _avatar_problems(panel, scope)
     for row, column, name in panel.town_center:
         if name not in scope.techs:
             problems.append(f"Town Center entry {name} is not a mod tech")
@@ -693,9 +711,9 @@ def _opener_problems(panel: Panel, scope: _Scope) -> list[str]:
     }
     actions = set(scope.ref.tactics.get(TEMPLATES[HERALD], ()))
     problems: list[str] = []
-    if unlocked != {*panel.cells, SEND}:
-        problems.append(f"{OPEN} must make every panel tech and {SEND} obtainable")
-    missing = sorted({*scope.units, *(n for _, _, n in panel.avatar_trains)} - enabled)
+    if unlocked != {*panel.cells, *panel.summons, SEND}:
+        problems.append(f"{OPEN} must make every panel tech, every summon and {SEND} obtainable")
+    missing = sorted({*scope.units, *panel.summons.values()} - enabled)
     if missing:
         problems.append(f"{OPEN} does not enable {missing}")
     if HERALD_KEEPS not in actions:
@@ -715,7 +733,7 @@ def _grid_problems(panel: Panel, units: dict[str, ET.Element]) -> list[str]:
     expected: dict[str, tuple[Entries, Entries]] = {
         HERALD: ([], panel.herald_trains),
         SANCTUM: (sanctum_techs, panel.sanctum_trains),
-        AVATAR: ([], panel.avatar_trains),
+        AVATAR: (panel.avatar_techs, []),
     }
     problems: list[str] = []
     for name, (techs, trains) in expected.items():
@@ -801,6 +819,6 @@ def build(ref: Reference, out_dir: Path) -> BuildResult:
         techs=len(panel.builder.techs),
         strings=len(panel.builder.strings),
         sanctum_buttons=len(panel.cells),
-        summons=len(panel.avatar_trains),
+        summons=len(panel.summons),
         hosts=TC_HOSTS,
     )

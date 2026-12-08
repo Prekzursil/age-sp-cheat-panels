@@ -193,16 +193,16 @@
     <unittype>LogicalTypeFindMilitaryHero</unittype>
     <unittype>LogicalTypeDivineImmunity</unittype>
     <hotkeycontext>PharaohAccel</hotkeycontext>
-    <train row="0" column="0">TitanCerberus</train>
-    <train row="0" column="1">TitanBird</train>
-    <train row="0" column="2">TitanYmir</train>
-    <train row="0" column="3">TitanAtlantean</train>
-    <train row="0" column="4">TitanXingTian</train>
-    <train row="0" column="5">TitanYamataNoOrochi</train>
-    <train row="1" column="0">TitanCipactli</train>
-    <train row="1" column="1">Guardian</train>
-    <train row="1" column="2">Nidhogg</train>
-    <train row="1" column="3">Osiris</train>
+    <tech row="0" column="0">SPCPSummonTitanCerberus</tech>
+    <tech row="0" column="1">SPCPSummonTitanBird</tech>
+    <tech row="0" column="2">SPCPSummonTitanYmir</tech>
+    <tech row="0" column="3">SPCPSummonTitanAtlantean</tech>
+    <tech row="0" column="4">SPCPSummonTitanXingTian</tech>
+    <tech row="0" column="5">SPCPSummonTitanYamataNoOrochi</tech>
+    <tech row="1" column="1">SPCPSummonTitanCipactli</tech>
+    <tech row="1" column="2">SPCPSummonGuardian</tech>
+    <tech row="1" column="3">SPCPSummonNidhogg</tech>
+    <tech row="1" column="4">SPCPSummonOsiris</tech>
     <flag>CollidesWithProjectiles</flag>
     <flag>CorpseDecays</flag>
     <flag>ShowGarrisonButton</flag>

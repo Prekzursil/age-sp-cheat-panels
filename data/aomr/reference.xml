@@ -569,6 +569,18 @@
     <titan>TitanYamataNoOrochi</titan>
     <titan>TitanCipactli</titan>
   </titans>
+  <summons>
+    <unit name="TitanCerberus" culture="Greek" icon="resources\greek\player_color\units\titan_greek_icon.png" />
+    <unit name="TitanBird" culture="Egyptian" icon="resources\egyptian\player_color\units\titan_egyptian_icon.png" />
+    <unit name="TitanYmir" culture="Norse" icon="resources\norse\player_color\units\titan_norse_icon.png" />
+    <unit name="TitanAtlantean" culture="Atlantean" icon="resources\atlantean\player_color\units\titan_atlantean_icon.png" />
+    <unit name="TitanXingTian" culture="Chinese" icon="resources\chinese\player_color\units\titan_chinese_icon.png" />
+    <unit name="TitanYamataNoOrochi" culture="Japanese" icon="resources\japanese\player_color\units\titan_japanese_icon.png" />
+    <unit name="TitanCipactli" culture="Aztec" icon="resources\aztec\player_color\units\titan_cipactli_icon.png" />
+    <unit name="Guardian" culture="" icon="resources\spc\player_color\units\guardian_icon.png" />
+    <unit name="Nidhogg" culture="Norse" icon="resources\norse\player_color\units\nidhogg_icon.png" />
+    <unit name="Osiris" culture="" icon="resources\spc\player_color\units\osiris_icon.png" />
+  </summons>
   <gather>
     <target>WoodResource</target>
     <target>AbstractFarm</target>
@@ -632,5 +644,15 @@
     <name kind="icon">resources\chinese\static_color\technologies\divine_light_icon.png</name>
     <name kind="icon">resources\shared\static_color\technologies\omniscience_icon.png</name>
     <name kind="icon">resources\egyptian\player_color\units\son_of_osiris_icon.png</name>
+    <name kind="icon">resources\greek\player_color\units\titan_greek_icon.png</name>
+    <name kind="icon">resources\egyptian\player_color\units\titan_egyptian_icon.png</name>
+    <name kind="icon">resources\norse\player_color\units\titan_norse_icon.png</name>
+    <name kind="icon">resources\atlantean\player_color\units\titan_atlantean_icon.png</name>
+    <name kind="icon">resources\chinese\player_color\units\titan_chinese_icon.png</name>
+    <name kind="icon">resources\japanese\player_color\units\titan_japanese_icon.png</name>
+    <name kind="icon">resources\aztec\player_color\units\titan_cipactli_icon.png</name>
+    <name kind="icon">resources\spc\player_color\units\guardian_icon.png</name>
+    <name kind="icon">resources\norse\player_color\units\nidhogg_icon.png</name>
+    <name kind="icon">resources\spc\player_color\units\osiris_icon.png</name>
   </names>
 </aomr-reference>

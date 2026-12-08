@@ -423,10 +423,13 @@
     <flag>DoNotQueue</flag>
     <flag>NoTextMessage</flag>
     <effects>
+      <effect type="Data" amount="90.00" subtype="MaximumResourceTrickleRate" resource="Food" relativity="Absolute"><target type="Player" /></effect>
       <effect type="Data" amount="100.00" subtype="ResourceTrickleRate" resource="Food" relativity="Absolute"><target type="Player" /></effect>
+      <effect type="Data" amount="90.00" subtype="MaximumResourceTrickleRate" resource="Wood" relativity="Absolute"><target type="Player" /></effect>
       <effect type="Data" amount="100.00" subtype="ResourceTrickleRate" resource="Wood" relativity="Absolute"><target type="Player" /></effect>
+      <effect type="Data" amount="90.00" subtype="MaximumResourceTrickleRate" resource="Gold" relativity="Absolute"><target type="Player" /></effect>
       <effect type="Data" amount="100.00" subtype="ResourceTrickleRate" resource="Gold" relativity="Absolute"><target type="Player" /></effect>
-      <effect type="Data" amount="1.00" subtype="ResourceTrickleRate" resource="Favor" relativity="Absolute"><target type="Player" /></effect>
+      <effect type="Data" amount="10.00" subtype="ResourceTrickleRate" resource="Favor" relativity="Absolute"><target type="Player" /></effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="SPCPRainOn" relativity="Assign"><target type="ProtoUnit">SPCPSanctum</target></effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="SPCPRainOff" row="1" column="1" relativity="Assign"><target type="ProtoUnit">SPCPSanctum</target></effect>
       <effect type="TextOutput">STR_SPCP_MSG_RAIN_ON</effect>
@@ -443,10 +446,13 @@
     <flag>DoNotQueue</flag>
     <flag>NoTextMessage</flag>
     <effects>
+      <effect type="Data" amount="-90.00" subtype="MaximumResourceTrickleRate" resource="Food" relativity="Absolute"><target type="Player" /></effect>
       <effect type="Data" amount="-100.00" subtype="ResourceTrickleRate" resource="Food" relativity="Absolute"><target type="Player" /></effect>
+      <effect type="Data" amount="-90.00" subtype="MaximumResourceTrickleRate" resource="Wood" relativity="Absolute"><target type="Player" /></effect>
       <effect type="Data" amount="-100.00" subtype="ResourceTrickleRate" resource="Wood" relativity="Absolute"><target type="Player" /></effect>
+      <effect type="Data" amount="-90.00" subtype="MaximumResourceTrickleRate" resource="Gold" relativity="Absolute"><target type="Player" /></effect>
       <effect type="Data" amount="-100.00" subtype="ResourceTrickleRate" resource="Gold" relativity="Absolute"><target type="Player" /></effect>
-      <effect type="Data" amount="-1.00" subtype="ResourceTrickleRate" resource="Favor" relativity="Absolute"><target type="Player" /></effect>
+      <effect type="Data" amount="-10.00" subtype="ResourceTrickleRate" resource="Favor" relativity="Absolute"><target type="Player" /></effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="SPCPRainOff" relativity="Assign"><target type="ProtoUnit">SPCPSanctum</target></effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="SPCPRainOn" row="1" column="1" relativity="Assign"><target type="ProtoUnit">SPCPSanctum</target></effect>
       <effect type="TextOutput">STR_SPCP_MSG_RAIN_OFF</effect>
@@ -750,6 +756,156 @@
       <effect type="TextOutput">STR_SPCP_MSG_REVEAL</effect>
     </effects>
   </tech>
+  <tech name="SPCPSummonTitanCerberus" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_TITAN_CERBERUS_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_TITAN_CERBERUS_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\greek\player_color\units\titan_greek_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="TitanCerberus" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_TITAN_CERBERUS</effect>
+    </effects>
+  </tech>
+  <tech name="SPCPSummonTitanBird" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_TITAN_BIRD_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_TITAN_BIRD_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\egyptian\player_color\units\titan_egyptian_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="TitanBird" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_TITAN_BIRD</effect>
+    </effects>
+  </tech>
+  <tech name="SPCPSummonTitanYmir" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_TITAN_YMIR_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_TITAN_YMIR_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\norse\player_color\units\titan_norse_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="TitanYmir" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_TITAN_YMIR</effect>
+    </effects>
+  </tech>
+  <tech name="SPCPSummonTitanAtlantean" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_TITAN_ATLANTEAN_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_TITAN_ATLANTEAN_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\atlantean\player_color\units\titan_atlantean_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="TitanAtlantean" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_TITAN_ATLANTEAN</effect>
+    </effects>
+  </tech>
+  <tech name="SPCPSummonTitanXingTian" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_TITAN_XING_TIAN_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_TITAN_XING_TIAN_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\chinese\player_color\units\titan_chinese_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="TitanXingTian" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_TITAN_XING_TIAN</effect>
+    </effects>
+  </tech>
+  <tech name="SPCPSummonTitanYamataNoOrochi" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_TITAN_YAMATA_NO_OROCHI_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_TITAN_YAMATA_NO_OROCHI_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\japanese\player_color\units\titan_japanese_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="TitanYamataNoOrochi" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_TITAN_YAMATA_NO_OROCHI</effect>
+    </effects>
+  </tech>
+  <tech name="SPCPSummonTitanCipactli" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_TITAN_CIPACTLI_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_TITAN_CIPACTLI_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\aztec\player_color\units\titan_cipactli_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="TitanCipactli" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_TITAN_CIPACTLI</effect>
+    </effects>
+  </tech>
+  <tech name="SPCPSummonGuardian" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_GUARDIAN_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_GUARDIAN_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\spc\player_color\units\guardian_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="Guardian" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_GUARDIAN</effect>
+    </effects>
+  </tech>
+  <tech name="SPCPSummonNidhogg" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_NIDHOGG_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_NIDHOGG_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\norse\player_color\units\nidhogg_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="Nidhogg" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_NIDHOGG</effect>
+    </effects>
+  </tech>
+  <tech name="SPCPSummonOsiris" mergeMode="add">
+    <displaynameid>STR_SPCP_SUMMON_OSIRIS_NAME</displaynameid>
+    <rollovertextid>STR_SPCP_SUMMON_OSIRIS_LR</rollovertextid>
+    <researchpoints>0.1000</researchpoints>
+    <status>UNOBTAINABLE</status>
+    <icon>resources\spc\player_color\units\osiris_icon.png</icon>
+    <flag>InfiniteTech</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>DoNotQueue</flag>
+    <flag>NoTextMessage</flag>
+    <effects>
+      <effect type="CreateUnit" unit="Osiris" generator="SPCPAvatar"><pattern type="Leaving" speed="0.00" radius="0.00" quantity="1.00" minradius="0.00"><offset x="-5.00" y="0.00" z="0.00" /></pattern></effect>
+      <effect type="TextOutput">STR_SPCP_MSG_SUMMON_OSIRIS</effect>
+    </effects>
+  </tech>
   <tech name="SPCPSendHerald" mergeMode="add">
     <displaynameid>STR_SPCP_SEND_HERALD_NAME</displaynameid>
     <rollovertextid>STR_SPCP_SEND_HERALD_LR</rollovertextid>
@@ -839,6 +995,16 @@
       <effect type="TechStatus" status="obtainable">SPCPDivineOn</effect>
       <effect type="TechStatus" status="obtainable">SPCPDivineOff</effect>
       <effect type="TechStatus" status="obtainable">SPCPReveal</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonTitanCerberus</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonTitanBird</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonTitanYmir</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonTitanAtlantean</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonTitanXingTian</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonTitanYamataNoOrochi</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonTitanCipactli</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonGuardian</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonNidhogg</effect>
+      <effect type="TechStatus" status="obtainable">SPCPSummonOsiris</effect>
       <effect type="TechStatus" status="obtainable">SPCPSendHerald</effect>
       <effect type="TextOutput">STR_SPCP_MSG_OPEN</effect>
     </effects>
