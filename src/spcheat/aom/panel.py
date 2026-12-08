@@ -42,11 +42,19 @@ if TYPE_CHECKING:
 
 OPEN, SEND = "SPCPOpen", "SPCPSendHerald"
 HERALD, SANCTUM, AVATAR = "SPCPHerald", "SPCPSanctum", "SPCPAvatar"
+TEMPLATES = {HERALD: "VillagerGreek", SANCTUM: "Temple", AVATAR: "SonOfOsiris"}
+"""The Herald is a Greek villager, the Sanctum a Temple (art for all 7 cultures), the Avatar a Son of Osiris (a Hero
+with the chain-lightning LightningAttack)."""
+HERALD_KEEPS = "Build"
+"""The one action of its tactics file (villager.tactics) the Herald keeps; SPCPOpen switches the others off (gather,
+hunt, attack, repair, ...) with ActionEnable 0, like base AOTGOceanusMinorWT (aotg_techtree.techtree:6600-6608)."""
+HERALD_CELL = (0, 0)
 REVEAL = "SPCPReveal"
 TC_HOSTS = ("TownCenter", "VillageCenter", "CitadelCenter")
-TC_CELL = (1, 5)
-"""Free on all three Town Center protos for all 7 cultures (base proto.xml:25757, 26043, 30653; the reference proves it
-again). Serpens66's cheat mod uses (2, 3)."""
+TC_CELL = (2, 3)
+"""Free on all three Town Center protos for all 7 cultures, in proto.xml and during a game (the reference subtracts the
+cells base techs fill). (1, 5) is free in proto.xml too, but Arena of the Gods' Gaia blessing adds its own button there
+(AOTGGaiaUnique, aotg_techtree.techtree:5633). Serpens66's cheat mod also uses (2, 3)."""
 SPAWNER = "AbstractTownCenter"
 """CreateUnit generator: the clicker's first Town Center (base PharaohFirstSpawn, techtree.xml:5838)."""
 ROWS, COLUMNS = 3, 6
@@ -103,11 +111,11 @@ HEAL_SOURCE, HEAL_ACTION, HEAL_BOOST = "TownCenter", "AreaHeal", 49.0
 raises it from the Town Center's 1 to 50 hitpoints per second (Absolute ModifyRate like base Daktyloi)."""
 
 OPEN_ROLLOVER = (
-    "Single-player cheats for YOU only: computer players and other players never get them. Click once: a free, "
-    "invulnerable SP Herald comes out of your Town Center. Build the SP Sanctum with it and select the Sanctum: "
-    "+1,000 / +10,000 / +100,000 Food, Wood, Gold and Favor per click, gather rate x2 / x5 / x10, Money Rain, Fast "
-    "Mode, Population Boost, Endless Resources, Free Age-Ups, God Mode, War Mode, Divine Powers, Reveal Map and the SP "
-    "Avatar, a super hero that summons the Titans. Every mode switches on and off."
+    "Single-player cheats: each one changes only your own resources, units and buildings, and computer players never "
+    "use the panel. Click once: a free, invulnerable SP Herald comes out of your Town Center. Build the SP Sanctum "
+    "with it and select the Sanctum: +1,000 / +10,000 / +100,000 Food, Wood, Gold and Favor per click, gather rate "
+    "x2 / x5 / x10, Money Rain, Fast Mode, Population Boost, Endless Resources, Free Age-Ups, God Mode, War Mode, "
+    "Divine Powers, Reveal Map and the SP Avatar, a super hero that summons the Titans. Every mode switches on and off."
 )
 
 
@@ -132,10 +140,10 @@ class Panel:
     """Every Sanctum tech and its cell; the CommandAdd effects put a tech only into its own cell."""
     defaults: list[str] = field(default_factory=list)
     """The techs the Sanctum lists in proto_mods.xml: the buttons a player sees first, one per cell."""
+    herald_trains: list[tuple[int, int, str]] = field(default_factory=list)
     sanctum_trains: list[tuple[int, int, str]] = field(default_factory=list)
     avatar_trains: list[tuple[int, int, str]] = field(default_factory=list)
     town_center: list[tuple[int, int, str]] = field(default_factory=list)
-    toggles: list[Toggle] = field(default_factory=list)
 
     def place(self, tech: str, cell: tuple[int, int], *, default: bool) -> None:
         """Record the cell of a Sanctum tech; ``default`` techs are listed on the Sanctum from the start."""
@@ -370,7 +378,6 @@ def _toggle_buttons(panel: Panel, pairs: list[Toggle]) -> None:
         )
         panel.place(on, tg.cell, default=True)
         panel.place(off, tg.cell, default=False)
-        panel.toggles.append(tg)
 
 
 def _reveal(panel: Panel) -> None:
@@ -391,10 +398,16 @@ def _reveal(panel: Panel) -> None:
 
 
 def _summons(panel: Panel, titans: tuple[str, ...]) -> None:
-    """The Sanctum trains the Avatar; the Avatar's grid holds the Titans, then the extras, row by row."""
+    """The Herald builds the Sanctum, the Sanctum trains the Avatar, the Avatar summons the Titans and the extras."""
+    panel.herald_trains.append((*HERALD_CELL, SANCTUM))
     panel.sanctum_trains.append((*AVATAR_CELL, AVATAR))
     for i, unit in enumerate((*titans, *SUMMON_EXTRAS)):
         panel.avatar_trains.append((i // COLUMNS, i % COLUMNS, unit))
+
+
+def herald_only_builds(actions: tuple[str, ...]) -> list[Effect]:
+    """Switch off every action of the Herald's tactics file but Build, for this player's Heralds."""
+    return [data("ActionEnable", 0.0, "Absolute", proto(HERALD), action=a) for a in actions if a != HERALD_KEEPS]
 
 
 def avatar_heal() -> list[Effect]:
@@ -406,7 +419,7 @@ def avatar_heal() -> list[Effect]:
     ]
 
 
-def _entry(panel: Panel) -> None:
+def _entry(panel: Panel, herald_actions: tuple[str, ...]) -> None:
     """The Town Center buttons: the opener and, in the same cell once the opener is used, Send another Herald."""
     b = panel.builder
     sent = b.string("MSG_SEND_HERALD", "SP Cheat Panel: another SP Herald is on its way to your Town Center.")
@@ -432,6 +445,7 @@ def _entry(panel: Panel) -> None:
         ICON["Open"],
         [
             *(enable(unit) for unit in (HERALD, SANCTUM, AVATAR, *summons)),
+            *herald_only_builds(herald_actions),
             *avatar_heal(),
             create_unit(HERALD, SPAWNER),
             *(obtainable(tech) for tech in panel.cells),
@@ -452,5 +466,5 @@ def define(ref: Reference) -> Panel:
     _toggle_buttons(panel, toggles(ref.gather))
     _reveal(panel)
     _summons(panel, ref.titans)
-    _entry(panel)
+    _entry(panel, ref.tactics.get(TEMPLATES[HERALD], ()))
     return panel

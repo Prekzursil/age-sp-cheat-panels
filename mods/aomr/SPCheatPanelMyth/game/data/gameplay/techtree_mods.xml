@@ -788,6 +788,14 @@
       <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute"><target type="ProtoUnit">Guardian</target></effect>
       <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute"><target type="ProtoUnit">Nidhogg</target></effect>
       <effect type="Data" amount="1.00" subtype="Enable" relativity="Absolute"><target type="ProtoUnit">Osiris</target></effect>
+      <effect type="Data" amount="0.00" subtype="ActionEnable" action="Repair" relativity="Absolute"><target type="ProtoUnit">SPCPHerald</target></effect>
+      <effect type="Data" amount="0.00" subtype="ActionEnable" action="RangedAttack" relativity="Absolute"><target type="ProtoUnit">SPCPHerald</target></effect>
+      <effect type="Data" amount="0.00" subtype="ActionEnable" action="Hunting" relativity="Absolute"><target type="ProtoUnit">SPCPHerald</target></effect>
+      <effect type="Data" amount="0.00" subtype="ActionEnable" action="Gather" relativity="Absolute"><target type="ProtoUnit">SPCPHerald</target></effect>
+      <effect type="Data" amount="0.00" subtype="ActionEnable" action="NoWork" relativity="Absolute"><target type="ProtoUnit">SPCPHerald</target></effect>
+      <effect type="Data" amount="0.00" subtype="ActionEnable" action="HandAttack" relativity="Absolute"><target type="ProtoUnit">SPCPHerald</target></effect>
+      <effect type="Data" amount="0.00" subtype="ActionEnable" action="ChopAttack" relativity="Absolute"><target type="ProtoUnit">SPCPHerald</target></effect>
+      <effect type="Data" amount="0.00" subtype="ActionEnable" action="SmartDropsite" relativity="Absolute"><target type="ProtoUnit">SPCPHerald</target></effect>
       <effect type="Data" amount="1.00" subtype="ProtoActionAdd" protoaction="AreaHeal" unittype="TownCenter" relativity="Assign"><target type="ProtoUnit">SPCPAvatar</target></effect>
       <effect type="Data" amount="1.00" subtype="ActionEnable" action="AreaHeal" relativity="Absolute"><target type="ProtoUnit">SPCPAvatar</target></effect>
       <effect type="Data" amount="49.00" subtype="ModifyRate" action="AreaHeal" relativity="Absolute"><target type="ProtoUnit">SPCPAvatar</target></effect>

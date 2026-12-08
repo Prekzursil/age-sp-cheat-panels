@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import dataclasses
+import math
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from typing import TYPE_CHECKING
@@ -94,8 +95,8 @@ def test_only_the_town_center_protos_get_entries(built: Path) -> None:
     assert [u.get("name") for u in base] == list(panel.TC_HOSTS)
     for unit in base:
         assert [(e.tag, e.attrib, e.text) for e in unit] == [
-            ("tech", {"row": "1", "column": "5", "mergeMode": "add"}, panel.OPEN),
-            ("tech", {"row": "1", "column": "5", "mergeMode": "add"}, panel.SEND),
+            ("tech", {"row": "2", "column": "3", "mergeMode": "add"}, panel.OPEN),
+            ("tech", {"row": "2", "column": "3", "mergeMode": "add"}, panel.SEND),
         ]
 
 
@@ -117,7 +118,48 @@ def test_new_units_are_free_and_never_ai_units(built: Path) -> None:
         assert "StartEnabled" not in {f.text for f in unit.findall("flag")}
 
 
-def test_herald_only_builds_the_sanctum(built: Path) -> None:
+def _changes(tech: ET.Element) -> list[ET.Element]:
+    """The stat changes of a written tech: its effects without the button swaps and the message."""
+    swaps = ("CommandAdd", "CommandRemove")
+    return [e for e in tech.iter("effect") if e.get("subtype") not in swaps and e.get("type") != "TextOutput"]
+
+
+def _key(effect: ET.Element) -> tuple[object, ...]:
+    """Everything but the amount: the same stat on the same target with the same relativity."""
+    target = effect.find("target")
+    where = None if target is None else (target.attrib, target.text)
+    return sorted((k, v) for k, v in effect.attrib.items() if k != "amount"), where
+
+
+def test_every_written_toggle_off_undoes_its_on(built: Path) -> None:
+    techs = {t.get("name", ""): t for t in _parse(built / TECHTREE).findall("tech")}
+    toggles = sorted(name.removesuffix("On") for name in techs if name.endswith("On"))
+    assert toggles == sorted(f"SPCP{key}" for key in ("Rain", "Fast", "Pop", "Endless", "Age", "God", "War", "Divine"))
+    for name in toggles:
+        on, off = _changes(techs[name + "On"]), _changes(techs[name + "Off"])
+        assert on, name
+        assert len(on) == len(off), name
+        for a, b in zip(on, off, strict=True):
+            assert _key(a) == _key(b), name
+            amounts, relativity = (float(a.get("amount", "")), float(b.get("amount", ""))), a.get("relativity")
+            if relativity == "BasePercent":
+                assert math.isclose(sum(amounts), 2.0), name
+            elif relativity == "Percent":
+                assert math.isclose(math.prod(amounts), 1.0), name
+            else:
+                assert relativity == "Absolute", name
+                assert math.isclose(sum(amounts), 0.0, abs_tol=1e-9), name
+
+
+def test_herald_only_builds_the_sanctum(built: Path, aom_ref: reference.Reference) -> None:
+    opener = next(t for t in _parse(built / TECHTREE).findall("tech") if t.get("name") == panel.OPEN)
+    switched_off = [
+        e.get("action")
+        for e in opener.iter("effect")
+        if e.get("subtype") == "ActionEnable" and e.findtext("target") == panel.HERALD and e.get("amount") == "0.00"
+    ]
+    assert switched_off == [a for a in aom_ref.tactics["VillagerGreek"] if a != panel.HERALD_KEEPS]
+    assert "Gather" in switched_off
     herald = _units(built)[panel.HERALD]
     assert [t.text for t in herald.findall("train")] == [panel.SANCTUM]
     assert [a.findtext("name") for a in herald.findall("protoaction")] == ["Build"]
@@ -193,14 +235,32 @@ def _tech(p: panel.Panel, name: str) -> model.Tech:
     return p.builder.techs[name]
 
 
-def _replace_toggle(p: panel.Panel, key: str, **changes: object) -> None:
-    index = next(i for i, t in enumerate(p.toggles) if t.key == key)
-    p.toggles[index] = dataclasses.replace(p.toggles[index], **changes)
+def _drop_effect(p: panel.Panel, name: str, keep: Callable[[Effect], bool]) -> None:
+    tech = _tech(p, name)
+    tech.effects = [e for e in tech.effects if keep(e)]
 
 
 def _strip(p: panel.Panel, name: str, subtype: str) -> None:
+    _drop_effect(p, name, lambda e: e.subtype != subtype)
+
+
+def _rewrite(p: panel.Panel, name: str, change: Callable[[Effect], Effect]) -> None:
     tech = _tech(p, name)
-    tech.effects = [e for e in tech.effects if e.subtype != subtype]
+    tech.effects = [change(e) for e in tech.effects]
+
+
+def _with(effect: Effect, key: str, value: str, subtype: str = "") -> Effect:
+    """The effect with attribute ``key`` set to ``value`` (only for the Data ``subtype``, when given)."""
+    if subtype and effect.subtype != subtype:
+        return effect
+    return dataclasses.replace(effect, attrs=tuple((k, value if k == key else v) for k, v in effect.attrs))
+
+
+def _off_repeats_on(p: panel.Panel) -> None:
+    """SPCPGodOff gives Hitpoints BasePercent +100 again instead of taking it back."""
+    on = [e for e in _tech(p, "SPCPGodOn").effects if e.subtype == "Hitpoints"]
+    off = _tech(p, "SPCPGodOff")
+    off.effects = [*on, *(e for e in off.effects if e.subtype != "Hitpoints")]
 
 
 MUTATIONS: list[tuple[Mutation, str]] = [
@@ -221,11 +281,23 @@ MUTATIONS: list[tuple[Mutation, str]] = [
     (lambda p: p.builder.tech("Stray", ("L", "R"), panel.ICON["God"], []), "Stray: the mod's names start with SPCP"),
     (
         lambda p: _tech(p, "SPCPGodOn").effects.append(data("MarketReset", 1, "Absolute", player())),
-        "forbidden effect Data MarketReset",
+        "SPCPGodOn: Data subtype MarketReset is not allowed",
     ),
     (
         lambda p: _tech(p, "SPCPGodOn").effects.append(Effect("TextOutputAll", text="STR_SPCP_MSG_OPEN")),
-        "forbidden effect TextOutputAll",
+        "effect type TextOutputAll is not allowed",
+    ),
+    (
+        lambda p: _tech(p, "SPCPGodOn").effects.append(
+            Effect("TextEffectOutput", (("selfMsg", "STR_SPCP_MSG_OPEN"), ("playerMsg", "STR_SPCP_MSG_OPEN")))
+        ),
+        "SPCPGodOn: effect type TextEffectOutput is not allowed",
+    ),
+    (
+        lambda p: _tech(p, "SPCPGodOn").effects.append(
+            Effect("UIAlert", (("selfMsg", "STR_SPCP_MSG_OPEN"), ("target", "All")))
+        ),
+        "SPCPGodOn: effect type UIAlert is not allowed",
     ),
     (
         lambda p: _tech(p, "SPCPGodOn").effects.append(
@@ -272,13 +344,17 @@ MUTATIONS: list[tuple[Mutation, str]] = [
         lambda p: _tech(p, "SPCPOpen").effects.append(
             data("ProtoActionAdd", 1, "Assign", proto(panel.AVATAR), protoaction="AreaHeal", unittype="Temple")
         ),
-        "ProtoActionAdd copies no known own-units-only action",
+        "ProtoActionAdd copies no known own-units-only area heal",
     ),
     (
         lambda p: _tech(p, "SPCPGodOn").effects.append(
             data("WorkRate", 2, "BasePercent", proto("Unit"), action="Gather", unittype="Nope")
         ),
         "unit type Nope does not exist",
+    ),
+    (
+        lambda p: _tech(p, "SPCPGodOn").effects.append(data("PopulationCapAddition", 5, "Absolute", proto("Temple"))),
+        "SPCPGodOn: Temple gives no population in base data",
     ),
     (
         lambda p: _tech(p, "SPCPGodOn").effects.append(command_add("Nope", 2, 0, panel.SANCTUM)),
@@ -316,42 +392,81 @@ MUTATIONS: list[tuple[Mutation, str]] = [
     (lambda p: p.cells.update(SPCPGodOff=(3, 0)), "SPCPGodOff at row 3 column 0 is off the grid"),
     (lambda p: p.cells.update(SPCPGodOff=(2, 6)), "SPCPGodOff at row 2 column 6 is off the grid"),
     (lambda p: p.avatar_trains.append((-1, 0, "Guardian")), "Guardian at row -1 column 0 is off the grid"),
+    (lambda p: p.herald_trains.append((0, 6, panel.SANCTUM)), "SPCPSanctum at row 0 column 6 is off the grid"),
     (lambda p: p.defaults.append("SPCPGodOff"), r"cell \(2, 0\) lists 2 default entries"),
     (lambda p: p.sanctum_trains.append((2, 0, panel.AVATAR)), r"cell \(2, 0\) lists 2 default entries"),
     (lambda p: p.defaults.append(panel.OPEN), "SPCPOpen is not a Sanctum tech"),
     (lambda p: p.sanctum_trains.append((2, 5, "Hoplite")), "Hoplite is not one of the mod's units"),
+    (lambda p: p.herald_trains.append((0, 1, "House")), "House is not one of the mod's units"),
     (lambda p: p.avatar_trains.append((2, 0, "Nope")), "the Avatar summons Nope, which does not exist"),
-    (lambda p: p.town_center.append((1, 5, "Nope")), "Town Center entry Nope is not a mod tech"),
+    (lambda p: p.town_center.append((2, 3, "Nope")), "Town Center entry Nope is not a mod tech"),
     (lambda p: p.town_center.append((0, 0, panel.OPEN)), r"TownCenter: cell \(0, 0\) is taken in base data"),
+    (
+        lambda p: p.town_center.append((1, 5, panel.OPEN)),  # Arena of the Gods' Gaia blessing adds a button there
+        r"TownCenter: cell \(1, 5\) is taken in base data",
+    ),
     (lambda p: _strip(p, panel.OPEN, ""), "SPCPOpen must make every panel tech and SPCPSendHerald obtainable"),
     (
-        lambda p: _replace_toggle(p, "God", off=p.toggles[5].off[:1]),
-        "God: ON and OFF differ in length",
-    ),
-    (
-        lambda p: _replace_toggle(p, "God", off=(data("Hitpoints", -97, "BasePercent", proto("Unit")),)),
-        "God: Hitpoints OFF is not the inverse of ON",
-    ),
-    (
-        lambda p: _replace_toggle(p, "Fast", off=(data("TrainPoints", 49, "Percent", proto("Unit")),)),
-        "Fast: TrainPoints OFF is not the inverse of ON",
-    ),
-    (
-        lambda p: _replace_toggle(p, "Rain", off=(model.trickle("Food", -99),)),
-        "Rain: ResourceTrickleRate OFF is not the inverse of ON",
-    ),
-    (
-        lambda p: _replace_toggle(p, "Rain", off=(model.trickle("Wood", -100),)),
-        "Rain: ResourceTrickleRate OFF is not the inverse of ON",
-    ),
-    (
-        lambda p: _replace_toggle(
-            p,
-            "War",
-            on=(data("LOS", 10, "Assign", proto("Unit")),),
-            off=(data("LOS", -10, "Assign", proto("Unit")),),
+        lambda p: _drop_effect(
+            p, panel.OPEN, lambda e: not (e.subtype == "Enable" and e.target == proto("SPCPAvatar"))
         ),
-        "War: LOS OFF is not the inverse of ON",
+        r"SPCPOpen does not enable \['SPCPAvatar'\]",
+    ),
+    (
+        lambda p: _drop_effect(p, panel.OPEN, lambda e: not (e.subtype == "Enable" and e.target == proto("Osiris"))),
+        r"SPCPOpen does not enable \['Osiris'\]",
+    ),
+    (
+        lambda p: _drop_effect(p, panel.OPEN, lambda e: e.get("action") != "Gather"),
+        "SPCPOpen must switch off every Herald action but Build",
+    ),
+    (
+        lambda p: _tech(p, panel.OPEN).effects.append(
+            data("ActionEnable", 0, "Absolute", proto(panel.HERALD), action=panel.HERALD_KEEPS)
+        ),
+        "SPCPOpen must switch off every Herald action but Build",
+    ),
+    (_off_repeats_on, "SPCPGodOn > SPCPGodOff: Hitpoints on Unit does not return to its start value"),
+    (
+        lambda p: _drop_effect(p, "SPCPRainOff", lambda e: e.get("resource") != "Wood"),
+        "SPCPRainOn > SPCPRainOff: ResourceTrickleRate resource=Wood on Player does not return to its start value",
+    ),
+    (
+        lambda p: _rewrite(p, "SPCPFastOff", lambda e: _with(e, "relativity", "BasePercent", "TrainPoints")),
+        "SPCPFastOn > SPCPFastOff: TrainPoints on Unit does not return to its start value",
+    ),
+    (
+        lambda p: _rewrite(p, "SPCPWarOff", lambda e: _with(e, "amount", "-9.00", "LOS")),
+        "SPCPWarOn > SPCPWarOff: LOS on Unit does not return to its start value",
+    ),
+    (
+        lambda p: _rewrite(p, "SPCPWarOff", lambda e: _with(e, "amount", "-2.90", "Damage")),
+        "SPCPWarOn > SPCPWarOff: Damage allactions=1 on Building does not return to its start value",
+    ),
+    (
+        lambda p: _rewrite(p, "SPCPAgeOff", lambda e: _with(e, "amount", "99.00", "ResearchPoints")),
+        "SPCPAgeOn > SPCPAgeOff: ResearchPoints on AgeUpgrade does not return to its start value",
+    ),
+    (
+        lambda p: _rewrite(p, "SPCPGather10", lambda e: _with(e, "amount", "-7.00", "WorkRate")),
+        "SPCPGather1 > SPCPGather2 > SPCPGather5 > SPCPGather10: "
+        "WorkRate action=Gather unittype=WoodResource on EconomicUpgraded does not return",
+    ),
+    (
+        lambda p: _tech(p, "SPCPGodOn").effects.append(data("Hitpoints", 3, "Assign", proto("Building"))),
+        "SPCPGodOn > SPCPGodOff: Hitpoints on Building does not return to its start value",
+    ),
+    (
+        lambda p: _tech(p, "SPCPGodOn").effects.append(model.create_unit(panel.HERALD, panel.SPAWNER)),
+        "SPCPGodOn > SPCPGodOff: CreateUnit unit=SPCPHerald generator=AbstractTownCenter does not return",
+    ),
+    (
+        lambda p: _rewrite(
+            p,
+            "SPCPGather10",
+            lambda e: command_add("SPCPGather2", 1, 0, panel.SANCTUM) if e.get("tech") == "SPCPGather1" else e,
+        ),
+        "SPCPGather1: clicking through its cell never shows it again",
     ),
 ]
 
@@ -375,33 +490,82 @@ def _rename_string(unit: ET.Element) -> None:
         element.text = "STR_NOPE"
 
 
-UNIT_MUTATIONS: list[tuple[Callable[[ET.Element], object], str]] = [
-    (lambda u: u.set("name", "Herald"), "Herald: a new unit needs the SPCP prefix and mergeMode add"),
-    (lambda u: u.attrib.pop("mergeMode"), "a new unit needs the SPCP prefix and mergeMode add"),
-    (lambda u: build.add_flags(u, "StartEnabled"), "StartEnabled would enable it for every player"),
-    (lambda u: build.add_flags(u, "Bogus"), "SPCPHerald: unknown flag Bogus"),
-    (lambda u: _add(u, "unittype", "MythUnit"), "unit type MythUnit lets the stock AI train it"),
-    (lambda u: _add(u, "icon", "nope.png"), "icon nope.png is not a base icon"),
-    (lambda u: _add(u, "train", "Nope"), "trains Nope, which does not exist"),
-    (_rename_string, "string STR_NOPE missing"),
+def _first(unit: ET.Element, tag: str) -> ET.Element:
+    element = unit.find(tag)
+    assert element is not None
+    return element
+
+
+UNIT_MUTATIONS: list[tuple[int, Callable[[ET.Element], object], str]] = [
+    (0, lambda u: u.set("name", "Herald"), "Herald: a new unit needs the SPCP prefix and mergeMode add"),
+    (0, lambda u: u.attrib.pop("mergeMode"), "a new unit needs the SPCP prefix and mergeMode add"),
+    (0, lambda u: build.add_flags(u, "StartEnabled"), "StartEnabled would enable it for every player"),
+    (0, lambda u: build.add_flags(u, "Bogus"), "SPCPHerald: unknown flag Bogus"),
+    (0, lambda u: _add(u, "unittype", "MythUnit"), "unit type MythUnit lets the stock AI train it"),
+    (0, lambda u: _add(u, "icon", "nope.png"), "icon nope.png is not a base icon"),
+    (0, lambda u: _add(u, "train", "Nope"), "trains Nope, which does not exist"),
+    (0, _rename_string, "string STR_NOPE missing"),
+    (0, lambda u: _first(u, "train").set("column", "1"), "SPCPHerald: its tech and train entries differ"),
+    (1, lambda u: _first(u, "tech").set("row", "1"), "SPCPSanctum: its tech and train entries differ"),
+    (1, lambda u: u.remove(_first(u, "train")), "SPCPSanctum: its tech and train entries differ"),
+    (2, lambda u: _first(u, "train").set("row", "2"), "SPCPAvatar: its tech and train entries differ"),
+    (2, lambda u: _add(u, "tech", panel.OPEN), "SPCPAvatar: its tech and train entries differ"),
 ]
 
 
-@pytest.mark.parametrize(("mutate", "message"), UNIT_MUTATIONS)
+@pytest.mark.parametrize(("index", "mutate", "message"), UNIT_MUTATIONS)
 def test_validate_checks_the_new_units(
-    aom_ref: reference.Reference, mutate: Callable[[ET.Element], object], message: str
+    aom_ref: reference.Reference, index: int, mutate: Callable[[ET.Element], object], message: str
 ) -> None:
     p = panel.define(aom_ref)
-    herald, sanctum, avatar = build.make_units(aom_ref, p)
-    mutate(herald)
+    units = build.make_units(aom_ref, p)
+    mutate(units[index])
     with pytest.raises(model.BuildError, match=message):
-        build.validate(p, aom_ref, (herald, sanctum, avatar))
+        build.validate(p, aom_ref, units)
+
+
+def _heal(ref: reference.Reference, **changes: object) -> reference.Reference:
+    key = (panel.HEAL_SOURCE, panel.HEAL_ACTION)
+    return dataclasses.replace(ref, actions={key: dataclasses.replace(ref.actions[key], **changes)})
+
+
+REF_CHANGES: list[tuple[Callable[[reference.Reference], reference.Reference], str]] = [
+    (lambda r: _heal(r, include_ally=True), "SPCPOpen: ProtoActionAdd copies no known own-units-only area heal"),
+    (lambda r: _heal(r, kind="Attack"), "SPCPOpen: ProtoActionAdd copies no known own-units-only area heal"),
+    (lambda r: _heal(r, modify="Damage"), "SPCPOpen: ProtoActionAdd copies no known own-units-only area heal"),
+    (
+        lambda r: dataclasses.replace(r, popcap={k: v for k, v in r.popcap.items() if k != "Manor"}),
+        "SPCPPopOn: Manor gives no population in base data",
+    ),
+    (
+        lambda r: dataclasses.replace(r, tactics={}),
+        "the reference lacks the Build action of VillagerGreek's tactics file",
+    ),
+    (
+        lambda r: dataclasses.replace(
+            r, hosts={**r.hosts, "CitadelCenter": r.hosts["CitadelCenter"] - {panel.TC_CELL}}
+        ),
+        r"CitadelCenter: cell \(2, 3\) is taken in base data",
+    ),
+]
+
+
+@pytest.mark.parametrize(("change", "message"), REF_CHANGES)
+def test_validate_checks_the_reference_facts(
+    aom_ref: reference.Reference, change: Callable[[reference.Reference], reference.Reference], message: str
+) -> None:
+    p = panel.define(aom_ref)
+    units = build.make_units(aom_ref, p)
+    with pytest.raises(model.BuildError, match=message):
+        build.validate(p, change(aom_ref), units)
 
 
 def test_validate_wants_unique_names(aom_ref: reference.Reference) -> None:
     p = panel.define(aom_ref)
     herald, _sanctum, avatar = build.make_units(aom_ref, p)
     with pytest.raises(model.BuildError, match="names are not unique"):
+        build.validate(p, aom_ref, (herald, herald, avatar))
+    with pytest.raises(model.BuildError, match="SPCPSanctum is missing"):
         build.validate(p, aom_ref, (herald, herald, avatar))
     avatar.set("name", panel.OPEN)
     with pytest.raises(model.BuildError, match="names are not unique"):

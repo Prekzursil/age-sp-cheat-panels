@@ -1,9 +1,10 @@
 """Game reference data for the AoM Retold generator.
 
 The generator needs a few facts from the game's own data (build 100.19.18883, the game's Data.bar decoded to XML): the
-units it clones, the free cells of the Town Center grids, the playable Titans, the gather targets the base
-``StoryModeGeneral`` tech boosts, the population the boosted buildings give, the action the Avatar's area heal copies,
-and the base names and icon paths the mod uses. ``extract`` reads them from ``proto.xml``, ``techtree.xml`` and the
+units it clones, the cells of the Town Center grids that neither the base units nor any base tech fills, the playable
+Titans, the gather targets the base ``StoryModeGeneral`` tech boosts, the population the boosted buildings give, the
+action the Avatar's area heal copies, the actions of the Herald's tactics file, and the base names and icon paths the
+mod uses. ``extract`` reads them from ``proto.xml``, ``techtree.xml``, the other ``*.techtree`` files and the
 ``tactics`` folder and fails if any is missing; ``write`` stores them in ``data/aomr/reference.xml``, so the mod can be
 rebuilt and checked without the game.
 """
@@ -25,6 +26,9 @@ ROOT_TAG = "aomr-reference"
 GRID_ROWS, GRID_COLUMNS = 4, 6
 """A command grid has rows 0-3 and columns 0-5 (gx:183-190); row/column 255 keeps an entry off the grid (base
 VillagerGreek walls, proto.xml:1655)."""
+TECHTREES = "*.techtree"
+"""The gameplay folder's further tech files; base ``aotg_techtree.techtree`` (Arena of the Gods) has a blessing that
+adds a button to every Town Center (``AOTGGaiaUnique``, line 5633)."""
 STORY_MODE = "StoryModeGeneral"
 GATHERERS = "EconomicUpgraded"
 """StoryModeGeneral (techtree.xml:719) boosts the Gather work rate of EconomicUpgraded, which every villager has."""
@@ -46,6 +50,8 @@ class Wanted:
     names: dict[str, tuple[str, ...]]
     popcap: tuple[str, ...]
     actions: tuple[tuple[str, str], ...]
+    tactics: tuple[str, ...] = ()
+    """Units whose tactics file's action names the reference keeps."""
 
 
 @dataclass(frozen=True)
@@ -70,6 +76,8 @@ class Reference:
     gather: tuple[str, ...]
     popcap: dict[str, float]
     actions: dict[tuple[str, str], Action]
+    tactics: dict[str, tuple[str, ...]]
+    """The names of the actions a unit's tactics file defines, by unit."""
     names: dict[str, frozenset[str]]
 
     def known(self, kind: str, name: str) -> bool:
@@ -104,9 +112,26 @@ def used_cells(unit: ET.Element) -> set[tuple[int, int]]:
     return cells
 
 
-def free_cells(unit: ET.Element) -> list[tuple[int, int]]:
-    """Grid cells nothing occupies, row by row."""
-    used = used_cells(unit)
+def _command_cell(effect: ET.Element, names: set[str]) -> tuple[int, int] | None:
+    """The cell a CommandAdd effect fills on a protounit called, or typed, one of ``names``."""
+    target = effect.find("target")
+    if effect.get("subtype") != "CommandAdd" or target is None or target.get("type") != "ProtoUnit":
+        return None
+    row, column = effect.get("row"), effect.get("column")
+    if (target.text or "").strip() not in names or row is None or column is None:
+        return None
+    return int(row), int(column)
+
+
+def added_cells(unit: ET.Element, effects: Iterable[ET.Element]) -> set[tuple[int, int]]:
+    """Grid cells that tech effects fill on the unit during a game (CommandAdd on its name or one of its unit types)."""
+    names = {unit.get("name", ""), *(t.text or "" for t in unit.findall("unittype"))}
+    return {cell for effect in effects if (cell := _command_cell(effect, names)) is not None}
+
+
+def free_cells(unit: ET.Element, effects: Iterable[ET.Element] = ()) -> list[tuple[int, int]]:
+    """Grid cells neither the unit's own entries nor the CommandAdd ``effects`` occupy, row by row."""
+    used = used_cells(unit) | added_cells(unit, effects)
     return [(r, c) for r in range(GRID_ROWS) for c in range(GRID_COLUMNS) if (r, c) not in used]
 
 
@@ -157,17 +182,22 @@ def base_names(units: dict[str, ET.Element], techs: dict[str, ET.Element]) -> di
     }
 
 
-def tactics_action(unit: ET.Element, action: str, tactics_dir: Path) -> ET.Element:
-    """The ``<action>`` called ``action`` in the unit's tactics file."""
+def tactics_actions(unit: ET.Element, tactics_dir: Path) -> list[ET.Element]:
+    """The ``<action>`` definitions of the unit's tactics file (the ``<tactic>`` lists only name them)."""
     tactics = unit.findtext("tactics")
     path = tactics_dir / (tactics or "")
     if not tactics or not path.is_file():
         msg = f"{unit.get('name')}: tactics file {path} not found"
         raise ReferenceDataError(msg)
-    for candidate in ET.parse(path).getroot().iter("action"):
+    return ET.parse(path).getroot().findall("action")
+
+
+def tactics_action(unit: ET.Element, action: str, tactics_dir: Path) -> ET.Element:
+    """The ``<action>`` called ``action`` in the unit's tactics file."""
+    for candidate in tactics_actions(unit, tactics_dir):
         if candidate.findtext("name") == action:
             return candidate
-    msg = f"{path} has no action {action}"
+    msg = f"{unit.get('name')}: {unit.findtext('tactics')} has no action {action}"
     raise ReferenceDataError(msg)
 
 
@@ -178,11 +208,13 @@ def _add_templates(root: ET.Element, units: dict[str, ET.Element], names: tuple[
         templates.append(copy.deepcopy(units[name]))
 
 
-def _add_hosts(root: ET.Element, units: dict[str, ET.Element], names: tuple[str, ...]) -> None:
+def _add_hosts(
+    root: ET.Element, units: dict[str, ET.Element], names: tuple[str, ...], effects: list[ET.Element]
+) -> None:
     _missing("the host units", (n for n in names if n not in units))
     hosts = ET.SubElement(root, "hosts")
     for name in names:
-        free = " ".join(f"{r},{c}" for r, c in free_cells(units[name]))
+        free = " ".join(f"{r},{c}" for r, c in free_cells(units[name], effects))
         ET.SubElement(hosts, "host", {"name": name, "free": free})
 
 
@@ -221,6 +253,14 @@ def _add_actions(
         ET.SubElement(section, "action", attrs)
 
 
+def _add_tactics(root: ET.Element, units: dict[str, ET.Element], names: tuple[str, ...], tactics_dir: Path) -> None:
+    _missing("the tactics units", (n for n in names if n not in units))
+    section = ET.SubElement(root, "tactics")
+    for name in names:
+        actions = " ".join(filter(None, (a.findtext("name") for a in tactics_actions(units[name], tactics_dir))))
+        ET.SubElement(section, "unit", {"name": name, "actions": actions})
+
+
 def _add_names(root: ET.Element, base: dict[str, set[str]], wanted: dict[str, tuple[str, ...]]) -> None:
     section = ET.SubElement(root, "names")
     for kind in KINDS:
@@ -233,20 +273,25 @@ def _add_names(root: ET.Element, base: dict[str, set[str]], wanted: dict[str, tu
 def extract(data_dir: Path, game_build: str, wanted: Wanted) -> ET.Element:
     """Build the reference element from the decoded base data in ``data_dir``.
 
-    ``data_dir`` is the game's ``gameplay`` data folder decoded to XML: ``proto.xml``, ``techtree.xml`` and the
-    ``tactics`` folder.
+    ``data_dir`` is the game's ``gameplay`` data folder decoded to XML: ``proto.xml``, ``techtree.xml``, the other
+    ``*.techtree`` files and the ``tactics`` folder.
     """
     units = base_records(ET.parse(data_dir / "proto.xml").getroot(), "unit")
-    techs = base_records(ET.parse(data_dir / "techtree.xml").getroot(), "tech")
+    trees = [ET.parse(path).getroot() for path in (data_dir / "techtree.xml", *sorted(data_dir.glob(TECHTREES)))]
+    techs = base_records(trees[0], "tech")
+    effects = [
+        effect for tree in trees for tech in base_records(tree, "tech").values() for effect in tech.iter("effect")
+    ]
     root = ET.Element(ROOT_TAG, {"game-build": game_build})
     _add_templates(root, units, wanted.templates)
-    _add_hosts(root, units, wanted.hosts)
+    _add_hosts(root, units, wanted.hosts, effects)
     found = titans(units)
     _missing("playable Titans", [] if found else ["AbstractTitan with a culture"])
     _add_list(root, "titans", "titan", found)
     _add_list(root, "gather", "target", gather_targets(techs))
     _add_popcap(root, units, wanted.popcap)
     _add_actions(root, units, wanted.actions, data_dir / "tactics")
+    _add_tactics(root, units, wanted.tactics, data_dir / "tactics")
     _add_names(root, base_names(units, techs), wanted.names)
     return root
 
@@ -292,5 +337,6 @@ def load(path: Path) -> Reference:
         gather=tuple(t.text or "" for t in root.iterfind("gather/target")),
         popcap={u.get("name", ""): float(u.get("value", "0")) for u in root.iterfind("popcap/unit")},
         actions={(a.unit, a.name): a for a in actions},
+        tactics={u.get("name", ""): tuple(u.get("actions", "").split()) for u in root.iterfind("tactics/unit")},
         names={kind: frozenset(values) for kind, values in names.items()},
     )

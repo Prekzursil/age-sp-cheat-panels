@@ -556,9 +556,9 @@
     </unit>
   </templates>
   <hosts>
-    <host name="TownCenter" free="1,5 2,3 3,3" />
-    <host name="VillageCenter" free="1,5 2,2 2,3 3,3" />
-    <host name="CitadelCenter" free="1,5 2,3 3,3" />
+    <host name="TownCenter" free="2,3 3,3" />
+    <host name="VillageCenter" free="2,2 2,3 3,3" />
+    <host name="CitadelCenter" free="2,3 3,3" />
   </hosts>
   <titans>
     <titan>TitanCerberus</titan>
@@ -588,6 +588,9 @@
   <actions>
     <action unit="TownCenter" name="AreaHeal" type="AutoRangedModify" modifytype="HealRate" includeally="false" />
   </actions>
+  <tactics>
+    <unit name="VillagerGreek" actions="Build Repair RangedAttack Hunting Gather NoWork HandAttack ChopAttack SmartDropsite" />
+  </tactics>
   <names>
     <name kind="proto">Guardian</name>
     <name kind="proto">Nidhogg</name>

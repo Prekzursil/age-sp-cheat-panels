@@ -1,15 +1,11 @@
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING
 
 import pytest
 
-from spcheat.aom import panel, reference
+from spcheat.aom import model, panel, reference
 from tests.test_aom_reference import AOM_REFERENCE
-
-if TYPE_CHECKING:
-    from spcheat.aom.model import Effect
 
 GATHER = ("WoodResource", "GoldResource", "AbstractTemple")
 
@@ -19,24 +15,14 @@ def aom_ref() -> reference.Reference:
     return reference.load(AOM_REFERENCE)
 
 
-def _key(effect: Effect) -> tuple[object, ...]:
-    """Everything but the amount: the same stat on the same target."""
-    return (effect.kind, [(k, v) for k, v in effect.attrs if k != "amount"], effect.target)
-
-
-@pytest.mark.parametrize("toggle", panel.toggles(GATHER), ids=lambda t: t.key)
-def test_off_is_the_exact_inverse_of_on(toggle: panel.Toggle) -> None:
-    assert len(toggle.on) == len(toggle.off)
-    for on, off in zip(toggle.on, toggle.off, strict=True):
-        assert _key(on) == _key(off)
-        relativity = on.get("relativity")
-        if relativity == "BasePercent":
-            assert math.isclose(on.amount + off.amount, 2.0)
-        elif relativity == "Percent":
-            assert math.isclose(on.amount * off.amount, 1.0)
-        else:
-            assert relativity == "Absolute"
-            assert math.isclose(on.amount + off.amount, 0.0, abs_tol=1e-9)
+def test_toggle_techs_carry_their_declared_effects(aom_ref: reference.Reference) -> None:
+    """The ON and OFF techs apply the declared halves (test_aom_build checks the written halves are exact inverses)."""
+    p = panel.define(aom_ref)
+    for tg in panel.toggles(aom_ref.gather):
+        on, off = p.builder.techs[f"SPCP{tg.key}On"], p.builder.techs[f"SPCP{tg.key}Off"]
+        assert on.effects[: len(tg.on)] == list(tg.on)
+        assert off.effects[: len(tg.off)] == list(tg.off)
+        assert p.cells[on.name] == p.cells[off.name] == tg.cell
 
 
 def test_toggles_fill_distinct_cells_of_rows_1_and_2() -> None:
@@ -74,7 +60,8 @@ def test_default_buttons_fill_rows_0_to_2(aom_ref: reference.Reference) -> None:
     p = panel.define(aom_ref)
     cells = [p.cells[name] for name in p.defaults] + [(r, c) for r, c, _ in p.sanctum_trains]
     assert sorted(cells) == [(r, c) for r in range(3) for c in range(6) if (r, c) != (2, 5)]
-    assert p.town_center == [(1, 5, panel.OPEN), (1, 5, panel.SEND)]
+    assert p.town_center == [(2, 3, panel.OPEN), (2, 3, panel.SEND)]
+    assert p.herald_trains == [(0, 0, panel.SANCTUM)]
     assert [unit for _, _, unit in p.avatar_trains] == [*aom_ref.titans, *panel.SUMMON_EXTRAS]
 
 
@@ -91,3 +78,12 @@ def test_money_rain_and_the_avatar_heal() -> None:
     assert enable.subtype == "ActionEnable"
     assert rate.amount == panel.HEAL_BOOST
     assert all(e.target and e.target.name == panel.AVATAR for e in (add, enable, rate))
+
+
+def test_the_herald_keeps_only_its_build_action() -> None:
+    effects = panel.herald_only_builds(("Build", "Gather", "HandAttack"))
+    assert [(e.subtype, e.get("action"), e.amount, e.get("relativity")) for e in effects] == [
+        ("ActionEnable", "Gather", 0.0, "Absolute"),
+        ("ActionEnable", "HandAttack", 0.0, "Absolute"),
+    ]
+    assert all(e.target == model.proto(panel.HERALD) for e in effects)

@@ -30,7 +30,7 @@ def register(games: argparse._SubParsersAction[argparse.ArgumentParser]) -> None
         "--data",
         type=Path,
         required=True,
-        help=r"the base game's game\data\gameplay folder decoded to XML (proto.xml, techtree.xml, tactics\)",
+        help=r"the game's game\data\gameplay folder decoded to XML (proto.xml, techtree.xml, *.techtree, tactics\)",
     )
     r.add_argument("--game-build", required=True, help="game version, for example 100.19.18883")
     r.add_argument("--out", type=Path, default=REFERENCE)
