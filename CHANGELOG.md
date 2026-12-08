@@ -3,12 +3,27 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/).
 
+## [3.1.0] - 2026-12-08
+
+### Added
+
+- **SP Cheat Panel Myth** for Age of Mythology: Retold, for all seven pantheons and for your faction only. A Town
+  Center button sends an invulnerable SP Herald, which builds the SP Sanctum:
+  - +Food, +Wood, +Gold, +Favor and +all four (1,000 / 10,000 / 100,000 per click), gather rate x2 / x5 / x10;
+  - toggles: Money Rain (+100 Food, Wood and Gold and +10 Favor per second), Fast Mode, Population Boost, Endless
+    Resources, Free Age-Ups, God Mode, War Mode, Divine Powers; Reveal Map;
+  - the SP Avatar, a 25,000-hitpoint hero whose buttons summon the Titans of all seven pantheons, the Guardian,
+    Nidhogg and Osiris.
+
+  It re-implements the ideas of four community mods (*2X Resources cheat tech*, *Infinite wood and gold*,
+  *Super unit (Overlord)*, *Beyonders Game - Overpowered Unit*) without their global edits; see `docs/aomr.md`.
+- `spcheat aom build` and `aom extract-reference`, `check-package --game aom`, and `docs/aomr-engine-notes.md` with
+  the engine rules the generator relies on, measured in game.
+
 ## [3.0.0] - 2026-12-08
 
 ### Added
 
-- **SP Cheat Panel Myth** for Age of Mythology: Retold: one panel that merges the ideas of four community mods,
-  for your faction only (see `docs/aomr.md`).
 - **SP Cheat Panel v3** for Age of Empires III: DE, a third row of buttons on the SP Cheat Treasury:
   - gather rate x2 / x5 / x10 for villagers and fishing boats;
   - Endless Resources: mines, trees, bushes, animals and fish last 1,000 times longer for your gatherers;

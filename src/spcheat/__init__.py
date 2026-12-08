@@ -3,4 +3,4 @@
 The mods are for Age of Empires III: Definitive Edition and Age of Mythology: Retold.
 """
 
-__version__ = "3.0.0"
+__version__ = "3.1.0"
