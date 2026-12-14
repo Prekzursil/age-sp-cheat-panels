@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   quality:
-    uses: Prekzursil/quality-zero-platform/.github/workflows/reusable-quality.yml@2e4ad548f58ef8a7ee8888efeada3d484f783da2
+    uses: Prekzursil/quality-zero-platform/.github/workflows/reusable-quality.yml@fd9e9011cf4b59fba0f34421e4c0c0133e729822
     with:
       python-version: "3.15"
       deps-severity-floor: any
